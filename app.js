@@ -6,31 +6,32 @@
   // Category 2 values, in lane order, with their colors. A value not listed here
   // still appears, after these, in one of EXTRA_COLORS.
   var CATEGORIES = [
-    ['Milestone', '#0d0e51'],
-    ['Event', '#c97703'],
-    ['Cato Donor Event', '#b8845c'],
-    ['Milton Friedman Prize', '#c64d2d'],
-    ['Books', '#7d3625'],
+    // Softened so the gold, blue and black of the page lead.
+    ['Milestone', '#1f2160'],
+    ['Event', '#c08a2b'],
+    ['Cato Donor Event', '#b08a6a'],
+    ['Milton Friedman Prize', '#b5573b'],
+    ['Books', '#7d4a3a'],
     ['Scholar Project', '#3043b4'],
-    ['Legal', '#714781'],
-    ['Campaign', '#006600'],
-    ['New Name', '#5802f7'],
-    ['New Hire', '#407dc1'],
-    ['Death', '#433e38']
+    ['Legal', '#7a5a8c'],
+    ['Campaign', '#4b7d55'],
+    ['New Name', '#6a55c4'],
+    ['New Hire', '#5683b8'],
+    ['Death', '#5a544d']
   ];
-  var EXTRA_COLORS = ['#243e89', '#8e6352', '#893f2d', '#2c3b95'];
+  var EXTRA_COLORS = ['#3a5199', '#8e6352', '#893f2d', '#2c3b95'];
   var EXCLUDED = { 'Uncategorized': true }; // hidden from the page for now
-  var FIRST_YEAR = 1977, END_YEAR = 2028;   // the axis runs to the start of END_YEAR
   var ANNIVERSARY = Date.UTC(2027, 8, 24);  // 50th Anniversary and Benefactor Summit
-  var DECADES = [
-    { id: 'all', label: 'All years', a: 1977, b: 2028, title: '1977 – 2027' },
-    { id: '1970s', label: '1970s', a: 1977, b: 1980, title: '1977 – 1979' },
-    { id: '1980s', label: '1980s', a: 1980, b: 1990, title: 'The 1980s' },
-    { id: '1990s', label: '1990s', a: 1990, b: 2000, title: 'The 1990s' },
-    { id: '2000s', label: '2000s', a: 2000, b: 2010, title: 'The 2000s' },
-    { id: '2010s', label: '2010s', a: 2010, b: 2020, title: 'The 2010s' },
-    { id: '2020s', label: '2020s', a: 2020, b: 2028, title: '2020 – 2027' }
+  // The five ten-year sections from the home-page design. `id` is also the
+  // link to that section: /#s1987 opens the page zoomed to 1987 to 1996.
+  var SECTIONS = [
+    { id: 's1977', a: 1977, b: 1987, to: 'to 1986', title: 'A startup in San Francisco' },
+    { id: 's1987', a: 1987, b: 1997, to: 'to 1996', title: 'Ideas cross borders' },
+    { id: 's1997', a: 1997, b: 2007, to: 'to 2006', title: 'A prize for liberty' },
+    { id: 's2007', a: 2007, b: 2017, to: 'to 2016', title: 'A right affirmed' },
+    { id: 's2017', a: 2017, b: 2028, to: 'to today', title: 'The next generation' }
   ];
+  var ALL = { id: 'all', a: 1977, b: 2028, to: 'to today', title: '' };
   var PACK_WIDTH = 1200; // px used to decide when markers would overlap
   var ROW_H = 22;
 
@@ -82,12 +83,31 @@
 
   // ---- State --------------------------------------------------------------
   var state = { off: {}, decade: 'all', sel: items.length ? items[0].id : null };
+  var sectionById = {};
+  SECTIONS.forEach(function (s) { sectionById[s.id] = s; });
+  function applyHash() {
+    var h = location.hash.slice(1);
+    if (itemById[h]) { state.sel = h; return true; }
+    if (sectionById[h]) {
+      state.decade = h;
+      var first = firstInSection();
+      if (first) state.sel = first.id;
+      return true;
+    }
+    return false;
+  }
   var fromHash = location.hash.slice(1);
-  if (itemById[fromHash]) state.sel = fromHash;
+  applyHash();
 
-  function decade() { return DECADES.filter(function (d) { return d.id === state.decade; })[0]; }
+  function decade() { return sectionById[state.decade] || ALL; }
   function inRange() { var d = decade(); return items.filter(function (it) { return it.e >= d.a && it.s < d.b; }); }
   function visible() { return inRange().filter(function (it) { return !state.off[it.cat.id]; }); }
+  // First item that starts inside the open section (not one carried in from
+  // an earlier decade), or the first visible item if none does.
+  function firstInSection() {
+    var vis = visible(), a = decade().a;
+    return vis.filter(function (it) { return it.s >= a; })[0] || vis[0] || null;
+  }
   function current() { return itemById[state.sel] || null; }
 
   // ---- Filters ------------------------------------------------------------
@@ -111,19 +131,42 @@
     });
   }
 
-  function renderDecades() {
-    var box = $('decades');
+  // Choose a section ('all' for every year) and select its first item.
+  function setSection(id) {
+    state.decade = sectionById[id] ? id : 'all';
+    var first = firstInSection();
+    if (first && state.decade !== 'all') state.sel = first.id;
+    if (history.replaceState) history.replaceState(null, '', state.decade === 'all' ? '#' + state.sel : '#' + state.decade);
+    render();
+  }
+
+  function renderSections() {
+    var box = $('sections');
     box.textContent = '';
-    DECADES.forEach(function (d) {
-      var b = el('button', 'seg', d.label);
+    SECTIONS.forEach(function (s) {
+      var on = s.id === state.decade;
+      var b = el('button', 'sec');
       b.type = 'button';
-      b.setAttribute('aria-pressed', d.id === state.decade ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        state.decade = d.id;
-        render();
-      });
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', s.a + ' ' + s.to + ': ' + s.title);
+      var line = el('span', 'sec-line');
+      line.setAttribute('aria-hidden', 'true');
+      line.appendChild(el('span', 'sec-node'));
+      line.appendChild(el('span', 'sec-mid'));
+      b.appendChild(line);
+      var yrs = el('span', 'sec-years');
+      yrs.appendChild(el('span', 'sec-year', String(s.a)));
+      yrs.appendChild(el('span', 'sec-to', s.to));
+      b.appendChild(yrs);
+      b.appendChild(el('span', 'sec-title', s.title));
+      // Clicking the open section again goes back to all years.
+      b.addEventListener('click', function () { setSection(on ? 'all' : s.id); });
       box.appendChild(b);
     });
+    $('show-all').hidden = state.decade === 'all';
+    // Where the strip scrolls sideways (tablet, phone), bring the open decade into view.
+    var open = box.querySelector('[aria-pressed="true"]');
+    if (open && box.scrollWidth > box.clientWidth) box.scrollLeft = open.offsetLeft - box.offsetLeft - 16;
   }
 
   // ---- Desktop timeline ---------------------------------------------------
@@ -131,7 +174,11 @@
     var d = decade(), a = d.a, b = d.b;
     var pct = function (v) { return ((v - a) / (b - a)) * 100 + '%'; };
     var vis = visible(), cur = current();
-    $('range-label').textContent = d.title;
+    var h2 = $('range-label');
+    h2.textContent = '';
+    h2.appendChild(el('span', null, String(d.a)));
+    h2.appendChild(el('span', 'to', d.to));
+    $('range-sub').textContent = d.title;
     $('status').textContent = 'Showing ' + vis.length + ' of ' + items.length + ' items';
     $('empty').hidden = vis.length > 0;
     hideTip();
@@ -143,11 +190,25 @@
     var annX = pct(frac(new Date(ANNIVERSARY)));
 
     // Axis
+    // Gold line with a tick for every year, a longer tick mid-section and a
+    // hollow node at the start of each section (blue for the open section).
+    var isStart = function (y) { return SECTIONS.some(function (s) { return s.a === y; }); };
     var axis = $('axis');
     axis.textContent = '';
-    years.forEach(function (y, i) {
-      if (allYears ? y % 5 === 0 : true) {
-        var l = el('span', 'axis-label', String(y));
+    axis.appendChild(el('span', 'ax-line'));
+    years.forEach(function (y) {
+      var start = isStart(y);
+      if (start) {
+        var n = el('span', 'ax-node' + (!allYears && y === d.a ? ' active' : ''));
+        n.style.left = pct(y);
+        axis.appendChild(n);
+      } else {
+        var t = el('span', 'ax-tick' + (SECTIONS.some(function (s) { return s.a + 5 === y; }) ? ' mid' : ''));
+        t.style.left = pct(y);
+        axis.appendChild(t);
+      }
+      if (allYears ? start : true) {
+        var l = el('span', 'axis-label' + (start ? ' major' : ''), String(y));
         l.style.left = pct(y);
         axis.appendChild(l);
       }
@@ -182,7 +243,7 @@
       }
     }
     years.forEach(function (y) {
-      var t = el('span', 'tick' + (!allYears || y % 5 === 0 ? ' major' : ''));
+      var t = el('span', 'tick' + (isStart(y) ? ' major' : ''));
       t.style.left = pct(y);
       grid.appendChild(t);
     });
@@ -263,15 +324,21 @@
     box.textContent = '';
     var groups = [];
     vis.forEach(function (it) {
-      var dec = Math.floor(it.start.getUTCFullYear() / 10) * 10;
+      // An item carried in from an earlier decade sits under the open one.
+      var y = Math.max(it.start.getUTCFullYear(), decade().a);
+      var sec = SECTIONS.filter(function (s) { return y >= s.a && y < s.b; })[0] || SECTIONS[0];
       var g = groups[groups.length - 1];
-      if (!g || g.dec !== dec) { g = { dec: dec, items: [] }; groups.push(g); }
+      if (!g || g.sec !== sec) { g = { sec: sec, items: [] }; groups.push(g); }
       g.items.push(it);
     });
     groups.forEach(function (g) {
       var head = el('div', 'm-decade');
-      head.appendChild(el('h3', null, g.dec === 1970 ? '1977 – 1979' : 'The ' + g.dec + 's'));
-      head.appendChild(el('span', 'muted small', plural(g.items.length, 'item')));
+      var yrs = el('div', 'm-decade-years');
+      yrs.appendChild(el('h3', null, String(g.sec.a)));
+      yrs.appendChild(el('span', 'sec-to', g.sec.to));
+      head.appendChild(yrs);
+      head.appendChild(el('span', 'm-decade-title', g.sec.title));
+      head.appendChild(el('span', 'm-decade-count', plural(g.items.length, 'item')));
       box.appendChild(head);
       var ol = el('ol', 'm-items');
       g.items.forEach(function (it) {
@@ -358,7 +425,7 @@
   // ---- Wire up ------------------------------------------------------------
   function render() {
     renderChips();
-    renderDecades();
+    renderSections();
     renderTimeline();
     renderList();
     renderDetail();
@@ -367,6 +434,15 @@
   $('prev').addEventListener('click', function () { step(-1); });
   $('next').addEventListener('click', function () { step(1); });
   $('sheet-close').addEventListener('click', closeSheet);
+  $('show-all').addEventListener('click', function () { setSection('all'); });
+  // Links from the home page (or a pasted link) can change the hash while the
+  // page is open.
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (h === state.sel || h === state.decade) return;
+    if (sectionById[h]) setSection(h);
+    else if (itemById[h]) select(h);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if ($('detail').classList.contains('open')) closeSheet();
