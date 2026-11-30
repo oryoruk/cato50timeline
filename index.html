@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fifty Years | Cato Institute 50th Anniversary Timeline</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description"content="Five decades of ideas, people, and milestones at the Cato Institute, 1977 to 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#timeline">Skip to the timeline</a>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <img class="logo" src="assets/cato-logo-white.svg" alt="Cato Institute" width="128" height="65">
+      <span class="eyebrow eyebrow-sky">50th Anniversary</span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow-gold">1977 — 2027</span>
+      <h1>Fifty Years</h1>
+      <p class="lead">Five decades of ideas, people, and milestones at the Cato Institute.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <section class="filters" aria-label="Filters">
+    <div class="filter-row">
+      <span class="section-label" id="cat-label">Categories</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="cat-label"></div>
+    </div>
+    <div class="filter-row">
+      <span class="section-label" id="dec-label">Jump to</span>
+      <div class="segmented" id="decades" role="group" aria-labelledby="dec-label"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="lg-point"></i>Single date</span>
+        <span><i class="lg-range"></i>Date range</span>
+        <span><i class="lg-point lg-media"></i>Has media</span>
+        <span><i class="lg-ann"></i>50th anniversary</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline" id="timeline" aria-labelledby="range-label" tabindex="-1">
+    <div class="tl-head">
+      <h2 id="range-label">1977 – 2027</h2>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+    <div class="tl-body" id="tl-body">
+      <div class="row axis-row">
+        <div class="lane-label"></div>
+        <div class="track axis" id="axis"></div>
+      </div>
+      <div id="lanes"></div>
+      <div class="tip" id="tip" role="tooltip" hidden>
+        <span class="tip-date" id="tip-date"></span>
+        <span class="tip-title" id="tip-title"></span>
+        <span class="tip-meta" id="tip-meta"></span>
+      </div>
+    </div>
+    <div class="mlist" id="mlist"></div>
+    <p class="empty" id="empty" hidden>No items match these filters. Turn on more categories or choose another decade.</p>
+  </section>
+
+  <section class="detail" id="detail" aria-label="Selected item" tabindex="-1">
+    <div class="sheet-bar">
+      <button type="button" class="back-btn" id="sheet-close"><span aria-hidden="true">←</span> Back to the timeline</button>
+      <span class="muted" id="sheet-pos"></span>
+    </div>
+    <div class="detail-inner">
+      <figure class="media" id="d-media" hidden>
+        <div class="media-box">
+          <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M2 6h2v14h14v2H2V6zm4-4h16v16H6V2zm6 3.5v9l6.5-4.5L12 5.5z"/></svg>
+          <span class="eyebrow">Media</span>
+        </div>
+        <figcaption id="d-media-cap"></figcaption>
+      </figure>
+      <article class="d-article">
+        <div class="d-eyebrow">
+          <span class="swatch" id="d-swatch"></span>
+          <span class="eyebrow eyebrow-strong" id="d-cat"></span>
+          <span class="muted" aria-hidden="true">·</span>
+          <span class="eyebrow" id="d-kind"></span>
+        </div>
+        <h3 id="d-title"></h3>
+        <div class="d-dates">
+          <span class="d-date" id="d-date"></span>
+          <span class="muted small" id="d-dur" hidden></span>
+        </div>
+        <div class="d-text" id="d-text"></div>
+        <div class="d-nav">
+          <button type="button" class="btn btn-outline" id="prev"><span aria-hidden="true">←</span> Previous</button>
+          <button type="button" class="btn" id="next">Next <span aria-hidden="true">→</span></button>
+          <span class="muted small" id="d-pos"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="eyebrow">Cato Institute · 1977 — 2027</span>
+  </div>
+</footer>
+
+<script src="data/timeline-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
