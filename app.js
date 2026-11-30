@@ -50,13 +50,6 @@
     var y = d.getUTCFullYear();
     return y + (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
   }
-  function duration(a, b) {
-    var days = Math.round((b - a) / 864e5) + 1;
-    if (days < 60) return days + ' days';
-    var months = Math.round(days / 30.44);
-    if (months < 24) return 'About ' + months + ' months';
-    return 'About ' + Math.round(days / 365.25) + ' years';
-  }
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
   var phone = window.matchMedia('(max-width: 759px)');
 
@@ -171,6 +164,34 @@
     // Lanes
     var lanes = $('lanes');
     lanes.textContent = '';
+    // One grid layer spanning every lane, so vertical lines never break
+    // between rows (rows can differ in height when a label wraps).
+    var grid = el('div', 'grid');
+    grid.setAttribute('aria-hidden', 'true');
+    if (cur && cur.e >= a && cur.s < b) {
+      if (cur.end) {
+        var band = el('span', 'guide-band');
+        band.style.left = pct(Math.max(cur.s, a));
+        band.style.width = ((Math.min(cur.e, b) - Math.max(cur.s, a)) / (b - a)) * 100 + '%';
+        grid.appendChild(band);
+      }
+      if (cur.s >= a) {
+        var gl = el('span', 'guide-line');
+        gl.style.left = pct(cur.s);
+        grid.appendChild(gl);
+      }
+    }
+    years.forEach(function (y) {
+      var t = el('span', 'tick' + (!allYears || y % 5 === 0 ? ' major' : ''));
+      t.style.left = pct(y);
+      grid.appendChild(t);
+    });
+    if (annVisible) {
+      var al = el('span', 'ann-line');
+      al.style.left = annX;
+      grid.appendChild(al);
+    }
+    lanes.appendChild(grid);
     cats.forEach(function (c) {
       if (state.off[c.id]) return;
       var its = vis.filter(function (it) { return it.cat === c; });
@@ -188,30 +209,6 @@
       var track = el('div', 'track');
       track.setAttribute('role', 'group');
       track.setAttribute('aria-label', c.id);
-      // selected-item highlight
-      if (cur && cur.e >= a && cur.s < b) {
-        if (cur.end) {
-          var band = el('span', 'guide-band');
-          band.style.left = pct(Math.max(cur.s, a));
-          band.style.width = ((Math.min(cur.e, b) - Math.max(cur.s, a)) / (b - a)) * 100 + '%';
-          track.appendChild(band);
-        }
-        if (cur.s >= a) {
-          var gl = el('span', 'guide-line');
-          gl.style.left = pct(cur.s);
-          track.appendChild(gl);
-        }
-      }
-      years.forEach(function (y) {
-        var t = el('span', 'tick' + (!allYears || y % 5 === 0 ? ' major' : ''));
-        t.style.left = pct(y);
-        track.appendChild(t);
-      });
-      if (annVisible) {
-        var al = el('span', 'ann-line');
-        al.style.left = annX;
-        track.appendChild(al);
-      }
       // pack markers into rows so they do not overlap
       var ends = [];
       its.forEach(function (it) {
@@ -240,7 +237,7 @@
         m.addEventListener('blur', hideTip);
         track.appendChild(m);
       });
-      track.style.height = (Math.max(1, ends.length) * ROW_H + 20) + 'px';
+      track.style.minHeight = (Math.max(1, ends.length) * ROW_H + 20) + 'px';
       row.appendChild(track);
       lanes.appendChild(row);
     });
@@ -250,7 +247,7 @@
     var tip = $('tip'), body = $('tl-body');
     $('tip-date').textContent = it.textDate;
     $('tip-title').textContent = it.title;
-    $('tip-meta').textContent = it.cat.id + (it.media ? ' · Has media' : '') + ' · Click to read';
+    $('tip-meta').textContent = it.cat.id + (it.media ? ' · Has media' : '') + ' · Click to find out more';
     tip.hidden = false;
     var br = btn.getBoundingClientRect(), cr = body.getBoundingClientRect();
     var left = br.left - cr.left;
@@ -308,11 +305,8 @@
     if (!cur) return;
     $('d-swatch').style.setProperty('--c', cur.cat.color);
     $('d-cat').textContent = cur.cat.id;
-    $('d-kind').textContent = cur.end ? 'Date range' : 'Single date';
     $('d-title').textContent = cur.title;
     $('d-date').textContent = cur.textDate;
-    $('d-dur').hidden = !cur.end;
-    $('d-dur').textContent = cur.end ? duration(cur.start, cur.end) : '';
     var text = $('d-text');
     text.textContent = '';
     if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(el('p', null, p)); });
@@ -377,7 +371,19 @@
     if (e.key === 'Escape') {
       if ($('detail').classList.contains('open')) closeSheet();
       else hideTip();
+      return;
     }
+    // Left and right arrow keys step to the previous and next item, like the
+    // Previous and Next buttons. Skipped while typing or with a modifier held.
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var btn = $(e.key === 'ArrowLeft' ? 'prev' : 'next');
+    if (btn.disabled) return;
+    e.preventDefault();
+    hideTip();
+    step(e.key === 'ArrowLeft' ? -1 : 1);
   });
   var onPhoneChange = function () { if (!phone.matches && $('detail').classList.contains('open')) closeSheet(); };
   if (phone.addEventListener) phone.addEventListener('change', onPhoneChange);

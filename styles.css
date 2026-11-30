@@ -115,6 +115,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .track { flex: 1 1 auto; min-width: 0; position: relative; }
 .axis { height: 58px; }
 .axis-label { position: absolute; bottom: 6px; transform: translateX(-50%); font-size: 12.6px; font-weight: 500; letter-spacing: 0.04em; color: var(--dark-pewter); white-space: nowrap; }
+#lanes { position: relative; }
+.grid { position: absolute; top: 0; bottom: 0; left: var(--label-w); right: 0; pointer-events: none; }
 .tick { position: absolute; top: 0; bottom: 0; border-left: 0.5px solid rgba(0, 0, 0, 0.05); }
 .tick.major { border-left-color: rgba(0, 0, 0, 0.12); }
 .guide-line { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--dark-sky); }
@@ -181,7 +183,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .d-eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .swatch { width: 10px; height: 10px; background: var(--c); }
 .d-article h3 { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: 36px; line-height: 1.15; color: var(--black); }
-.d-dates { display: flex; flex-direction: column; gap: 2px; }
+.d-head { display: flex; flex-direction: column; gap: 4px; }
 .d-date { font-family: var(--font-serif); font-size: 22px; line-height: 1.4; }
 .d-text { display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.618; font-weight: 375; }
 .d-text p { margin: 0; }

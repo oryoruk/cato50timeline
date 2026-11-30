@@ -28,7 +28,8 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
    python3 tools/build_data.py "path/to/Cato 50th Timeline - Sheet1.csv"
    ```
 
-3. Reload the page.
+3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=2` to `?v=3`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
+4. Reload the page.
 
 The script lists rows it left out because they have no Start Date in YYYY-MM-DD form.
 
