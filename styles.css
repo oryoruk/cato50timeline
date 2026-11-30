@@ -1,6 +1,6 @@
 /* Cato 50th Anniversary Timeline.
    Look follows the web team's home-page timeline design: white ground, light
-   display sans, gold axis with decade nodes, Cato Blue for the active state.
+   display sans, gold axis with yearly ticks, Cato Blue for the open decade.
    Font and gold are stand-ins until the web team sends the exact values. */
 :root {
   /* Placeholders: swap for the web team's exact values */
@@ -10,8 +10,7 @@
   --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --blue: #3043b4;          /* active decade, focus */
-  --blue-halo: rgba(48, 67, 180, 0.18);
-  --ink: #141210;           /* headings */
+    --ink: #141210;           /* headings */
   --ink-2: #7b756d;         /* second headline line, inactive years */
   --text: #3b3733;          /* body copy */
   --muted: #6e6861;
@@ -74,24 +73,20 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 }
 .sec-line { position: relative; align-self: stretch; height: 28px; margin-right: -24px; }
 .sec-line::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--gold); }
-.sec-line::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 7px;
-  background: repeating-linear-gradient(to right, var(--tick, var(--gold)) 0 1px, transparent 1px 10%);
-}
-.sec-mid { position: absolute; left: 50%; top: 15px; width: 1px; height: 14px; background: var(--tick, var(--gold)); }
-.sec-node {
-  position: absolute; left: 0; top: 6px; z-index: 1; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--paper); border: 2px solid var(--ink);
-  transition: background-color var(--dur-quick) var(--ease), box-shadow var(--dur-quick) var(--ease);
+.sec-tick { position: absolute; top: 15px; width: 1px; height: 7px; background: var(--gold); }
+.sec-tick.mid { height: 13px; }
+.sec-tick.start { top: 5px; height: 21px; width: 2px; }
+/* Open section: a blue bar laid along its stretch of the gold line */
+.sec-bar {
+  position: absolute; left: 0; right: 0; top: 11px; height: 6px; background: var(--blue);
+  transform: scaleX(0); transform-origin: left center; transition: transform 240ms var(--ease);
 }
 .sec-years { display: flex; align-items: baseline; gap: 12px; }
 .sec-year { font-family: var(--font-display); font-weight: 200; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.04em; color: var(--ink-2); transition: color var(--dur-quick) var(--ease); }
 .sec-to { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
 .sec-title { font-size: 20px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
 .sec:hover .sec-year { color: var(--ink); }
-.sec:hover .sec-node { background: var(--gold-tint); }
-.sec[aria-pressed="true"] { --tick: var(--blue); }
-.sec[aria-pressed="true"] .sec-node { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 6px var(--blue-halo); }
+.sec[aria-pressed="true"] .sec-bar { transform: scaleX(1); }
 .sec[aria-pressed="true"] .sec-year,
 .sec[aria-pressed="true"] .sec-to { color: var(--blue); }
 
@@ -145,11 +140,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .ax-line { position: absolute; left: 0; right: 0; bottom: 16px; height: 2px; background: var(--gold); }
 .ax-tick { position: absolute; bottom: 9px; width: 1px; height: 7px; background: var(--gold); }
 .ax-tick.mid { height: 12px; bottom: 4px; }
-.ax-node {
-  position: absolute; bottom: 9px; z-index: 2; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
-  background: var(--paper); border: 2px solid var(--ink);
-}
-.ax-node.active { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 5px var(--blue-halo); }
+.ax-tick.start { width: 2px; height: 20px; bottom: 5px; }
 .axis-label {
   position: absolute; bottom: 28px; transform: translateX(-50%); font-family: var(--font-display); font-size: 15px;
   font-weight: 300; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums;

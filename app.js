@@ -151,8 +151,14 @@
       b.setAttribute('aria-label', s.a + ' ' + s.to + ': ' + s.title);
       var line = el('span', 'sec-line');
       line.setAttribute('aria-hidden', 'true');
-      line.appendChild(el('span', 'sec-node'));
-      line.appendChild(el('span', 'sec-mid'));
+      // A tick for every year (taller at the section start and midpoint) and a
+      // bar along the line that shows when this section is open.
+      line.appendChild(el('span', 'sec-bar'));
+      for (var y = s.a; y < s.b; y++) {
+        var t = el('span', 'sec-tick' + (y === s.a ? ' start' : y === s.a + 5 ? ' mid' : ''));
+        t.style.left = ((y - s.a) / (s.b - s.a)) * 100 + '%';
+        line.appendChild(t);
+      }
       b.appendChild(line);
       var yrs = el('span', 'sec-years');
       yrs.appendChild(el('span', 'sec-year', String(s.a)));
@@ -190,23 +196,18 @@
     var annX = pct(frac(new Date(ANNIVERSARY)));
 
     // Axis
-    // Gold line with a tick for every year, a longer tick mid-section and a
-    // hollow node at the start of each section (blue for the open section).
+    // Gold line with a tick for every year, longer at each section start and
+    // midpoint.
     var isStart = function (y) { return SECTIONS.some(function (s) { return s.a === y; }); };
     var axis = $('axis');
     axis.textContent = '';
     axis.appendChild(el('span', 'ax-line'));
     years.forEach(function (y) {
       var start = isStart(y);
-      if (start) {
-        var n = el('span', 'ax-node' + (!allYears && y === d.a ? ' active' : ''));
-        n.style.left = pct(y);
-        axis.appendChild(n);
-      } else {
-        var t = el('span', 'ax-tick' + (SECTIONS.some(function (s) { return s.a + 5 === y; }) ? ' mid' : ''));
-        t.style.left = pct(y);
-        axis.appendChild(t);
-      }
+      var mid = SECTIONS.some(function (s) { return s.a + 5 === y; });
+      var t = el('span', 'ax-tick' + (start ? ' start' : mid ? ' mid' : ''));
+      t.style.left = pct(y);
+      axis.appendChild(t);
       if (allYears ? start : true) {
         var l = el('span', 'axis-label' + (start ? ' major' : ''), String(y));
         l.style.left = pct(y);
