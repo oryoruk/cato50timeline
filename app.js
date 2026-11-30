@@ -51,6 +51,9 @@
     var y = d.getUTCFullYear();
     return y + (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
   }
+  // Tick length by year: long for decades (1980, 1990...), medium for years
+  // ending in 5, short for the rest.
+  function tickClass(y) { return y % 10 === 0 ? ' ten' : y % 5 === 0 ? ' five' : ''; }
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
   var phone = window.matchMedia('(max-width: 759px)');
 
@@ -151,11 +154,11 @@
       b.setAttribute('aria-label', s.a + ' ' + s.to + ': ' + s.title);
       var line = el('span', 'sec-line');
       line.setAttribute('aria-hidden', 'true');
-      // A tick for every year (taller at the section start and midpoint) and a
-      // bar along the line that shows when this section is open.
+      // A tick for every year (see tickClass) and a bar along the line that
+      // shows when this section is open.
       line.appendChild(el('span', 'sec-bar'));
       for (var y = s.a; y < s.b; y++) {
-        var t = el('span', 'sec-tick' + (y === s.a ? ' start' : y === s.a + 5 ? ' mid' : ''));
+        var t = el('span', 'sec-tick' + tickClass(y));
         t.style.left = ((y - s.a) / (s.b - s.a)) * 100 + '%';
         line.appendChild(t);
       }
@@ -196,20 +199,17 @@
     var annX = pct(frac(new Date(ANNIVERSARY)));
 
     // Axis
-    // Gold line with a tick for every year, longer at each section start and
-    // midpoint.
-    var isStart = function (y) { return SECTIONS.some(function (s) { return s.a === y; }); };
+    // Gold line with a tick for every year (see tickClass). With all years
+    // shown, the decade years are labeled, plus 1977 where the axis starts.
     var axis = $('axis');
     axis.textContent = '';
     axis.appendChild(el('span', 'ax-line'));
     years.forEach(function (y) {
-      var start = isStart(y);
-      var mid = SECTIONS.some(function (s) { return s.a + 5 === y; });
-      var t = el('span', 'ax-tick' + (start ? ' start' : mid ? ' mid' : ''));
+      var t = el('span', 'ax-tick' + tickClass(y));
       t.style.left = pct(y);
       axis.appendChild(t);
-      if (allYears ? start : true) {
-        var l = el('span', 'axis-label' + (start ? ' major' : ''), String(y));
+      if (!allYears || y % 10 === 0 || y === a) {
+        var l = el('span', 'axis-label' + (y % 10 === 0 ? ' major' : ''), String(y));
         l.style.left = pct(y);
         axis.appendChild(l);
       }
@@ -244,7 +244,7 @@
       }
     }
     years.forEach(function (y) {
-      var t = el('span', 'tick' + (isStart(y) ? ' major' : ''));
+      var t = el('span', 'tick' + (y % 10 === 0 ? ' major' : ''));
       t.style.left = pct(y);
       grid.appendChild(t);
     });

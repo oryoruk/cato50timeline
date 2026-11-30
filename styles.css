@@ -74,8 +74,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .sec-line { position: relative; align-self: stretch; height: 28px; margin-right: -24px; }
 .sec-line::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--gold); }
 .sec-tick { position: absolute; top: 15px; width: 1px; height: 7px; background: var(--gold); }
-.sec-tick.mid { height: 13px; }
-.sec-tick.start { top: 5px; height: 21px; width: 2px; }
+.sec-tick.five { height: 12px; }
+.sec-tick.ten { top: 5px; height: 21px; width: 2px; margin-left: -0.5px; }
 /* Open section: a blue bar laid along its stretch of the gold line */
 .sec-bar {
   position: absolute; left: 0; right: 0; top: 11px; height: 6px; background: var(--blue);
@@ -139,8 +139,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .axis { height: 68px; }
 .ax-line { position: absolute; left: 0; right: 0; bottom: 16px; height: 2px; background: var(--gold); }
 .ax-tick { position: absolute; bottom: 9px; width: 1px; height: 7px; background: var(--gold); }
-.ax-tick.mid { height: 12px; bottom: 4px; }
-.ax-tick.start { width: 2px; height: 20px; bottom: 5px; }
+.ax-tick.five { height: 12px; bottom: 4px; }
+.ax-tick.ten { width: 2px; height: 20px; bottom: 5px; margin-left: -0.5px; }
 .axis-label {
   position: absolute; bottom: 28px; transform: translateX(-50%); font-family: var(--font-display); font-size: 15px;
   font-weight: 300; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums;
