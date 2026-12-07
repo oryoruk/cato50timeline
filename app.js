@@ -373,7 +373,7 @@
     var cur = current(), vis = visible();
     var idx = cur ? vis.indexOf(cur) : -1;
     if (!cur) return;
-    $('d-swatch').style.setProperty('--c', cur.cat.color);
+    document.querySelector('.d-eyebrow').style.setProperty('--c', cur.cat.color);
     $('d-cat').textContent = cur.cat.id;
     $('d-title').textContent = cur.title;
     $('d-date').textContent = cur.textDate;
