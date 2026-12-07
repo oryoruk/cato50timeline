@@ -74,14 +74,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .strip-gutter { flex: 0 0 var(--label-w); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-right: 16px; }
 /* "Decades" sits level with the gold line, like "Categories" above */
 .strip-label { min-width: 0; line-height: 28px; }
-/* "All years": the strip's default choice, styled like a decade */
-.sec-all { padding-right: 0; }
-.sec-all .sec-years { flex-wrap: wrap; gap: 2px 8px; }
-.sec-all[aria-pressed="true"] .sec-year,
-.sec-all[aria-pressed="true"] .sec-to { color: var(--blue); }
-.sec-all .sec-years { transition: opacity var(--dur-quick) var(--ease); }
-.sec-all.dim .sec-years { opacity: 0.35; }
-.sec-all.dim:hover .sec-years, .sec-all.dim:focus-visible .sec-years { opacity: 0.8; }
 .sec-strip { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 10fr 10fr 10fr 10fr 11fr; padding-bottom: 8px; }
 .sec {
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0;

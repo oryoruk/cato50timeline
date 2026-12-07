@@ -187,10 +187,8 @@
       b.addEventListener('mouseleave', function () { previewSection(null); });
       box.appendChild(b);
     });
-    $('all-years').setAttribute('aria-pressed', state.decade === 'all' ? 'true' : 'false');
     $('show-all').hidden = state.decade === 'all';
     box.classList.toggle('has-open', state.decade !== 'all'); // dims the other decades
-    $('all-years').classList.toggle('dim', state.decade !== 'all');
     // Where the strip scrolls sideways (tablet, phone), bring the open decade into view.
     var open = box.querySelector('[aria-pressed="true"]');
     if (open && box.scrollWidth > box.clientWidth) box.scrollLeft = open.offsetLeft - box.offsetLeft - 16;
@@ -508,7 +506,6 @@
   $('next').addEventListener('click', function () { step(1); });
   $('sheet-close').addEventListener('click', closeSheet);
   $('show-all').addEventListener('click', function () { setSection('all'); });
-  $('all-years').addEventListener('click', function () { setSection('all'); });
   $('filter-reset').addEventListener('click', showAllCats);
   // Links from the home page (or a pasted link) can change the hash while the
   // page is open.
