@@ -552,11 +552,22 @@
     renderDetail();
   }
 
-  $('prev').addEventListener('click', function () { step(-1); });
-  $('next').addEventListener('click', function () { step(1); });
-  $('sheet-close').addEventListener('click', closeSheet);
-  $('show-all').addEventListener('click', function () { setSection('all'); });
-  $('filter-reset').addEventListener('click', showAllCats);
+  // The page's fixed buttons are handled by one listener on the document,
+  // matched by id when clicked. Some security tools and browser extensions
+  // rewrite page content after it loads, which drops listeners attached to
+  // the buttons themselves; a document listener survives that.
+  var actions = {
+    'prev': function () { step(-1); },
+    'next': function () { step(1); },
+    'sheet-close': closeSheet,
+    'show-all': function () { setSection('all'); },
+    'filter-reset': showAllCats
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('button[id]');
+    if (!b || !actions[b.id] || b.disabled) return;
+    actions[b.id]();
+  });
   // Links from the home page (or a pasted link) can change the hash while the
   // page is open.
   window.addEventListener('hashchange', function () {
