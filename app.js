@@ -86,18 +86,14 @@
   items.forEach(function (it) { itemById[it.id] = it; });
 
   // ---- State --------------------------------------------------------------
-  var state = { off: {}, decade: 'all', sel: items.length ? items[0].id : null };
+  // Nothing is selected until someone opens an item (or a link names one).
+  var state = { off: {}, decade: 'all', sel: null };
   var sectionById = {};
   SECTIONS.forEach(function (s) { sectionById[s.id] = s; });
   function applyHash() {
     var h = location.hash.slice(1);
     if (itemById[h]) { state.sel = h; return true; }
-    if (sectionById[h]) {
-      state.decade = h;
-      var first = firstInSection();
-      if (first) state.sel = first.id;
-      return true;
-    }
+    if (sectionById[h]) { state.decade = h; return true; }
     return false;
   }
   var fromHash = location.hash.slice(1);
@@ -145,11 +141,19 @@
   // Choose a section ('all' for every year) and select its first item.
   function setSection(id) {
     state.decade = sectionById[id] ? id : 'all';
+    // With the item panel open, move it to the decade's first item.
     var first = firstInSection();
-    if (first && state.decade !== 'all') state.sel = first.id;
-    if (history.replaceState) history.replaceState(null, '', state.decade === 'all' ? '#' + state.sel : '#' + state.decade);
+    if (first && state.decade !== 'all' && isOpen()) state.sel = first.id;
+    setHash();
     render();
   }
+  // The address names the open item, else the open decade, else nothing.
+  function setHash() {
+    if (!history.replaceState) return;
+    var h = isOpen() && state.sel ? state.sel : state.decade !== 'all' ? state.decade : '';
+    history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+  }
+  function isOpen() { return $('detail').classList.contains('open'); }
 
   function renderSections() {
     var box = $('sections');
@@ -295,7 +299,7 @@
         m.setAttribute('aria-label', it.title + ', ' + it.textDate);
         m.dataset.id = it.id;
         m.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
-        m.addEventListener('click', function () { select(it.id); });
+        m.addEventListener('click', function () { select(it.id, m); });
         m.addEventListener('mouseenter', function () { showTip(m, it); });
         m.addEventListener('mouseleave', hideTip);
         m.addEventListener('focus', function () { showTip(m, it); });
@@ -396,20 +400,22 @@
     if (!vis.length) return;
     var idx = cur ? vis.indexOf(cur) : -1;
     var i = idx === -1 ? 0 : Math.min(vis.length - 1, Math.max(0, idx + delta));
-    select(vis[i].id);
+    select(vis[i].id, isOpen() ? null : document.activeElement);
   }
 
+  // Select an item and show it in the item panel (a side panel on wider
+  // screens, a full-screen sheet on phones). `opener` gets focus back on close.
   function select(id, opener) {
     state.sel = id;
-    if (history.replaceState) history.replaceState(null, '', '#' + id);
     renderTimeline();
     renderList();
     renderDetail();
-    if (phone.matches && opener) openSheet(opener);
-    if (phone.matches && $('detail').classList.contains('open')) $('detail').scrollTop = 0;
+    if (!isOpen()) openSheet(opener || $('timeline'));
+    $('detail').scrollTop = 0;
+    setHash();
     // keep keyboard focus on the marker that was chosen
     var again = document.querySelector('.mk[data-id="' + id + '"]');
-    if (again && document.activeElement === document.body && !phone.matches) again.focus({ preventScroll: true });
+    if (again && (document.activeElement === document.body || !document.activeElement) && !phone.matches) again.focus({ preventScroll: true });
   }
 
   function openSheet(opener) {
@@ -421,7 +427,8 @@
   function closeSheet() {
     $('detail').classList.remove('open');
     document.body.classList.remove('sheet-open');
-    var back = returnFocus && document.querySelector('.m-btn[data-id="' + state.sel + '"]');
+    setHash();
+    var back = returnFocus && document.querySelector((phone.matches ? '.m-btn' : '.mk') + '[data-id="' + state.sel + '"]');
     (back || returnFocus || $('timeline')).focus();
     if (back) back.scrollIntoView({ block: 'center' });
   }
@@ -454,9 +461,10 @@
       else hideTip();
       return;
     }
-    // Left and right arrow keys step to the previous and next item, like the
-    // Previous and Next buttons. Skipped while typing or with a modifier held.
+    // While an item is showing, the left and right arrow keys step to the
+    // previous and next item, like the Previous and Next buttons. Skipped while typing or with a modifier held.
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (!isOpen()) return; // only while an item is showing
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
@@ -466,11 +474,6 @@
     hideTip();
     step(e.key === 'ArrowLeft' ? -1 : 1);
   });
-  var onPhoneChange = function () {
-    if (phone.matches) return;
-    if ($('detail').classList.contains('open')) closeSheet();
-  };
-  if (phone.addEventListener) phone.addEventListener('change', onPhoneChange);
   window.addEventListener('scroll', hideTip, { passive: true });
 
   if (!items.length) {
@@ -479,5 +482,5 @@
     return;
   }
   render();
-  if (fromHash && itemById[fromHash] && phone.matches) openSheet($('timeline'));
+  if (fromHash && itemById[fromHash]) openSheet($('timeline'));
 })();

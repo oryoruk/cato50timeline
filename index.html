@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..600&family=Inter:wght@300..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <a class="skip-link" href="#timeline">Skip to the timeline</a>
@@ -67,9 +67,9 @@
     <p class="empty" id="empty" hidden>No items match these filters. Turn on more categories or choose another decade.</p>
   </section>
 
-  <section class="detail" id="detail" aria-label="Selected item" tabindex="-1">
+  <aside class="detail" id="detail" aria-label="Selected item" tabindex="-1">
     <div class="sheet-bar">
-      <button type="button" class="back-btn" id="sheet-close"><span aria-hidden="true">←</span> Back to the timeline</button>
+      <button type="button" class="back-btn" id="sheet-close"><span class="on-phone"><span aria-hidden="true">←</span> Back to the timeline</span><span class="on-wide">Close <span aria-hidden="true">✕</span></span></button>
       <span class="muted" id="sheet-pos"></span>
     </div>
     <div class="detail-inner">
@@ -97,7 +97,7 @@
         </div>
       </article>
     </div>
-  </section>
+  </aside>
 </main>
 
 <footer class="footer">
@@ -106,7 +106,7 @@
   </div>
 </footer>
 
-<script src="data/timeline-data.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="data/timeline-data.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
