@@ -182,10 +182,15 @@
       b.appendChild(el('span', 'sec-title', s.title));
       // Clicking the open section again goes back to all years.
       b.addEventListener('click', function () { setSection(on ? 'all' : s.id); });
+      // Hovering a decade also marks its stretch of the year axis.
+      b.addEventListener('mouseenter', function () { previewSection(s.id); });
+      b.addEventListener('mouseleave', function () { previewSection(null); });
       box.appendChild(b);
     });
+    $('all-years').setAttribute('aria-pressed', state.decade === 'all' ? 'true' : 'false');
     $('show-all').hidden = state.decade === 'all';
     box.classList.toggle('has-open', state.decade !== 'all'); // dims the other decades
+    $('all-years').classList.toggle('dim', state.decade !== 'all');
     // Where the strip scrolls sideways (tablet, phone), bring the open decade into view.
     var open = box.querySelector('[aria-pressed="true"]');
     if (open && box.scrollWidth > box.clientWidth) box.scrollLeft = open.offsetLeft - box.offsetLeft - 16;
@@ -196,7 +201,9 @@
     var d = decade(), a = d.a, b = d.b;
     var pct = function (v) { return ((v - a) / (b - a)) * 100 + '%'; };
     var vis = visible(), cur = current();
-    $('status').textContent = (allYearsLabel(d)) + ' · Showing ' + vis.length + ' of ' + items.length + ' items';
+    var status = $('status');
+    status.textContent = (allYearsLabel(d)) + ' · Showing ' + vis.length + ' of ' + items.length + ' items';
+    if (d.id === 'all') status.appendChild(el('span', 'status-hint', ' · Choose a decade to zoom in'));
     $('empty').hidden = vis.length > 0;
     hideTip();
 
@@ -222,6 +229,10 @@
         axis.appendChild(l);
       }
     });
+    // With all years shown, the axis is a shortcut to the decades: hovering
+    // marks the decade under the pointer, clicking zooms to it.
+    axis.classList.toggle('zoomable', allYears);
+    axis.appendChild(el('span', 'zoom-band'));
     if (annVisible) {
       var line = el('span', 'ann-line');
       line.style.left = annX;
@@ -251,6 +262,7 @@
         grid.appendChild(gl);
       }
     }
+    grid.appendChild(el('span', 'zoom-band'));
     years.forEach(function (y) {
       var t = el('span', 'tick' + (y % 10 === 0 ? ' major' : ''));
       t.style.left = pct(y);
@@ -325,6 +337,55 @@
     tip.style.top = (br.bottom - cr.top + 8) + 'px';
   }
   function hideTip() { $('tip').hidden = true; }
+
+  // ---- Decade preview -----------------------------------------------------
+  // Marks a decade's stretch on the axis and down the chart, and lights its
+  // bar in the strip. Only in the all-years view; null clears it.
+  var previewing = null;
+  function previewSection(id) {
+    var s = state.decade === 'all' ? sectionById[id] : null;
+    if ((s && s.id) === previewing) return;
+    previewing = s ? s.id : null;
+    var left = s ? ((s.a - ALL.a) / (ALL.b - ALL.a)) * 100 + '%' : '0';
+    var width = s ? ((s.b - s.a) / (ALL.b - ALL.a)) * 100 + '%' : '0';
+    document.querySelectorAll('.zoom-band').forEach(function (z) {
+      z.classList.toggle('on', !!s);
+      if (s) { z.style.left = left; z.style.width = width; }
+    });
+    $('sections').querySelectorAll('.sec').forEach(function (b, i) {
+      b.classList.toggle('preview', !!s && SECTIONS[i].id === s.id);
+    });
+  }
+  function sectionAt(e) {
+    var r = $('axis').getBoundingClientRect();
+    var y = ALL.a + ((e.clientX - r.left) / r.width) * (ALL.b - ALL.a);
+    return SECTIONS.filter(function (s) { return y >= s.a && y < s.b; })[0] || null;
+  }
+  function showZoomTip(s, e) {
+    var tip = $('tip'), body = $('tl-body'), cr = body.getBoundingClientRect();
+    $('tip-date').textContent = s.a + ' ' + s.to;
+    $('tip-title').textContent = s.title;
+    $('tip-meta').textContent = 'Click to zoom in';
+    tip.hidden = false;
+    var left = Math.min(Math.max(0, e.clientX - cr.left - 24), cr.width - tip.offsetWidth);
+    tip.style.left = left + 'px';
+    tip.style.top = ($('axis').getBoundingClientRect().bottom - cr.top + 8) + 'px';
+  }
+  $('axis').addEventListener('mousemove', function (e) {
+    if (state.decade !== 'all') return;
+    var s = sectionAt(e);
+    previewSection(s && s.id);
+    if (s) showZoomTip(s, e); else hideTip();
+  });
+  $('axis').addEventListener('mouseleave', function () { previewSection(null); hideTip(); });
+  $('axis').addEventListener('click', function (e) {
+    if (state.decade !== 'all') return;
+    var s = sectionAt(e);
+    if (!s) return;
+    previewSection(null);
+    hideTip();
+    setSection(s.id);
+  });
 
   // ---- Phone list ---------------------------------------------------------
   function renderList() {
@@ -435,6 +496,7 @@
 
   // ---- Wire up ------------------------------------------------------------
   function render() {
+    previewing = null;
     renderChips();
     renderSections();
     renderTimeline();
@@ -446,6 +508,7 @@
   $('next').addEventListener('click', function () { step(1); });
   $('sheet-close').addEventListener('click', closeSheet);
   $('show-all').addEventListener('click', function () { setSection('all'); });
+  $('all-years').addEventListener('click', function () { setSection('all'); });
   $('filter-reset').addEventListener('click', showAllCats);
   // Links from the home page (or a pasted link) can change the hash while the
   // page is open.

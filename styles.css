@@ -71,7 +71,17 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 /* The strip sits on the timeline, over the plot area: columns are sized by
    the years each section covers, so each one lines up over its own years. */
 .strip-row { display: flex; }
-.strip-gutter { flex: 0 0 var(--label-w); }
+.strip-gutter { flex: 0 0 var(--label-w); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-right: 16px; }
+/* "Decades" sits level with the gold line, like "Categories" above */
+.strip-label { min-width: 0; line-height: 28px; }
+/* "All years": the strip's default choice, styled like a decade */
+.sec-all { padding-right: 0; }
+.sec-all .sec-years { flex-wrap: wrap; gap: 2px 8px; }
+.sec-all[aria-pressed="true"] .sec-year,
+.sec-all[aria-pressed="true"] .sec-to { color: var(--blue); }
+.sec-all .sec-years { transition: opacity var(--dur-quick) var(--ease); }
+.sec-all.dim .sec-years { opacity: 0.35; }
+.sec-all.dim:hover .sec-years, .sec-all.dim:focus-visible .sec-years { opacity: 0.8; }
 .sec-strip { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 10fr 10fr 10fr 10fr 11fr; padding-bottom: 8px; }
 .sec {
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0;
@@ -93,6 +103,12 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .sec-title { font-size: 20px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
 .sec:hover .sec-year { color: var(--ink); }
 .sec[aria-pressed="true"] .sec-bar { transform: scaleX(1); }
+/* Hover preview: the bar slides in at partial strength */
+.sec-bar { transition: transform 240ms var(--ease), opacity var(--dur-quick) var(--ease); }
+.sec[aria-pressed="false"]:hover .sec-bar,
+.sec[aria-pressed="false"]:focus-visible .sec-bar,
+.sec.preview .sec-bar { transform: scaleX(1); opacity: 0.3; }
+.sec.preview .sec-year { color: var(--ink); }
 /* With a decade open, the others fade back (ticks and line stay gold) */
 .sec-years, .sec-title { transition: opacity var(--dur-quick) var(--ease); }
 .has-open .sec[aria-pressed="false"] .sec-years,
@@ -140,6 +156,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .tl-filters .link-btn { align-self: center; }
 .tl-status { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; min-height: 44px; }
 .status { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status-hint { color: var(--blue); font-weight: 500; }
 
 .tl-body { position: relative; border-bottom: 1px solid var(--hair); }
 .row { display: flex; border-top: 1px solid var(--hair); }
@@ -165,6 +182,11 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   font-weight: 300; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .axis-label.major { color: var(--ink); font-weight: 400; }
+/* All-years view: the axis is a shortcut to the decades */
+.axis.zoomable { cursor: zoom-in; }
+.zoom-band { position: absolute; top: 0; bottom: 0; width: 0; background: rgba(48, 67, 180, 0.05); opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) var(--ease); }
+.axis .zoom-band { background: rgba(48, 67, 180, 0.08); border-bottom: 3px solid rgba(48, 67, 180, 0.45); bottom: 15px; }
+.zoom-band.on { opacity: 1; }
 
 #lanes { position: relative; }
 .grid { position: absolute; top: 0; bottom: 0; left: var(--label-w); right: 0; pointer-events: none; }
