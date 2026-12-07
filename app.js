@@ -124,7 +124,6 @@
       b.type = 'button';
       b.style.setProperty('--c', c.color);
       b.setAttribute('aria-pressed', state.off[c.id] ? 'false' : 'true');
-      b.appendChild(el('span', 'sw')).setAttribute('aria-hidden', 'true');
       b.appendChild(el('span', null, c.id));
       b.appendChild(el('span', 'count', String(counts[c.id] || 0)));
       b.addEventListener('click', function () { toggleCat(c.id); });
@@ -264,9 +263,8 @@
       if (!its.length) return; // no items from this category in view
       var row = el('div', 'row');
       var label = el('div', 'lane-label');
+      label.style.setProperty('--c', c.color); // drawn as a stripe on the label's left edge
       var name = el('span', 'lane-name');
-      name.style.setProperty('--c', c.color);
-      name.appendChild(el('span', 'sw')).setAttribute('aria-hidden', 'true');
       name.appendChild(document.createTextNode(c.id));
       label.appendChild(name);
       label.appendChild(el('span', 'lane-count', plural(its.length, 'item')));
