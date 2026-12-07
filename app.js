@@ -181,6 +181,7 @@
       box.appendChild(b);
     });
     $('show-all').hidden = state.decade === 'all';
+    box.classList.toggle('has-open', state.decade !== 'all'); // dims the other decades
     // Where the strip scrolls sideways (tablet, phone), bring the open decade into view.
     var open = box.querySelector('[aria-pressed="true"]');
     if (open && box.scrollWidth > box.clientWidth) box.scrollLeft = open.offsetLeft - box.offsetLeft - 16;
