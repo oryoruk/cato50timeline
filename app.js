@@ -54,6 +54,7 @@
   // Tick length by year: long for decades (1980, 1990...), medium for years
   // ending in 5, short for the rest.
   function tickClass(y) { return y % 10 === 0 ? ' ten' : y % 5 === 0 ? ' five' : ''; }
+  function allYearsLabel(d) { return d.id === 'all' ? 'All years' : d.a + ' ' + d.to; }
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
   var phone = window.matchMedia('(max-width: 759px)');
 
@@ -126,12 +127,22 @@
       b.appendChild(el('span', 'sw')).setAttribute('aria-hidden', 'true');
       b.appendChild(el('span', null, c.id));
       b.appendChild(el('span', 'count', String(counts[c.id] || 0)));
-      b.addEventListener('click', function () {
-        state.off[c.id] = !state.off[c.id];
-        render();
-      });
+      b.addEventListener('click', function () { toggleCat(c.id); });
       box.appendChild(b);
     });
+    var off = hiddenCount();
+    $('filter-open').textContent = off ? 'Filter categories · ' + off + ' hidden' : 'Filter categories';
+    $('filter-reset').hidden = !off;
+  }
+
+  function hiddenCount() { return cats.filter(function (c) { return state.off[c.id]; }).length; }
+  function toggleCat(id) {
+    state.off[id] = !state.off[id];
+    render();
+  }
+  function showAllCats() {
+    state.off = {};
+    render();
   }
 
   // Choose a section ('all' for every year) and select its first item.
@@ -183,12 +194,7 @@
     var d = decade(), a = d.a, b = d.b;
     var pct = function (v) { return ((v - a) / (b - a)) * 100 + '%'; };
     var vis = visible(), cur = current();
-    var h2 = $('range-label');
-    h2.textContent = '';
-    h2.appendChild(el('span', null, String(d.a)));
-    h2.appendChild(el('span', 'to', d.to));
-    $('range-sub').textContent = d.title;
-    $('status').textContent = 'Showing ' + vis.length + ' of ' + items.length + ' items';
+    $('status').textContent = (allYearsLabel(d)) + ' · Showing ' + vis.length + ' of ' + items.length + ' items';
     $('empty').hidden = vis.length > 0;
     hideTip();
 
@@ -254,18 +260,43 @@
       grid.appendChild(al);
     }
     lanes.appendChild(grid);
+    // Column head above the row labels: what they are, and a reset.
+    var head = $('lane-head');
+    head.textContent = '';
+    head.appendChild(el('span', 'section-label', 'Categories'));
+    if (hiddenCount()) {
+      var reset = el('button', 'link-btn', 'Show all');
+      reset.type = 'button';
+      reset.addEventListener('click', showAllCats);
+      head.appendChild(reset);
+    }
+    var ranged = inRange();
     cats.forEach(function (c) {
-      if (state.off[c.id]) return;
-      var its = vis.filter(function (it) { return it.cat === c; });
-      if (!its.length) return; // no items from this category in view
-      var row = el('div', 'row');
-      var label = el('div', 'lane-label');
+      var inView = ranged.filter(function (it) { return it.cat === c; });
+      if (!inView.length) return; // no items from this category in view
+      var on = !state.off[c.id];
+      var its = on ? inView : [];
+      var row = el('div', 'row' + (on ? '' : ' row-off'));
+      // The row label is the category's filter: click to hide or show the row.
+      var label = el('button', 'lane-label');
+      label.type = 'button';
+      label.setAttribute('aria-pressed', on ? 'true' : 'false');
+      label.setAttribute('aria-label', (on ? 'Hide ' : 'Show ') + c.id + ' (' + plural(inView.length, 'item') + ')');
+      label.style.setProperty('--c', c.color);
       var name = el('span', 'lane-name');
-      name.style.setProperty('--c', c.color);
       name.appendChild(el('span', 'sw')).setAttribute('aria-hidden', 'true');
       name.appendChild(document.createTextNode(c.id));
       label.appendChild(name);
-      label.appendChild(el('span', 'lane-count', plural(its.length, 'item')));
+      var count = el('span', 'lane-count');
+      count.appendChild(el('span', null, plural(inView.length, 'item')));
+      count.appendChild(el('span', 'lane-action', on ? 'Hide' : 'Show'));
+      label.appendChild(count);
+      label.addEventListener('click', function () {
+        toggleCat(c.id);
+        var again = document.querySelector('.lane-label[data-cat="' + c.id + '"]');
+        if (again) again.focus();
+      });
+      label.dataset.cat = c.id;
       row.appendChild(label);
 
       var track = el('div', 'track');
@@ -299,6 +330,7 @@
         m.addEventListener('blur', hideTip);
         track.appendChild(m);
       });
+      if (!on) { row.appendChild(track); lanes.appendChild(row); return; }
       track.style.minHeight = (Math.max(1, ends.length) * ROW_H + 20) + 'px';
       row.appendChild(track);
       lanes.appendChild(row);
@@ -436,6 +468,20 @@
   $('next').addEventListener('click', function () { step(1); });
   $('sheet-close').addEventListener('click', closeSheet);
   $('show-all').addEventListener('click', function () { setSection('all'); });
+  // Phone: categories live in a full-screen sheet behind the Filter button.
+  function openFilters() {
+    $('filter-sheet').hidden = false;
+    document.body.classList.add('sheet-open');
+    $('filter-done').focus();
+  }
+  function closeFilters() {
+    $('filter-sheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+    $('filter-open').focus();
+  }
+  $('filter-open').addEventListener('click', openFilters);
+  $('filter-done').addEventListener('click', closeFilters);
+  $('filter-reset').addEventListener('click', showAllCats);
   // Links from the home page (or a pasted link) can change the hash while the
   // page is open.
   window.addEventListener('hashchange', function () {
@@ -446,13 +492,15 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if ($('detail').classList.contains('open')) closeSheet();
+      if (!$('filter-sheet').hidden) closeFilters();
+      else if ($('detail').classList.contains('open')) closeSheet();
       else hideTip();
       return;
     }
     // Left and right arrow keys step to the previous and next item, like the
     // Previous and Next buttons. Skipped while typing or with a modifier held.
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (!$('filter-sheet').hidden) return;
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
@@ -462,7 +510,11 @@
     hideTip();
     step(e.key === 'ArrowLeft' ? -1 : 1);
   });
-  var onPhoneChange = function () { if (!phone.matches && $('detail').classList.contains('open')) closeSheet(); };
+  var onPhoneChange = function () {
+    if (phone.matches) return;
+    if ($('detail').classList.contains('open')) closeSheet();
+    if (!$('filter-sheet').hidden) closeFilters();
+  };
   if (phone.addEventListener) phone.addEventListener('change', onPhoneChange);
   window.addEventListener('scroll', hideTip, { passive: true });
 

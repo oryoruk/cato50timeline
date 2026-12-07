@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..600&family=Inter:wght@300..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#timeline">Skip to the timeline</a>
@@ -28,37 +28,22 @@
 </header>
 
 <main class="wrap page">
-  <nav class="sections" aria-label="Decades">
-    <div class="sec-strip" id="sections"></div>
-  </nav>
-
-  <section class="filters" aria-label="Filters">
-    <div class="filter-row">
-      <span class="section-label" id="cat-label">Categories</span>
-      <div class="chips" id="chips" role="group" aria-labelledby="cat-label"></div>
-    </div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="lg-point"></i>Single date</span>
-      <span><i class="lg-range"></i>Date range</span>
-      <span><i class="lg-point lg-media"></i>Has media</span>
-      <span><i class="lg-ann"></i>50th anniversary</span>
-    </div>
-  </section>
-
-  <section class="timeline" id="timeline" aria-labelledby="range-label" tabindex="-1">
-    <div class="tl-head">
-      <div class="tl-title">
-        <h2 id="range-label"></h2>
-        <span class="tl-sub" id="range-sub"></span>
-      </div>
-      <div class="tl-side">
-        <span class="status" id="status" aria-live="polite"></span>
+  <section class="timeline" id="timeline" aria-labelledby="tl-heading" tabindex="-1">
+    <h2 class="sr-only" id="tl-heading">Timeline</h2>
+    <div class="tl-bar">
+      <span class="status" id="status" aria-live="polite"></span>
+      <div class="tl-actions">
+        <button type="button" class="btn btn-filter" id="filter-open" aria-haspopup="dialog">Filter categories</button>
         <button type="button" class="btn" id="show-all" hidden>Show all years</button>
       </div>
     </div>
+    <div class="strip-row">
+      <div class="strip-gutter" aria-hidden="true"></div>
+      <nav class="sec-strip" id="sections" aria-label="Decades"></nav>
+    </div>
     <div class="tl-body" id="tl-body">
       <div class="row axis-row">
-        <div class="lane-label"></div>
+        <div class="lane-label lane-head" id="lane-head"></div>
         <div class="track axis" id="axis"></div>
       </div>
       <div id="lanes"></div>
@@ -68,9 +53,27 @@
         <span class="tip-meta" id="tip-meta"></span>
       </div>
     </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="lg-point"></i>Single date</span>
+      <span><i class="lg-range"></i>Date range</span>
+      <span><i class="lg-point lg-media"></i>Has media</span>
+      <span><i class="lg-ann"></i>50th anniversary</span>
+      <span class="legend-hint">Click a category name to hide or show its row.</span>
+    </div>
     <div class="mlist" id="mlist"></div>
     <p class="empty" id="empty" hidden>No items match these filters. Turn on more categories or choose another decade.</p>
   </section>
+
+  <div class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-title" hidden>
+    <div class="sheet-bar">
+      <h2 class="filter-title" id="filter-title">Categories</h2>
+      <button type="button" class="back-btn" id="filter-done">Done</button>
+    </div>
+    <div class="filter-body">
+      <div class="chips" id="chips" role="group" aria-labelledby="filter-title"></div>
+      <button type="button" class="link-btn" id="filter-reset">Show all categories</button>
+    </div>
+  </div>
 
   <section class="detail" id="detail" aria-label="Selected item" tabindex="-1">
     <div class="sheet-bar">
@@ -111,7 +114,7 @@
   </div>
 </footer>
 
-<script src="data/timeline-data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data/timeline-data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
