@@ -279,7 +279,12 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
    sits beside the chart instead of covering its right end. */
 @media (min-width: 1200px) {
   .page { transition: margin-right 280ms var(--ease); }
-  body.sheet-open .page { max-width: none; margin-left: 0; margin-right: var(--panel-w); }
+  /* Keep the page's left edge and maximum width where they were; only pull
+     the right edge in, and only as far as needed to clear the panel. */
+  body.sheet-open .page {
+    margin-left: max(0px, (100% - 1344px) / 2);
+    margin-right: max(var(--panel-w), (100% - 1344px) / 2);
+  }
   /* the decade strip is narrower then: let years wrap and step the type down */
   body.sheet-open .sec-years { flex-wrap: wrap; gap: 2px 8px; }
   body.sheet-open .sec-year { font-size: 34px; }
