@@ -130,9 +130,7 @@
       b.addEventListener('click', function () { toggleCat(c.id); });
       box.appendChild(b);
     });
-    var off = hiddenCount();
-    $('filter-open').textContent = off ? 'Filter categories · ' + off + ' hidden' : 'Filter categories';
-    $('filter-reset').hidden = !off;
+    $('filter-reset').hidden = !hiddenCount();
   }
 
   function hiddenCount() { return cats.filter(function (c) { return state.off[c.id]; }).length; }
@@ -260,43 +258,18 @@
       grid.appendChild(al);
     }
     lanes.appendChild(grid);
-    // Column head above the row labels: what they are, and a reset.
-    var head = $('lane-head');
-    head.textContent = '';
-    head.appendChild(el('span', 'section-label', 'Categories'));
-    if (hiddenCount()) {
-      var reset = el('button', 'link-btn', 'Show all');
-      reset.type = 'button';
-      reset.addEventListener('click', showAllCats);
-      head.appendChild(reset);
-    }
-    var ranged = inRange();
     cats.forEach(function (c) {
-      var inView = ranged.filter(function (it) { return it.cat === c; });
-      if (!inView.length) return; // no items from this category in view
-      var on = !state.off[c.id];
-      var its = on ? inView : [];
-      var row = el('div', 'row' + (on ? '' : ' row-off'));
-      // The row label is the category's filter: click to hide or show the row.
-      var label = el('button', 'lane-label');
-      label.type = 'button';
-      label.setAttribute('aria-pressed', on ? 'true' : 'false');
-      label.setAttribute('aria-label', (on ? 'Hide ' : 'Show ') + c.id + ' (' + plural(inView.length, 'item') + ')');
-      label.style.setProperty('--c', c.color);
+      if (state.off[c.id]) return; // turned off with the category buttons
+      var its = vis.filter(function (it) { return it.cat === c; });
+      if (!its.length) return; // no items from this category in view
+      var row = el('div', 'row');
+      var label = el('div', 'lane-label');
       var name = el('span', 'lane-name');
+      name.style.setProperty('--c', c.color);
       name.appendChild(el('span', 'sw')).setAttribute('aria-hidden', 'true');
       name.appendChild(document.createTextNode(c.id));
       label.appendChild(name);
-      var count = el('span', 'lane-count');
-      count.appendChild(el('span', null, plural(inView.length, 'item')));
-      count.appendChild(el('span', 'lane-action', on ? 'Hide' : 'Show'));
-      label.appendChild(count);
-      label.addEventListener('click', function () {
-        toggleCat(c.id);
-        var again = document.querySelector('.lane-label[data-cat="' + c.id + '"]');
-        if (again) again.focus();
-      });
-      label.dataset.cat = c.id;
+      label.appendChild(el('span', 'lane-count', plural(its.length, 'item')));
       row.appendChild(label);
 
       var track = el('div', 'track');
@@ -330,7 +303,6 @@
         m.addEventListener('blur', hideTip);
         track.appendChild(m);
       });
-      if (!on) { row.appendChild(track); lanes.appendChild(row); return; }
       track.style.minHeight = (Math.max(1, ends.length) * ROW_H + 20) + 'px';
       row.appendChild(track);
       lanes.appendChild(row);
@@ -468,19 +440,6 @@
   $('next').addEventListener('click', function () { step(1); });
   $('sheet-close').addEventListener('click', closeSheet);
   $('show-all').addEventListener('click', function () { setSection('all'); });
-  // Phone: categories live in a full-screen sheet behind the Filter button.
-  function openFilters() {
-    $('filter-sheet').hidden = false;
-    document.body.classList.add('sheet-open');
-    $('filter-done').focus();
-  }
-  function closeFilters() {
-    $('filter-sheet').hidden = true;
-    document.body.classList.remove('sheet-open');
-    $('filter-open').focus();
-  }
-  $('filter-open').addEventListener('click', openFilters);
-  $('filter-done').addEventListener('click', closeFilters);
   $('filter-reset').addEventListener('click', showAllCats);
   // Links from the home page (or a pasted link) can change the hash while the
   // page is open.
@@ -492,15 +451,13 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!$('filter-sheet').hidden) closeFilters();
-      else if ($('detail').classList.contains('open')) closeSheet();
+      if ($('detail').classList.contains('open')) closeSheet();
       else hideTip();
       return;
     }
     // Left and right arrow keys step to the previous and next item, like the
     // Previous and Next buttons. Skipped while typing or with a modifier held.
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if (!$('filter-sheet').hidden) return;
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
@@ -513,7 +470,6 @@
   var onPhoneChange = function () {
     if (phone.matches) return;
     if ($('detail').classList.contains('open')) closeSheet();
-    if (!$('filter-sheet').hidden) closeFilters();
   };
   if (phone.addEventListener) phone.addEventListener('change', onPhoneChange);
   window.addEventListener('scroll', hideTip, { passive: true });
