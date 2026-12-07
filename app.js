@@ -195,9 +195,57 @@
   }
 
   // ---- Desktop timeline ---------------------------------------------------
+  // Everything placed along the years is listed in `placed`, so a change of
+  // decade can slide the shown range from the old years to the new ones
+  // (ease in, ease out) instead of jumping.
+  var placed = [], view = null, zoomFrame = 0;
+  var ZOOM_MS = 650;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function put(node, s, e, min) { placed.push({ n: node, s: s, e: e, min: min || 0 }); }
+  function place(a, b) {
+    var w = b - a;
+    placed.forEach(function (p) {
+      p.n.style.left = ((p.s - a) / w) * 100 + '%';
+      if (p.e != null) p.n.style.width = Math.max(p.min, ((p.e - p.s) / w) * 100) + '%';
+    });
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  // Slides from the range on screen to [a, b]; markers that changed row in
+  // the packing glide to their new row at the same time.
+  function zoomTo(a, b, tops) {
+    cancelAnimationFrame(zoomFrame);
+    var body = $('tl-body');
+    if (!view || (view.a === a && view.b === b) || calm.matches || phone.matches) {
+      body.classList.remove('zooming');
+      view = { a: a, b: b };
+      place(a, b);
+      return;
+    }
+    var from = { a: view.a, b: view.b }, t0 = null;
+    var moves = [];
+    $('lanes').querySelectorAll('.mk').forEach(function (m) {
+      var old = tops[m.dataset.id];
+      if (old != null && old !== m.style.top) moves.push({ n: m, y0: parseFloat(old), y1: parseFloat(m.style.top) });
+    });
+    body.classList.add('zooming');
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / ZOOM_MS), k = ease(t);
+      view = { a: from.a + (a - from.a) * k, b: from.b + (b - from.b) * k };
+      place(view.a, view.b);
+      moves.forEach(function (mv) { mv.n.style.top = (mv.y0 + (mv.y1 - mv.y0) * k) + 'px'; });
+      if (t < 1) zoomFrame = requestAnimationFrame(frame);
+      else { view = { a: a, b: b }; body.classList.remove('zooming'); }
+    }
+    zoomFrame = requestAnimationFrame(frame);
+  }
+
   function renderTimeline() {
     var d = decade(), a = d.a, b = d.b;
-    var pct = function (v) { return ((v - a) / (b - a)) * 100 + '%'; };
+    // Where each marker sat before this redraw, by item id.
+    var tops = {};
+    $('lanes').querySelectorAll('.mk').forEach(function (m) { tops[m.dataset.id] = m.style.top; });
+    placed = [];
     var vis = visible(), cur = current();
     var status = $('status');
     status.textContent = (allYearsLabel(d)) + ' · Showing ' + vis.length + ' of ' + items.length + ' items';
@@ -209,7 +257,7 @@
     var years = [];
     for (var y = Math.ceil(a); y < b; y++) years.push(y);
     var annVisible = frac(new Date(ANNIVERSARY)) >= a && frac(new Date(ANNIVERSARY)) < b;
-    var annX = pct(frac(new Date(ANNIVERSARY)));
+    var annY = frac(new Date(ANNIVERSARY));
 
     // Axis
     // Gold line with a tick for every year (see tickClass). With all years
@@ -219,11 +267,11 @@
     axis.appendChild(el('span', 'ax-line'));
     years.forEach(function (y) {
       var t = el('span', 'ax-tick' + tickClass(y));
-      t.style.left = pct(y);
+      put(t, y);
       axis.appendChild(t);
       if (!allYears || y % 10 === 0 || y === a) {
         var l = el('span', 'axis-label' + (y % 10 === 0 ? ' major' : ''), String(y));
-        l.style.left = pct(y);
+        put(l, y);
         axis.appendChild(l);
       }
     });
@@ -233,10 +281,10 @@
     axis.appendChild(el('span', 'zoom-band'));
     if (annVisible) {
       var line = el('span', 'ann-line');
-      line.style.left = annX;
+      put(line, annY);
       axis.appendChild(line);
       var flag = el('span', 'ann-flag', '50th anniversary');
-      flag.style.left = annX;
+      put(flag, annY);
       axis.appendChild(flag);
     }
 
@@ -250,25 +298,24 @@
     if (cur && cur.e >= a && cur.s < b) {
       if (cur.end) {
         var band = el('span', 'guide-band');
-        band.style.left = pct(Math.max(cur.s, a));
-        band.style.width = ((Math.min(cur.e, b) - Math.max(cur.s, a)) / (b - a)) * 100 + '%';
+        put(band, Math.max(cur.s, a), Math.min(cur.e, b));
         grid.appendChild(band);
       }
       if (cur.s >= a) {
         var gl = el('span', 'guide-line');
-        gl.style.left = pct(cur.s);
+        put(gl, cur.s);
         grid.appendChild(gl);
       }
     }
     grid.appendChild(el('span', 'zoom-band'));
     years.forEach(function (y) {
       var t = el('span', 'tick' + (y % 10 === 0 ? ' major' : ''));
-      t.style.left = pct(y);
+      put(t, y);
       grid.appendChild(t);
     });
     if (annVisible) {
       var al = el('span', 'ann-line');
-      al.style.left = annX;
+      put(al, annY);
       grid.appendChild(al);
     }
     lanes.appendChild(grid);
@@ -304,8 +351,10 @@
         if (cur && it.id === cur.id) { m.classList.add('selected'); m.setAttribute('aria-current', 'true'); }
         m.style.setProperty('--c', c.color);
         m.style.top = (10 + r * ROW_H) + 'px';
-        m.style.left = pct(Math.max(it.s, a));
-        if (it.end) m.style.width = Math.max(0.6, ((Math.min(it.e, b) - Math.max(it.s, a)) / (b - a)) * 100) + '%';
+        // Ranges are cut to the years in view; while zooming, the parts
+        // beyond the edges are clipped (see .zooming in styles.css).
+        if (it.end) put(m, Math.max(it.s, a), Math.min(it.e, b), 0.6);
+        else put(m, it.s);
         m.setAttribute('aria-label', it.title + ', ' + it.textDate);
         m.dataset.id = it.id;
         m.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
@@ -320,6 +369,7 @@
       row.appendChild(track);
       lanes.appendChild(row);
     });
+    zoomTo(a, b, tops);
   }
 
   function showTip(btn, it) {

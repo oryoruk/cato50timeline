@@ -179,6 +179,13 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .zoom-band { position: absolute; top: 0; bottom: 0; width: 0; background: rgba(48, 67, 180, 0.05); opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) var(--ease); }
 .axis .zoom-band { background: rgba(48, 67, 180, 0.08); border-bottom: 3px solid rgba(48, 67, 180, 0.45); bottom: 15px; }
 .zoom-band.on { opacity: 1; }
+/* While the chart slides between decades: anything beyond the plot edges is
+   clipped, and year labels wait until the axis settles, then fade in. */
+.zooming .track, .zooming .grid { clip-path: inset(-40px 0 -40px 0); }
+.tl-body.zooming { overflow-x: clip; } /* keeps them from widening the page */
+.zooming .axis-label { opacity: 0; }
+.axis-label { transition: opacity 200ms var(--ease); }
+.zooming .mk { pointer-events: none; }
 
 #lanes { position: relative; }
 .grid { position: absolute; top: 0; bottom: 0; left: var(--label-w); right: 0; pointer-events: none; }
