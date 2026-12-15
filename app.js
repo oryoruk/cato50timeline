@@ -21,6 +21,9 @@
   ];
   var EXTRA_COLORS = ['#3a5199', '#8e6352', '#893f2d', '#2c3b95'];
   var EXCLUDED = { 'Uncategorized': true }; // hidden from the page for now
+  // Only these Category 2 values appear on the page. The stakeholders chose
+  // milestones only; add a name back here to show it again.
+  var SHOWN = { 'Milestone': true };
   var ANNIVERSARY = Date.UTC(2027, 8, 24);  // 50th Anniversary and Benefactor Summit
   // The five ten-year sections from the home-page design. `id` is also the
   // link to that section: /#s1987 opens the page zoomed to 1987 to 1996.
@@ -65,7 +68,7 @@
   var items = [];
   (window.TIMELINE_DATA || []).forEach(function (r) {
     var start = parseISO(r.start);
-    if (!start || EXCLUDED[r.category]) return;
+    if (!start || EXCLUDED[r.category] || !SHOWN[r.category]) return;
     var end = parseISO(r.end);
     if (end && end <= start) end = null;
     var cat = catById[r.category];
@@ -109,34 +112,6 @@
     return vis.filter(function (it) { return it.s >= a; })[0] || vis[0] || null;
   }
   function current() { return itemById[state.sel] || null; }
-
-  // ---- Filters ------------------------------------------------------------
-  function renderChips() {
-    var box = $('chips'), counts = {};
-    inRange().forEach(function (it) { counts[it.cat.id] = (counts[it.cat.id] || 0) + 1; });
-    box.textContent = '';
-    cats.forEach(function (c) {
-      var b = el('button', 'chip');
-      b.type = 'button';
-      b.style.setProperty('--c', c.color);
-      b.setAttribute('aria-pressed', state.off[c.id] ? 'false' : 'true');
-      b.appendChild(el('span', null, c.id));
-      b.appendChild(el('span', 'count', String(counts[c.id] || 0)));
-      b.addEventListener('click', function () { toggleCat(c.id); });
-      box.appendChild(b);
-    });
-    $('filter-reset').hidden = !hiddenCount();
-  }
-
-  function hiddenCount() { return cats.filter(function (c) { return state.off[c.id]; }).length; }
-  function toggleCat(id) {
-    state.off[id] = !state.off[id];
-    render();
-  }
-  function showAllCats() {
-    state.off = {};
-    render();
-  }
 
   // Choose a section ('all' for every year) and select its first item.
   function setSection(id) {
@@ -323,14 +298,8 @@
       if (state.off[c.id]) return; // turned off with the category buttons
       var its = vis.filter(function (it) { return it.cat === c; });
       if (!its.length) return; // no items from this category in view
+      // One row per category, with no label: only milestones are shown now.
       var row = el('div', 'row');
-      var label = el('div', 'lane-label');
-      label.style.setProperty('--c', c.color); // drawn as a stripe on the label's left edge
-      var name = el('span', 'lane-name');
-      name.appendChild(document.createTextNode(c.id));
-      label.appendChild(name);
-      label.appendChild(el('span', 'lane-count', plural(its.length, 'item')));
-      row.appendChild(label);
 
       var track = el('div', 'track');
       track.setAttribute('role', 'group');
@@ -376,7 +345,7 @@
     var tip = $('tip'), body = $('tl-body');
     $('tip-date').textContent = it.textDate;
     $('tip-title').textContent = it.title;
-    $('tip-meta').textContent = it.cat.id + (it.media ? ' · Has media' : '') + ' · Click to find out more';
+    $('tip-meta').textContent = (it.media ? 'Has media · ' : '') + 'Click to find out more';
     tip.hidden = false;
     var br = btn.getBoundingClientRect(), cr = body.getBoundingClientRect();
     var left = br.left - cr.left;
@@ -472,7 +441,7 @@
         if (cur && cur.id === it.id) b.setAttribute('aria-current', 'true');
         b.appendChild(el('span', 'm-date', it.textDate));
         b.appendChild(el('span', 'm-title', it.title));
-        b.appendChild(el('span', 'm-cat', it.cat.id + (it.end ? ' · Date range' : '')));
+        if (it.end) b.appendChild(el('span', 'm-cat', 'Date range'));
         b.addEventListener('click', function () { select(it.id, b); });
         li.appendChild(b);
         ol.appendChild(li);
@@ -545,7 +514,6 @@
   // ---- Wire up ------------------------------------------------------------
   function render() {
     previewing = null;
-    renderChips();
     renderSections();
     renderTimeline();
     renderList();
@@ -560,8 +528,7 @@
     'prev': function () { step(-1); },
     'next': function () { step(1); },
     'sheet-close': closeSheet,
-    'show-all': function () { setSection('all'); },
-    'filter-reset': showAllCats
+    'show-all': function () { setSection('all'); }
   };
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('button[id]');

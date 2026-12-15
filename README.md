@@ -8,7 +8,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 | --- | --- |
 | `index.html` | The page |
 | `styles.css` | Styles, matching the web team's home-page design (Inter Tight and Inter, loaded from Google Fonts) |
-| `app.js` | Draws the timeline, filters, hover cards, the item panel and the phone list |
+| `app.js` | Draws the timeline, hover cards, the item panel and the phone list |
 | `data/timeline-data.js` | The timeline items, generated from the CSV. Don't edit it by hand |
 | `tools/build_data.py` | Turns the CSV export into `data/timeline-data.js` |
 | `assets/cato-logo-white.svg` | Cato Institute logo (white; shown black on the page) |
@@ -17,8 +17,9 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 
 - **Look:** follows the web team's home-page timeline design (light display sans, gold axis with yearly ticks, outlined gold buttons). The display font (Inter Tight) and the gold values at the top of `styles.css` are stand-ins until the web team sends the exact ones.
 - **Decades:** five sections match the home page: 1977 to 1986, 1987 to 1996, 1997 to 2006, 2007 to 2016 and 2017 to today. Their titles are in `SECTIONS` at the top of `app.js`. The strip sits directly on the timeline, with each section lined up over its own years. Clicking one, or clicking its stretch of the year axis, zooms the timeline to it, with the items sliding apart to fill the space; clicking it again, or "Show all years", zooms back out. Hovering a decade or the axis previews the stretch it covers.
-- **Desktop and tablet (760px and wider):** one row per Category 2 value. Category buttons in the bar above the decade strip turn rows on and off; "Show all categories" turns them all back on. Single dates are circles and date ranges are bars; a white center marks items with media. Hovering or tabbing to a marker shows its date and title, and clicking it opens the full item in a panel that slides in from the right (on screens 1200px and wider the chart moves over to make room). Previous, Next and the ← and → keys step through items; Close or Esc closes the panel. A gold line marks the 50th anniversary (September 24, 2027).
-- **Phones (narrower than 760px):** a vertical list grouped by the same five sections. The category buttons scroll sideways above the list. Tapping an item opens it full-screen, with Previous, Next and Back.
+- **Milestones only:** the stakeholders chose to show only items whose Category 2 is "Milestone". Other rows stay in the sheet and the data file but are left off the page (`SHOWN` at the top of `app.js`). With one category there are no category buttons and no row labels.
+- **Desktop and tablet (760px and wider):** the milestones sit in one row under the year axis, using the full width. Single dates are circles and date ranges are bars; a white center marks items with media. Hovering or tabbing to a marker shows its date and title, and clicking it opens the full item in a panel that slides in from the right (on screens 1200px and wider the chart moves over to make room). Previous, Next and the ← and → keys step through items; Close or Esc closes the panel. A gold line marks the 50th anniversary (September 24, 2027).
+- **Phones (narrower than 760px):** a vertical list grouped by the same five sections. Tapping an item opens it full-screen, with Previous, Next and Back.
 - **Links:** selecting an item puts its id in the address (for example `#r146`), so a link opens the page with that item's panel open. `#s1977`, `#s1987`, `#s1997`, `#s2007` and `#s2017` open the page zoomed to a section, for links from the home page.
 
 ## Updating the data
@@ -30,7 +31,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
    python3 tools/build_data.py "path/to/Cato 50th Timeline - Sheet1.csv"
    ```
 
-3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=18` to `?v=19`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
+3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=19` to `?v=20`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
 4. Reload the page.
 
 The script lists rows it left out because they have no Start Date in YYYY-MM-DD form.
@@ -40,11 +41,11 @@ How the columns are used:
 - **Title** and **Text** appear in the item panel. Each line in Text becomes its own paragraph.
 - **Start Date** and **End Date** place the item on the timeline. An End Date makes it a date range.
 - **Text Date** is the date shown to readers, exactly as written.
-- **Category 2** chooses the row. A blank, "NA" or "Top Level" value counts as Uncategorized, which the page currently hides (`EXCLUDED` in `app.js`).
+- **Category 2** decides whether an item shows: only "Milestone" does (`SHOWN` in `app.js`). A blank, "NA" or "Top Level" value counts as Uncategorized, which the page currently hides (`EXCLUDED` in `app.js`).
 - **Media** shows as a caption under a placeholder box. Image and video display isn't built yet.
 - **Category 1**, **Category 3** and **Notes** are ignored.
 
-Row order and colors for the categories are set in `CATEGORIES` at the top of `app.js`. A new Category 2 value still appears, after the listed ones, in a fallback color.
+Colors for the categories are set in `CATEGORIES` at the top of `app.js`. To bring a category back, add its name to `SHOWN`; with more than one category the page would also need its category buttons and row labels back (see the git history).
 
 ## Previewing locally
 

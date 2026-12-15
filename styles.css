@@ -24,7 +24,7 @@
   --shadow-md: 0 4px 16px rgba(20, 18, 16, 0.10);
   --dur-quick: 150ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --label-w: 150px;
+  --label-w: 0px;           /* no row labels: only milestones are shown */
   --panel-w: 460px;
 }
 
@@ -146,6 +146,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .tl-filters .section-label { padding-top: 12px; }
 .tl-filters .chips { flex: 1 1 600px; }
 .tl-filters .link-btn { align-self: center; }
+.tl-status-main { display: flex; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; }
 .tl-status { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; min-height: 44px; }
 .status { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .status-hint { color: var(--blue); font-weight: 500; }
