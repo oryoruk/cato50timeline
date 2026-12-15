@@ -93,6 +93,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .sec-year { font-family: var(--font-display); font-weight: 200; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.04em; color: var(--ink-2); transition: color var(--dur-quick) var(--ease); }
 .sec-to { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
 .sec-title { font-size: 20px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+/* Subtitle under each decade's title: smaller and lighter */
+.sec-sub { margin-top: -8px; font-size: 14px; font-weight: 300; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 .sec:hover .sec-year { color: var(--ink); }
 .sec[aria-pressed="true"] .sec-bar { transform: scaleX(1); }
 /* Hover preview: the bar slides in at partial strength */
@@ -102,13 +104,16 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .sec.preview .sec-bar { transform: scaleX(1); opacity: 0.3; }
 .sec.preview .sec-year { color: var(--ink); }
 /* With a decade open, the others fade back (ticks and line stay gold) */
-.sec-years, .sec-title { transition: opacity var(--dur-quick) var(--ease); }
+.sec-years, .sec-title, .sec-sub { transition: opacity var(--dur-quick) var(--ease); }
 .has-open .sec[aria-pressed="false"] .sec-years,
-.has-open .sec[aria-pressed="false"] .sec-title { opacity: 0.35; }
+.has-open .sec[aria-pressed="false"] .sec-title,
+.has-open .sec[aria-pressed="false"] .sec-sub { opacity: 0.35; }
 .has-open .sec[aria-pressed="false"]:hover .sec-years,
 .has-open .sec[aria-pressed="false"]:hover .sec-title,
+.has-open .sec[aria-pressed="false"]:hover .sec-sub,
 .has-open .sec[aria-pressed="false"]:focus-visible .sec-years,
-.has-open .sec[aria-pressed="false"]:focus-visible .sec-title { opacity: 0.8; }
+.has-open .sec[aria-pressed="false"]:focus-visible .sec-title,
+.has-open .sec[aria-pressed="false"]:focus-visible .sec-sub { opacity: 0.8; }
 .sec[aria-pressed="true"] .sec-year,
 .sec[aria-pressed="true"] .sec-to { color: var(--blue); }
 
@@ -233,6 +238,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .m-decade h3 { margin: 0; font-family: var(--font-display); font-weight: 200; font-size: 36px; line-height: 1; letter-spacing: -0.04em; color: var(--blue); }
 .m-decade .sec-to { color: var(--blue); }
 .m-decade-title { font-size: 17px; color: var(--ink); }
+.m-decade-sub { font-size: 14px; font-weight: 300; line-height: 1.45; color: var(--muted); }
 .m-decade-count { font-size: 13px; color: var(--muted); }
 .m-items { list-style: none; margin: 0; padding: 0; }
 .m-item { display: flex; gap: 14px; }
@@ -312,6 +318,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   body.sheet-open .sec-year { font-size: 34px; }
   body.sheet-open .sec-to { font-size: 10px; }
   body.sheet-open .sec-title { font-size: 15px; }
+  body.sheet-open .sec-sub { font-size: 12.5px; }
 }
 
 /* Tablet */
@@ -321,6 +328,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   .sec-year { font-size: 34px; }
   .sec-to { font-size: 10px; }
   .sec-title { font-size: 17px; }
+  .sec-sub { font-size: 13px; }
 }
 
 /* Phone */

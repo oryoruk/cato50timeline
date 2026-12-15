@@ -25,18 +25,25 @@
   // milestones only; add a name back here to show it again.
   var SHOWN = { 'Milestone': true };
   var ANNIVERSARY = Date.UTC(2027, 8, 24);  // 50th Anniversary and Benefactor Summit
-  // The five ten-year sections from the home-page design. `id` is also the
+  // The five ten-year sections from the home-page design. `sub` is a
+  // placeholder subtitle until the real copy arrives. `id` is also the
   // link to that section: /#s1987 opens the page zoomed to 1987 to 1996.
   var SECTIONS = [
-    { id: 's1977', a: 1977, b: 1987, to: 'to 1986', title: 'A startup in San Francisco' },
-    { id: 's1987', a: 1987, b: 1997, to: 'to 1996', title: 'Ideas cross borders' },
-    { id: 's1997', a: 1997, b: 2007, to: 'to 2006', title: 'A prize for liberty' },
-    { id: 's2007', a: 2007, b: 2017, to: 'to 2016', title: 'A right affirmed' },
-    { id: 's2017', a: 2017, b: 2028, to: 'to today', title: 'The next generation' }
+    { id: 's1977', a: 1977, b: 1987, to: 'to 1986', title: 'A startup in San Francisco',
+      sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.' },
+    { id: 's1987', a: 1987, b: 1997, to: 'to 1996', title: 'Ideas cross borders',
+      sub: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.' },
+    { id: 's1997', a: 1997, b: 2007, to: 'to 2006', title: 'A prize for liberty',
+      sub: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.' },
+    { id: 's2007', a: 2007, b: 2017, to: 'to 2016', title: 'A right affirmed',
+      sub: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.' },
+    { id: 's2017', a: 2017, b: 2028, to: 'to today', title: 'The next generation',
+      sub: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.' }
   ];
   var ALL = { id: 'all', a: 1977, b: 2028, to: 'to today', title: '' };
   var PACK_WIDTH = 1200; // px used to decide when markers would overlap
-  var ROW_H = 22;
+  var ROW_H = 30;      // height of one row of markers
+  var TRACK_MIN = 200; // the chart is at least this tall; rows are centered in it
 
   // ---- Helpers ------------------------------------------------------------
   function $(id) { return document.getElementById(id); }
@@ -155,6 +162,7 @@
       yrs.appendChild(el('span', 'sec-to', s.to));
       b.appendChild(yrs);
       b.appendChild(el('span', 'sec-title', s.title));
+      if (s.sub) b.appendChild(el('span', 'sec-sub', s.sub));
       // Clicking the open section again goes back to all years.
       b.addEventListener('click', function () { setSection(on ? 'all' : s.id); });
       // Hovering a decade also marks its stretch of the year axis.
@@ -319,7 +327,7 @@
         if (it.media) m.classList.add('has-media');
         if (cur && it.id === cur.id) { m.classList.add('selected'); m.setAttribute('aria-current', 'true'); }
         m.style.setProperty('--c', c.color);
-        m.style.top = (10 + r * ROW_H) + 'px';
+        m.dataset.r = r; // row; placed once the number of rows is known
         // Ranges are cut to the years in view; while zooming, the parts
         // beyond the edges are clipped (see .zooming in styles.css).
         if (it.end) put(m, Math.max(it.s, a), Math.min(it.e, b), 0.6);
@@ -334,7 +342,11 @@
         m.addEventListener('blur', hideTip);
         track.appendChild(m);
       });
-      track.style.minHeight = (Math.max(1, ends.length) * ROW_H + 20) + 'px';
+      var rows = Math.max(1, ends.length);
+      var h = Math.max(TRACK_MIN, rows * ROW_H + 40);
+      var top = (h - rows * ROW_H) / 2 + (ROW_H - 18) / 2; // 18px: marker height
+      track.querySelectorAll('.mk').forEach(function (m) { m.style.top = (top + m.dataset.r * ROW_H) + 'px'; });
+      track.style.minHeight = h + 'px';
       row.appendChild(track);
       lanes.appendChild(row);
     });
@@ -424,6 +436,7 @@
       yrs.appendChild(el('span', 'sec-to', g.sec.to));
       head.appendChild(yrs);
       head.appendChild(el('span', 'm-decade-title', g.sec.title));
+      if (g.sec.sub) head.appendChild(el('span', 'm-decade-sub', g.sec.sub));
       head.appendChild(el('span', 'm-decade-count', plural(g.items.length, 'item')));
       box.appendChild(head);
       var ol = el('ol', 'm-items');
