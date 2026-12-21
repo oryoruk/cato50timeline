@@ -74,6 +74,10 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   background-image: linear-gradient(100deg, var(--foil-base) 0%, var(--foil-mid) 38%, var(--foil-shine) 50%, var(--foil-mid) 62%, var(--foil-base) 100%);
   background-size: 320% 100%; background-position: 50% 0;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  /* The foil is painted only inside the element's box, which tight heading
+     line heights make shorter than the letters: extend it below so the
+     descenders (g, y, p) aren't cut off, without moving anything. */
+  padding-bottom: 0.2em; margin-bottom: -0.2em;
 }
 @keyframes foil-light { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @supports (animation-timeline: view()) {
