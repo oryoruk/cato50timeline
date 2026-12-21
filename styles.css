@@ -1,31 +1,43 @@
 /* Cato 50th Anniversary Timeline.
-   Look follows the web team's home-page timeline design: white ground, light
-   display sans, gold axis with yearly ticks, Cato Blue for the open decade.
-   Font and gold are stand-ins until the web team sends the exact values. */
+   Follows the Cato 50 style guide from the web design team
+   (cato-50-style-guide.vercel.app): Inter set thin in two inks, Montserrat
+   numerals in silver foil, white ground. Each accent has one job: silver is
+   the 50 (years, numerals, the anniversary), gold is what you act on
+   (buttons, links), Cato Blue is where you are (the open decade, the
+   selected item, focus). */
 :root {
-  /* Placeholders: swap for the web team's exact values */
-  --gold: #b49b55;          /* axis line and ticks */
-  --gold-deep: #a3842f;     /* button border, anniversary line */
-  --gold-tint: #f7f2e4;     /* button hover */
-  --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  --blue: #3043b4;          /* active decade, focus */
-    --ink: #141210;           /* headings */
-  --ink-2: #7b756d;         /* second headline line, inactive years */
-  --text: #3b3733;          /* body copy */
-  --muted: #6e6861;
+  /* Grounds */
   --paper: #ffffff;
-  --paper-2: #f8f6f1;       /* item panel */
-  --hair: rgba(20, 18, 16, 0.12);
-  --stripe-off: #d8d3cb;    /* category stripe when the category is off */
-  --grid: rgba(20, 18, 16, 0.05);
-  --grid-major: rgba(20, 18, 16, 0.13);
+  --tint: #eef1f9;
+  --navy: #0c1430;
+  /* Text */
+  --ink: #17181a;           /* headings, first ink */
+  --text: #33373d;          /* running text */
+  --muted: #5c6066;         /* captions, notes */
+  --rule: #d6d6d1;          /* hairlines */
+  /* Silver: the 50. Foil on light grounds; flat #747779 at small sizes. */
+  --foil-base: #67696b;
+  --foil-mid: #7c7f81;
+  --foil-shine: #85888a;
+  --silver-flat: #747779;
+  --logo-silver: #7c756d;
+  /* Gold: what you act on. #b8963e is a fill or rule, never text. */
+  --gold: #b8963e;
+  --gold-text: #8a6a1f;
+  /* Cato Blue: where you are */
+  --blue: #3043b4;
+
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --shadow-md: 0 4px 16px rgba(20, 18, 16, 0.10);
-  --dur-quick: 150ms;
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --font-num: "Montserrat", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --grid: rgba(23, 24, 26, 0.05);
+  --grid-major: rgba(23, 24, 26, 0.12);
+  --shadow-navy: 0 8px 32px rgba(12, 20, 48, 0.14);
+  --dur-quick: 200ms;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);  /* the guide's soft ease-out */
   --label-w: 0px;           /* no row labels: only milestones are shown */
   --panel-w: 460px;
+  --page-max: 1440px;
+  --margin: 72px;
 }
 
 * { box-sizing: border-box; }
@@ -35,75 +47,90 @@ body {
   background: var(--paper);
   color: var(--text);
   font-family: var(--font-sans);
-  font-weight: 400;
-  line-height: 1.5;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 button { font: inherit; color: inherit; letter-spacing: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 [hidden] { display: none !important; }
 
-.skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--paper); color: var(--blue); padding: 8px 12px; }
+.skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--paper); color: var(--blue); padding: 8px 12px; font-weight: 500; }
 .skip-link:focus { top: 16px; }
 
-.wrap { max-width: 1344px; margin: 0 auto; padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: var(--page-max); margin: 0 auto; padding-left: max(var(--margin), env(safe-area-inset-left, 0px)); padding-right: max(var(--margin), env(safe-area-inset-right, 0px)); }
 
-.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.eyebrow-strong { color: var(--ink); }
-.section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); min-width: 96px; }
+/* Labels: Inter Medium, open capitals, facts only */
+.eyebrow, .section-label { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.5; }
+.eyebrow { color: var(--muted); }
+.section-label { color: var(--ink); }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
 
+/* Silver foil: a metal, not a gray. A soft band of light crosses it, and
+   moves as the page scrolls where the browser supports it. */
+.foil {
+  color: var(--foil-mid);
+  background-image: linear-gradient(100deg, var(--foil-base) 0%, var(--foil-mid) 38%, var(--foil-shine) 50%, var(--foil-mid) 62%, var(--foil-base) 100%);
+  background-size: 320% 100%; background-position: 50% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+@keyframes foil-light { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .foil { animation: foil-light linear both; animation-timeline: view(); }
+  }
+}
+
 /* Header */
-.hero-inner { padding-top: 32px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 48px; }
-.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--hair); }
+.hero-inner { padding-top: 32px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 64px; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.hero-top .eyebrow { font-family: var(--font-num); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: var(--ink); }
 .logo { width: 104px; height: auto; display: block; filter: brightness(0); }
 .hero-copy { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; }
+/* Section heading: Inter ExtraLight, two inks, sentence case */
 .hero h1 {
-  margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(44px, 6vw, 76px);
-  line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); text-wrap: balance;
+  margin: 0; font-weight: 200; font-size: 54px; line-height: 1.04; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance;
 }
-.hero h1 span { display: block; color: var(--ink-2); }
-.lead { margin: 0; max-width: 440px; font-size: 18px; line-height: 1.65; color: var(--text); }
+.hero h1 span { display: block; }
+/* Lede */
+.lead { margin: 0; max-width: 520px; font-size: 22px; font-weight: 300; line-height: 1.5; color: var(--ink); }
 
-.page { padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+.page { padding-top: 64px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 40px; }
 
-/* Decade strip: mirrors the home-page timeline */
+/* Decade strip */
 /* The strip sits on the timeline, over the plot area: columns are sized by
    the years each section covers, so each one lines up over its own years. */
 .strip-row { display: flex; }
-.strip-gutter { flex: 0 0 var(--label-w); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-right: 16px; }
-/* "Decades" sits level with the gold line, like "Categories" above */
-.strip-label { min-width: 0; line-height: 28px; }
 .sec-strip { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 10fr 10fr 10fr 10fr 11fr; padding-bottom: 8px; }
 .sec {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0;
   padding: 0 24px 4px 0; background: none; border: 0; text-align: left; cursor: pointer; color: var(--ink);
 }
+/* A silver line with a tick per year; the open decade lays a blue bar on it */
 .sec-line { position: relative; align-self: stretch; height: 28px; margin-right: -24px; }
-.sec-line::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--gold); }
-.sec-tick { position: absolute; top: 15px; width: 1px; height: 7px; background: var(--gold); }
-.sec-tick.five { height: 12px; }
-.sec-tick.ten { top: 5px; height: 21px; width: 2px; margin-left: -0.5px; }
-/* Open section: a blue bar laid along its stretch of the gold line */
+.sec-line::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 1px; background: var(--silver-flat); }
+.sec-tick { position: absolute; top: 14px; width: 1px; height: 6px; background: var(--silver-flat); opacity: 0.55; }
+.sec-tick.five { height: 10px; opacity: 0.8; }
+.sec-tick.ten { top: 5px; height: 18px; opacity: 1; }
 .sec-bar {
-  position: absolute; left: 0; right: 0; top: 11px; height: 6px; background: var(--blue);
-  transform: scaleX(0); transform-origin: left center; transition: transform 240ms var(--ease);
+  position: absolute; left: 0; right: 0; top: 11px; height: 5px; background: var(--blue);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 240ms var(--ease), opacity var(--dur-quick) var(--ease);
 }
 .sec-years { display: flex; align-items: baseline; gap: 12px; }
-.sec-year { font-family: var(--font-display); font-weight: 200; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.04em; color: var(--ink-2); transition: color var(--dur-quick) var(--ease); }
-.sec-to { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
-.sec-title { font-size: 20px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
-/* Subtitle under each decade's title: smaller and lighter */
-.sec-sub { margin-top: -8px; font-size: 14px; font-weight: 300; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-.sec:hover .sec-year { color: var(--ink); }
+/* Numerals: Montserrat ExtraLight in silver foil; the open one turns Cato Blue */
+.sec-year { font-family: var(--font-num); font-weight: 200; font-size: 38px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.sec-to { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+/* Card heading and card text */
+.sec-title { font-size: 20px; font-weight: 300; line-height: 1.12; letter-spacing: -0.014em; color: var(--ink); text-wrap: balance; }
+.sec-sub { margin-top: -6px; font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
 .sec[aria-pressed="true"] .sec-bar { transform: scaleX(1); }
 /* Hover preview: the bar slides in at partial strength */
-.sec-bar { transition: transform 240ms var(--ease), opacity var(--dur-quick) var(--ease); }
 .sec[aria-pressed="false"]:hover .sec-bar,
 .sec[aria-pressed="false"]:focus-visible .sec-bar,
 .sec.preview .sec-bar { transform: scaleX(1); opacity: 0.3; }
-.sec.preview .sec-year { color: var(--ink); }
-/* With a decade open, the others fade back (ticks and line stay gold) */
+/* With a decade open, the others fade back */
 .sec-years, .sec-title, .sec-sub { transition: opacity var(--dur-quick) var(--ease); }
 .has-open .sec[aria-pressed="false"] .sec-years,
 .has-open .sec[aria-pressed="false"] .sec-title,
@@ -114,87 +141,56 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .has-open .sec[aria-pressed="false"]:focus-visible .sec-years,
 .has-open .sec[aria-pressed="false"]:focus-visible .sec-title,
 .has-open .sec[aria-pressed="false"]:focus-visible .sec-sub { opacity: 0.8; }
-.sec[aria-pressed="true"] .sec-year,
+.sec[aria-pressed="true"] .sec-year { background: none; animation: none; color: var(--blue); -webkit-text-fill-color: var(--blue); }
 .sec[aria-pressed="true"] .sec-to { color: var(--blue); }
 
-/* Filters */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-.chip {
-  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
-  font-size: 14px; cursor: pointer; border-radius: 0;
-  color: var(--muted); background: transparent; border: 1px solid var(--hair);
-  transition: background-color var(--dur-quick) var(--ease), border-color var(--dur-quick) var(--ease);
-}
-/* Categories are keyed by a colored stripe on the left edge; circles and
-   bars are kept for the events on the chart. */
-.chip { border-left: 4px solid var(--stripe-off); }
-.chip .count { color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip[aria-pressed="true"] { font-weight: 500; color: var(--ink); border-color: rgba(20, 18, 16, 0.35); border-left-color: var(--c); }
-.chip:hover { background: var(--paper-2); }
-
 /* The open decade's full text, under the chart */
-.dec-intro { display: grid; grid-template-columns: minmax(180px, 1fr) 3fr; gap: 16px 48px; padding: 36px 0 8px; }
-.dec-intro-head { display: flex; flex-direction: column; gap: 8px; }
-.dec-intro-years { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); }
-.dec-intro h3 { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
-.dec-intro-text { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; font-size: 16px; line-height: 1.7; color: var(--text); }
+.dec-intro { display: grid; grid-template-columns: minmax(200px, 1fr) 3fr; gap: 24px 64px; padding: 40px 0 8px; }
+.dec-intro-head { display: flex; flex-direction: column; gap: 16px; }
+.dec-intro-years { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); }
+/* Callout heading */
+.dec-intro h3 { margin: 0; font-weight: 200; font-size: 32px; line-height: 1.04; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+/* Body */
+.dec-intro-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; font-size: 17px; font-weight: 300; line-height: 1.65; color: var(--text); }
 .dec-intro-text p { margin: 0; }
 @media (max-width: 1099px) {
   .dec-intro { grid-template-columns: 1fr; }
 }
-@media (max-width: 759px) {
-  .dec-intro { padding: 20px 0 4px; }
-  .dec-intro h3 { font-size: 28px; }
-  .dec-intro-text { grid-template-columns: 1fr; font-size: 17px; }
-}
-.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding-top: 14px; font-size: 13px; color: var(--muted); }
-.legend .legend-hint { margin-left: auto; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding-top: 16px; font-size: 13px; font-weight: 400; color: var(--muted); }
 .legend span { display: flex; align-items: center; gap: 8px; }
 .legend i { display: inline-block; position: relative; }
-.lg-point { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.lg-point { width: 10px; height: 10px; border-radius: 50%; background: var(--navy); }
 .lg-media::after { content: ""; position: absolute; left: 3px; top: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--paper); }
-.lg-range { width: 28px; height: 6px; background: var(--muted); }
-.lg-ann { width: 0; height: 16px; border-left: 2px solid var(--gold-deep); }
+.lg-range { width: 28px; height: 5px; background: var(--navy); }
+.lg-ann { width: 0; height: 16px; border-left: 2px solid var(--logo-silver); }
 
 /* Timeline */
 .timeline:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.tl-bar { display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px; }
-/* Category buttons: a toolbar above the decade strip, so the strip stays
-   right on top of the chart */
-.tl-filters { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--hair); }
-.tl-filters .section-label { padding-top: 12px; }
-.tl-filters .chips { flex: 1 1 600px; }
-.tl-filters .link-btn { align-self: center; }
-.tl-status-main { display: flex; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; }
-.tl-status { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; min-height: 44px; }
-.status { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.status-hint { color: var(--blue); font-weight: 500; }
+.tl-bar { display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.tl-status-main { display: flex; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; }
+.tl-status { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; min-height: 48px; }
+.status { font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status-hint { color: var(--ink); font-weight: 500; }
 
-.tl-body { position: relative; border-bottom: 1px solid var(--hair); }
-.row { display: flex; border-top: 1px solid var(--hair); }
+.tl-body { position: relative; border-bottom: 1px solid var(--rule); }
+.row { display: flex; border-top: 1px solid var(--rule); }
 .axis-row { border-top: 0; }
-.lane-label { flex: 0 0 var(--label-w); padding: 12px 16px 12px 0; display: flex; flex-direction: column; gap: 2px; }
-.lane-name { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.3; font-weight: 500; color: var(--ink); }
-#lanes .lane-label { border-left: 6px solid var(--c); padding-left: 10px; }
-/* Category names take their category's color, darkened a little so the
-   lighter ones (Event, Cato Donor Event) stay readable as text. */
-#lanes .lane-name, .chip[aria-pressed="true"] > span:first-child, #d-cat { color: var(--c); color: color-mix(in srgb, var(--c) 80%, black); }
-.lane-count { font-size: 12.5px; color: var(--muted); }
-.link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .track { flex: 1 1 auto; min-width: 0; position: relative; }
 
-/* Axis: gold line, yearly ticks, hollow nodes at each decade start */
+/* Axis: a silver line with a tick per year, years in Montserrat */
 .axis { height: 68px; }
-.ax-line { position: absolute; left: 0; right: 0; bottom: 16px; height: 2px; background: var(--gold); }
-.ax-tick { position: absolute; bottom: 9px; width: 1px; height: 7px; background: var(--gold); }
-.ax-tick.five { height: 12px; bottom: 4px; }
-.ax-tick.ten { width: 2px; height: 20px; bottom: 5px; margin-left: -0.5px; }
+.ax-line { position: absolute; left: 0; right: 0; bottom: 16px; height: 1px; background: var(--silver-flat); }
+.ax-tick { position: absolute; bottom: 10px; width: 1px; height: 6px; background: var(--silver-flat); opacity: 0.55; }
+.ax-tick.five { height: 10px; bottom: 6px; opacity: 0.8; }
+.ax-tick.ten { height: 18px; bottom: 4px; opacity: 1; }
 .axis-label {
-  position: absolute; bottom: 28px; transform: translateX(-50%); font-family: var(--font-display); font-size: 15px;
-  font-weight: 300; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums;
+  position: absolute; bottom: 28px; transform: translateX(-50%); font-family: var(--font-num); font-size: 15px;
+  font-weight: 300; letter-spacing: -0.01em; color: var(--silver-flat); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+  transition: opacity 200ms var(--ease);
 }
-.axis-label.major { color: var(--ink); font-weight: 400; }
+.axis-label.major { color: var(--foil-base); font-weight: 400; }
 /* All-years view: the axis is a shortcut to the decades */
 .axis.zoomable { cursor: zoom-in; }
 .zoom-band { position: absolute; top: 0; bottom: 0; width: 0; background: rgba(48, 67, 180, 0.05); opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) var(--ease); }
@@ -205,7 +201,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .zooming .track, .zooming .grid { clip-path: inset(-40px 0 -40px 0); }
 .tl-body.zooming { overflow-x: clip; } /* keeps them from widening the page */
 .zooming .axis-label { opacity: 0; }
-.axis-label { transition: opacity 200ms var(--ease); }
 .zooming .mk { pointer-events: none; }
 
 #lanes { position: relative; }
@@ -214,11 +209,12 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .tick.major { border-left-color: var(--grid-major); }
 .guide-line { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--blue); opacity: 0.45; }
 .guide-band { position: absolute; top: 0; bottom: 0; background: rgba(48, 67, 180, 0.06); }
-.ann-line { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--gold-deep); z-index: 4; pointer-events: none; }
+/* The 50th anniversary is silver, like the logo's 50 */
+.ann-line { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--logo-silver); z-index: 4; pointer-events: none; }
 .axis .ann-line { top: 24px; bottom: 16px; }
 .ann-flag {
   position: absolute; top: 0; transform: translateX(-100%); z-index: 5; padding: 3px 8px;
-  background: var(--gold-deep); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  background: var(--logo-silver); color: var(--paper); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; line-height: 1.5;
 }
 
 .mk { position: absolute; height: 18px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; z-index: 2; }
@@ -227,147 +223,148 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .mk .m { display: block; background: var(--c); transition: transform var(--dur-quick) var(--ease); }
 .mk.point .m { width: 11px; height: 11px; border-radius: 50%; }
 .mk.point:hover .m, .mk.point:focus-visible .m { transform: scale(1.35); }
-.mk.range .m { width: 100%; height: 6px; }
-.mk.range:hover .m { transform: scaleY(1.5); }
+.mk.range .m { width: 100%; height: 5px; }
+.mk.range:hover .m { transform: scaleY(1.6); }
 .mk.has-media::after { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--paper); pointer-events: none; }
 .mk.point.has-media::after { left: 7px; top: 7px; }
 .mk.range.has-media::after { left: 3px; top: 7px; }
+/* The selected item is where you are: Cato Blue */
 .mk.selected { z-index: 3; }
-.mk.selected .m { outline: 2px solid var(--ink); outline-offset: 2px; }
-.mk.point.selected .m { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); outline: 0; }
+.mk.selected .m { background: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
+.mk.point.selected .m { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--blue); outline: 0; }
 
 .tip {
-  position: absolute; z-index: 20; width: 300px; background: var(--paper); border: 1px solid var(--hair);
-  box-shadow: var(--shadow-md); padding: 12px 14px; pointer-events: none; display: flex; flex-direction: column; gap: 4px;
+  position: absolute; z-index: 20; width: 300px; background: var(--paper); border-top: 1px solid var(--rule);
+  box-shadow: var(--shadow-navy); padding: 14px 16px; pointer-events: none; display: flex; flex-direction: column; gap: 6px;
 }
-.tip-date { font-family: var(--font-display); font-size: 15px; font-weight: 400; color: var(--blue); }
-.tip-title { font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); }
-.tip-meta { font-size: 13px; color: var(--muted); }
+.tip-date { font-family: var(--font-num); font-size: 15px; font-weight: 300; color: var(--silver-flat); font-variant-numeric: lining-nums; }
+.tip-title { font-size: 17px; font-weight: 300; line-height: 1.3; letter-spacing: -0.014em; color: var(--ink); }
+.tip-meta { font-size: 13px; font-weight: 500; color: var(--gold-text); }
 
 .empty { margin: 24px 0 0; color: var(--muted); }
 
 /* Phone list (shown below 760px) */
 .mlist { display: none; }
-.m-decade { position: sticky; top: 0; z-index: 1; background: var(--paper); display: flex; flex-direction: column; gap: 4px; padding: 18px 0 10px; border-bottom: 2px solid var(--gold); }
+.m-decade { position: sticky; top: 0; z-index: 1; background: var(--paper); display: flex; flex-direction: column; gap: 6px; padding: 20px 0 12px; border-bottom: 1px solid var(--rule); }
 .m-decade-years { display: flex; align-items: baseline; gap: 10px; }
-.m-decade h3 { margin: 0; font-family: var(--font-display); font-weight: 200; font-size: 36px; line-height: 1; letter-spacing: -0.04em; color: var(--blue); }
-.m-decade .sec-to { color: var(--blue); }
-.m-decade-title { font-size: 17px; color: var(--ink); }
-.m-decade-sub { font-size: 14px; font-weight: 300; line-height: 1.45; color: var(--muted); }
-.m-decade-count { font-size: 13px; color: var(--muted); }
+.m-decade h3 { margin: 0; font-family: var(--font-num); font-weight: 200; font-size: 38px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.m-decade-title { font-size: 20px; font-weight: 300; line-height: 1.12; letter-spacing: -0.014em; color: var(--ink); }
+.m-decade-sub { font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--muted); }
+.m-decade-count { font-size: 13px; font-weight: 400; color: var(--muted); }
 .m-items { list-style: none; margin: 0; padding: 0; }
-.m-item { display: flex; gap: 14px; }
+.m-item { display: flex; gap: 16px; }
 .m-rail { flex: 0 0 18px; position: relative; display: flex; justify-content: center; }
-.m-rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 8.5px; border-left: 1px solid var(--gold); opacity: 0.6; }
+.m-rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 8.5px; border-left: 1px solid var(--rule); }
 .m-rail .m { position: relative; background: var(--c); }
 .m-rail .m.point { margin-top: 19px; width: 11px; height: 11px; border-radius: 50%; }
-.m-rail .m.range { margin-top: 16px; width: 6px; height: 48px; }
+.m-rail .m.range { margin-top: 16px; width: 5px; height: 48px; }
 .m-btn {
-  flex: 1 1 auto; min-width: 0; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--hair);
-  padding: 12px 0 16px; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+  flex: 1 1 auto; min-width: 0; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--rule);
+  padding: 14px 0 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
 }
-.m-btn .m-date { font-family: var(--font-display); font-size: 14px; color: var(--ink-2); }
-.m-btn .m-title { font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--ink); }
-.m-btn .m-cat { font-size: 13px; color: var(--muted); }
+.m-btn .m-date { font-family: var(--font-num); font-size: 14px; font-weight: 300; color: var(--silver-flat); font-variant-numeric: lining-nums; }
+.m-btn .m-title { font-size: 18px; font-weight: 300; line-height: 1.25; letter-spacing: -0.014em; color: var(--ink); }
+.m-btn .m-cat { font-size: 13px; font-weight: 400; color: var(--muted); }
 
 /* Item panel: slides in from the right over the page (760px and wider);
    a full-screen sheet on phones (see the phone rules). */
 .detail {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(var(--panel-w), 92vw);
   overflow-y: auto; overscroll-behavior: contain; background: var(--paper);
-  border-left: 1px solid var(--hair); box-shadow: -16px 0 40px rgba(20, 18, 16, 0.12);
+  border-left: 1px solid var(--rule); box-shadow: -16px 0 48px rgba(12, 20, 48, 0.12);
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) 0;
   transform: translateX(105%); visibility: hidden;
-  transition: transform 280ms var(--ease), visibility 0s linear 280ms;
+  transition: transform 320ms var(--ease), visibility 0s linear 320ms;
 }
-.detail.open { transform: none; visibility: visible; transition: transform 280ms var(--ease); }
+.detail.open { transform: none; visibility: visible; transition: transform 320ms var(--ease); }
 .detail:focus { outline: none; }
 .sheet-bar {
   display: flex; position: sticky; top: 0; z-index: 1; justify-content: space-between; align-items: center;
-  min-height: 56px; padding: env(safe-area-inset-top, 0px) 20px 0 28px; background: var(--paper); border-bottom: 1px solid var(--hair);
+  min-height: 56px; padding: env(safe-area-inset-top, 0px) 24px 0 32px; background: var(--paper); border-bottom: 1px solid var(--rule);
 }
-.sheet-bar #sheet-pos { order: -1; font-size: 13px; }
-.back-btn { min-height: 44px; padding: 0 8px; background: transparent; border: 0; color: var(--blue); font-size: 15px; font-weight: 500; cursor: pointer; }
+.sheet-bar #sheet-pos { order: -1; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Close and Back read as links: Inter Medium, gold text */
+.back-btn { min-height: 44px; padding: 0 8px; background: transparent; border: 0; color: var(--gold-text); font-size: 14px; font-weight: 500; cursor: pointer; transition: color var(--dur-quick) var(--ease); }
+.back-btn:hover { color: var(--ink); }
 .on-phone { display: none; }
-.detail-inner { display: flex; flex-direction: column; gap: 24px; padding: 28px 28px 40px; }
-.media { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.media-box { aspect-ratio: 4 / 3; max-width: 100%; background: #ebe7de; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); }
-.media figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; }
-.d-article { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-.d-eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.swatch { width: 4px; height: 16px; background: var(--c); }
-.d-head { display: flex; flex-direction: column; gap: 10px; }
-.d-date { font-family: var(--font-display); font-weight: 200; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em; color: var(--blue); }
-.d-article h3 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
-.d-text { display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.7; color: var(--text); }
+.detail-inner { display: flex; flex-direction: column; gap: 24px; padding: 32px 32px 40px; }
+.media { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.media-box { aspect-ratio: 4 / 3; max-width: 100%; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #545b6e; }
+.media figcaption { font-size: 15px; font-weight: 400; color: var(--muted); line-height: 1.6; }
+.d-article { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.d-head { display: flex; flex-direction: column; gap: 16px; }
+/* The date: numerals in silver foil */
+.d-date { font-family: var(--font-num); font-weight: 200; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+/* Callout heading */
+.d-article h3 { margin: 0; font-size: 32px; font-weight: 200; line-height: 1.08; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+.d-text { display: flex; flex-direction: column; gap: 16px; font-size: 17px; font-weight: 300; line-height: 1.65; color: var(--text); }
 .d-text p { margin: 0; }
-.d-text .none { font-size: 16px; color: var(--muted); }
-.d-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--hair); }
+.d-text .none { font-size: 15px; color: var(--muted); }
+.d-nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 24px; margin-top: 8px; border-top: 1px solid var(--rule); }
 .d-nav .btn { flex: 1 1 0; }
 .d-nav #d-pos { display: none; } /* the panel's top bar shows the position */
 
-/* Buttons: the home page's outlined gold button */
+/* Buttons: the guide's secondary button, a 1.5px gold outline, square */
 .btn {
-  min-height: 44px; padding: 0 22px; border-radius: 0; cursor: pointer; font-size: 15px; font-weight: 600;
-  background: transparent; color: var(--ink); border: 1.5px solid var(--gold-deep);
+  min-height: 48px; padding: 0 28px; border-radius: 0; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1;
+  background: transparent; color: var(--ink); border: 1.5px solid var(--gold);
   transition: background-color var(--dur-quick) var(--ease);
 }
-.btn:hover { background: var(--gold-tint); }
+.btn:hover { background: rgba(184, 150, 62, 0.12); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn:disabled:hover { background: transparent; }
 
-.footer { border-top: 1px solid var(--hair); padding: 24px 0 40px; }
+.footer { border-top: 1px solid var(--rule); padding: 24px 0 40px; }
 
 /* Wide screens: while the panel is open the page moves over so the panel
    sits beside the chart instead of covering its right end. */
 @media (min-width: 1200px) {
-  .page { transition: margin-right 280ms var(--ease); }
+  .page { transition: margin-right 320ms var(--ease); }
   /* Keep the page's left edge and maximum width where they were; only pull
      the right edge in, and only as far as needed to clear the panel. */
   body.sheet-open .page {
-    margin-left: max(0px, (100% - 1344px) / 2);
-    margin-right: max(var(--panel-w), (100% - 1344px) / 2);
+    margin-left: max(0px, (100% - var(--page-max)) / 2);
+    margin-right: max(var(--panel-w), (100% - var(--page-max)) / 2);
   }
   /* the decade strip is narrower then: let years wrap and step the type down */
   body.sheet-open .sec-years { flex-wrap: wrap; gap: 2px 8px; }
-  body.sheet-open .sec-year { font-size: 34px; }
+  body.sheet-open .sec-year { font-size: 32px; }
   body.sheet-open .sec-to { font-size: 10px; }
-  body.sheet-open .sec-title { font-size: 15px; }
-  body.sheet-open .sec-sub { font-size: 12.5px; }
+  body.sheet-open .sec-title { font-size: 16px; }
+  body.sheet-open .sec-sub { font-size: 13px; }
+  body.sheet-open .dec-intro { grid-template-columns: 1fr; }
 }
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  :root { --margin: 40px; }
   .sec-years { flex-wrap: wrap; gap: 2px 8px; }
-  .sec-year { font-size: 34px; }
+  .sec-year { font-size: 32px; }
   .sec-to { font-size: 10px; }
   .sec-title { font-size: 17px; }
-  .sec-sub { font-size: 13px; }
+  .sec-sub { font-size: 14px; }
 }
 
 /* Phone */
 @media (max-width: 759px) {
-  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .hero-inner { padding-top: 20px; gap: 28px; }
-  .hero-top { padding-bottom: 14px; }
+  :root { --margin: 22px; }
+  .hero-inner { padding-top: 20px; gap: 32px; }
+  .hero-top { padding-bottom: 16px; }
   .logo { width: 84px; }
   .hero-top .eyebrow { font-size: 11px; }
-  .lead { font-size: 16px; }
-  .page { padding-top: 24px; gap: 20px; }
-  .strip-gutter { display: none; }
-  .sec-strip { grid-template-columns: repeat(5, 190px); overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 8px; }
+  .hero h1 { font-size: 32px; }
+  .lead { font-size: 18px; }
+  .page { padding-top: 32px; padding-bottom: 64px; gap: 24px; }
+  .sec-strip { grid-template-columns: repeat(5, 190px); overflow-x: auto; scrollbar-width: none; margin: 0 -22px; padding: 0 22px 8px; }
   .sec-years { flex-wrap: nowrap; }
   .sec-year { font-size: 38px; }
   .legend { display: none; }
   .tl-bar { padding-bottom: 16px; }
-  .tl-filters { gap: 10px; padding-bottom: 12px; }
-  .tl-filters .section-label { display: none; }
-  .tl-filters .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; flex: 1 1 100%; scrollbar-width: none; }
-  .tl-filters .link-btn { align-self: flex-start; min-height: 32px; }
-  .chip { flex: 0 0 auto; min-height: 44px; }
   .tl-body { display: none; }
   .mlist { display: block; }
+  .dec-intro { padding: 24px 0 8px; gap: 16px; }
+  .dec-intro h3 { font-size: 32px; }
+  .dec-intro-text { grid-template-columns: 1fr; gap: 16px; }
 
   .detail { width: auto; left: 0; border-left: 0; box-shadow: none; transform: none; transition: none; display: none; padding-left: env(safe-area-inset-left, 0px); }
   .detail.open { display: block; }
@@ -375,11 +372,10 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   .sheet-bar #sheet-pos { order: 0; font-size: inherit; }
   .on-phone { display: inline; }
   .on-wide { display: none; }
-  .detail-inner { padding: 24px 16px 32px; }
+  .detail-inner { padding: 24px 22px 32px; }
   .d-article { gap: 16px; }
   .d-date { font-size: 32px; }
-  .d-article h3 { font-size: 24px; }
-  .d-text { font-size: 16px; }
+  .d-article h3 { font-size: 26px; font-weight: 300; }
   body.sheet-open { overflow: hidden; }
 }
 
@@ -388,5 +384,5 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 }
 
 @media print {
-  .tl-filters, #show-all, .d-nav, .tip, .skip-link { display: none !important; }
+  #show-all, .d-nav, .tip, .skip-link { display: none !important; }
 }

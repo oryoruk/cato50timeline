@@ -6,8 +6,7 @@
   // Category 2 values, in lane order, with their colors. A value not listed here
   // still appears, after these, in one of EXTRA_COLORS.
   var CATEGORIES = [
-    // Softened so the gold, blue and black of the page lead.
-    ['Milestone', '#1f2160'],
+    ['Milestone', '#0c1430'], // navy, from the Cato 50 style guide
     ['Event', '#c08a2b'],
     ['Cato Donor Event', '#b08a6a'],
     ['Milton Friedman Prize', '#b5573b'],
@@ -180,7 +179,7 @@
       }
       b.appendChild(line);
       var yrs = el('span', 'sec-years');
-      yrs.appendChild(el('span', 'sec-year', String(s.a)));
+      yrs.appendChild(el('span', 'sec-year foil', String(s.a)));
       yrs.appendChild(el('span', 'sec-to', s.to));
       b.appendChild(yrs);
       b.appendChild(el('span', 'sec-title', s.title));
@@ -464,7 +463,7 @@
     groups.forEach(function (g) {
       var head = el('div', 'm-decade');
       var yrs = el('div', 'm-decade-years');
-      yrs.appendChild(el('h3', null, String(g.sec.a)));
+      yrs.appendChild(el('h3', 'foil', String(g.sec.a)));
       yrs.appendChild(el('span', 'sec-to', g.sec.to));
       head.appendChild(yrs);
       head.appendChild(el('span', 'm-decade-title', g.sec.title));
@@ -501,8 +500,6 @@
     var cur = current(), vis = visible();
     var idx = cur ? vis.indexOf(cur) : -1;
     if (!cur) return;
-    document.querySelector('.d-eyebrow').style.setProperty('--c', cur.cat.color);
-    $('d-cat').textContent = cur.cat.id;
     $('d-title').textContent = cur.title;
     $('d-date').textContent = cur.textDate;
     var text = $('d-text');
