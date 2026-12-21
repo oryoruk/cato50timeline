@@ -25,40 +25,41 @@
   var SHOWN = { 'Milestone': true };
   var ANNIVERSARY = Date.UTC(2027, 8, 24);  // 50th Anniversary and Benefactor Summit
   // The five ten-year sections. `title` and `text` are the decade copy from
-  // the communications team; `sub`, shown under the title in the strip, is
-  // the first sentence of the first paragraph. The full text shows under the
+  // "timeline narrative.pdf" (2026-12-21); text between *asterisks* is set in
+  // italics (see richEl). `sub`, shown under the title in the strip, is the
+  // first sentence of the first paragraph. The full text shows under the
   // chart while the decade is open. `id` is also the link to that section:
   // /#s1987 opens the page zoomed to 1987 to 1996.
   var SECTIONS = [
-    { id: 's1977', a: 1977, b: 1987, to: 'to 1986', title: "A bold bet",
-      sub: "In 1977, history seemed to be running the other way.",
+    { id: 's1977', a: 1977, b: 1987, to: 'to 1986', title: "Reasonable radicals",
+      sub: "It wasn’t an easy time to start a libertarian think tank.",
       text: [
-        "In 1977, history seemed to be running the other way. Communists controlled a third of the globe, textbooks expected the Soviet economy to pass America's, and the country was coming out of Vietnam and Watergate and heading into stagflation. The top tax rate was 70 percent, and Washington decided who could fly, who could haul freight and which railroads could compete. Ed Crane had spent 1976 in Washington and noticed how much influence a few small think tanks had. Charles Koch agreed to fund one for liberty. Cato opened in San Francisco as a three-person outfit, named for Cato's Letters, the 18th-century essays on freedom.",
-        "The bet was that argument, patiently made, could move a country. Cato offered ideas Washington thought too radical to touch, such as letting workers choose private alternatives to Social Security. Its first decade was about becoming a real institution: a publishing program, a journal, a seminar for young people and a home near Capitol Hill, with Bill Niskanen as chairman. Around it, the world began to move. Airlines, trucking and railroads were deregulated, and by 1986 the top tax rate was 28 percent. The case was not yet won. It was being heard."
+        "It wasn’t an easy time to start a libertarian think tank. Communists controlled a third of the globe, textbooks predicted the Soviet economy would pass America’s, and the New Deal order had just delivered Vietnam, Watergate, and stagflation. The top tax rate was 70 percent, and Washington decided who could fly, who could haul freight, and which railroads could compete. Ed Crane had spent time in Washington and noticed how much influence a few small think tanks had. Charles Koch agreed to fund one for liberty. Cato opened in San Francisco as a three-person outfit, named for *Cato’s Letters*, the 18th-century essays on freedom.",
+        "Cato’s ideas were radical by the standards of 1970s policy (though not by the standards of the Declaration of Independence) so its scholars presented them in a mainstream way: serious policy studies, a journal, seminars, and eventually a home near Capitol Hill, with Bill Niskanen as chairman. And gradually, the direction of policy began to change. Airlines, trucking and railroads were deregulated, and by 1986 the top tax rate was 28 percent."
       ] },
     { id: 's1987', a: 1987, b: 1997, to: 'to 1996', title: "Ideas that travel",
-      sub: "By its tenth birthday, Cato had proved it could survive.",
+      sub: "Cato’s mission was to advance free, open, and civil societies in the United States and throughout the world.",
       text: [
-        "By its tenth birthday, Cato had proved it could survive. In its second decade it set out to prove ideas could cross borders. Cato was among the first organizations to hold major conferences in China and the then Soviet Union, exposing those nations to the principles behind an open and civil society. In 1989 the Berlin Wall came down, and communism collapsed across Eastern Europe and the Soviet Union. The arguments Cato had been making in rooms most people avoided were suddenly the ones being tested in the real world.",
-        "At home, Cato grew from a scrappy start-up into an institution with centers, a permanent address on Massachusetts Avenue and, as the internet arrived, a website. When Republicans won Congress in 1994, Cato was ready with a blueprint for smaller government that went further than the new majority was contemplating. It drew on Chile's pension reform to make the case for Social Security choice. And it helped create a way to measure what the argument was really about: how free a country is."
+        "Cato’s mission was to advance free, open, and civil societies in the United States and throughout the world. So it took the ideas of Locke, Smith, and Hayek abroad, becoming one of the first organizations to hold major conferences in China and the Soviet Union. Cato’s books reached behind the Iron Curtain too—some smuggled in by brave dissidents. In 1989 the Berlin Wall came down, and communism collapsed across Eastern Europe and the Soviet Union. The twentieth century's most consequential challenge to classical liberalism had failed.",
+        "At home, Cato grew from a scrappy start-up into an institution with a permanent address on Massachusetts Avenue, a growing number of scholars and policy centers, and a presence in the national policy debate. Cato helped popularize the idea of Social Security privatization, bringing José Piñera to Washington to explain Chile’s private-account reform—an idea George W. Bush would later campaign on. Cato’s book *Patient Power* offered a market alternative to the Clinton plan, and copies turned up at rallies against it."
       ] },
     { id: 's1997', a: 1997, b: 2007, to: 'to 2006', title: "A leading voice",
-      sub: "By the late 1990s, Washington had started to listen.",
+      sub: "Ideas that Cato had championed since its early years were moving from the margins toward the mainstream.",
       text: [
-        "By the late 1990s, Washington had started to listen. Cato was no longer asking for a hearing. It was being asked for its view. Trade was opening, and school choice and Social Security reform, once fringe ideas, were now on the national agenda. Donors began to build the Institute for the long term, with its first endowed chair, new centers and Cato University. Cato also found a new way to press its case. It began filing briefs at the Supreme Court and has been in court ever since.",
-        "Cato also showed what independence looks like. It opposed the first Gulf War, and as the case for invading Iraq took shape, Cato scholars were among its earliest critics, warning of an endless nation-building mission years before it became conventional wisdom. In its 25th year Cato awarded the first Milton Friedman Prize for Advancing Liberty, a way to honor people who risked much for freedom. The Supreme Court cleared the way for school vouchers, health savings accounts became law, and Cato reached a wider audience with a daily podcast."
+        "Ideas that Cato had championed since its early years were moving from the margins toward the mainstream. Trade was opening, and health savings accounts became law. Cato’s Center for Constitutional Studies began filing briefs at the Supreme Court—the Court cleared the way for school vouchers in *Zelman v. Simmons-Harris*, where Cato’s brief defended parents’ freedom to choose. Empirical SCOTUS would later rank Cato among the two most successful amicus filers in the country.",
+        "Cato had already shown its independence by opposing the first Gulf War. As the case for invading Iraq took shape, Cato scholars were among its earliest critics, warning of an endless nation-building mission years before that critique became conventional wisdom. In its 25th year Cato awarded the first Milton Friedman Prize for Advancing Liberty, which has since gone to economists, reformers, and dissidents from Peru to Poland to Hong Kong."
       ] },
     { id: 's2007', a: 2007, b: 2017, to: 'to 2016', title: "A new generation",
-      sub: "The decade began with a crisis and a challenge.",
+      sub: "In 2008 the Supreme Court affirmed an individual right to bear arms in *Heller*, a case Cato’s Robert A. Levy organized and financed.",
       text: [
-        "The decade began with a crisis and a challenge. When the financial system shook in 2008, some declared it the end of libertarianism. Cato scholars answered with evidence: bailouts and stimulus were the wrong cure. More than 300 economists signed a full-page newspaper ad opposing the stimulus bill. In 2008 the Supreme Court also affirmed an individual right to bear arms in Heller, in a case Cato's Robert Levy helped bring. Cato showed it could convene experts and shape the debate in a crisis.",
-        "Inside Cato, a generation changed hands. Levy took over as chairman after Niskanen's 23 years. Ed Crane retired after 35 years, and in 2015 Peter Goettler became CEO. Cato invested in its future with a $50 million campaign to expand its headquarters. It also reached new audiences online with Libertarianism.org and HumanProgress.org. After the surveillance revelations, it hosted its first conference on the subject. In 2015 the Supreme Court affirmed the freedom to marry after Cato filed in support."
+        "In 2008 the Supreme Court affirmed an individual right to bear arms in *Heller*, a case Cato’s Robert A. Levy organized and financed. That fall the financial crisis hit, and politicians turned to bailouts and printing money. Cato was a prominent voice against the return of big government, organizing a full-page newspaper ad opposing the stimulus bill, signed by more than 300 economists. Cato scholars had argued against the drug war and in favor of marriage equality for decades—in 2012 Colorado and Washington became the first states to legalize recreational marijuana, and in 2015 the Supreme Court affirmed the freedom to marry after Cato filed in support.",
+        "Cato’s leadership changed, but its principles did not. Levy succeeded Bill Niskanen, who had served as chairman for 23 years. Ed Crane retired after 35 years, and in 2015 Peter Goettler became CEO. A $50 million campaign expanded Cato’s staff and headquarters, and new projects like Libertarianism.org and HumanProgress.org carried the case for liberty to broader audiences."
       ] },
     { id: 's2017', a: 2017, b: 2028, to: 'to today', title: "Built to last",
-      sub: "Politics grew more polarized, and Cato's answer was to remain principled.",
+      sub: "Around the world, people enjoy more individual and economic freedom than they did 50 years ago, and the results can be measured.",
       text: [
-        "Politics grew more polarized, and Cato's answer was to remain principled. It took no government funding and chose to elevate the debate rather than pick sides. It pushed on issues that crossed party lines, such as qualified immunity. In 2020 it declined a federal pandemic loan when taking it would have been easy. In 2023 its board adopted a Statement of Principles, in October of that year, to anchor the Institute for decades.",
-        "The old arguments began to show up in law. In 2022 the Supreme Court limited the EPA's power. In 2024 it ended Chevron deference. In 2026 it struck down the emergency tariffs, as Cato's brief had urged, and Congress banned a central bank digital currency. Cato had grown to meet the moment. Endowed chairs, new programs for teachers and students, and a Congressional Fellowship that has brought more than 225 staffers since 2021 into the conversation deepened its reach. Cato also lost two of its builders, Ed Crane and David Boaz. As it nears 50, their work, and the case for liberty, carries on."
+        "Around the world, people enjoy more individual and economic freedom than they did 50 years ago, and the results can be measured. In 1981, more than four in 10 people on earth lived in extreme poverty. Today fewer than one in 10 do, and the average person lives about a decade longer. Even as new threats arise, the long project of limiting government power has kept moving forward. In 2022 the Supreme Court limited the EPA’s power. In 2024 it ended Chevron deference. In 2026 it struck down emergency tariffs, and Congress banned a central bank digital currency. Cato scholars played leading roles in recent tax and permitting reforms, and the fight to end qualified immunity.",
+        "As politics grew more polarized, Cato’s answer was to remain principled—consistently opposing bad policies from either major party and working with both on areas of common ground, from criminal justice reform and immigration to health care. Cato has remained relentlessly independent and never accepted government funding (including declining a pandemic loan in 2020)—it relies instead on thousands of individual supporters who share its mission. In 2023 Cato’s board adopted a Statement of Principles to anchor the Institute in that mission for the next five decades. Cato also lost two of its builders, Ed Crane and David Boaz. As Cato nears 50, their work, and the case for liberty, carries on."
       ] }
   ];
   var ALL = { id: 'all', a: 1977, b: 2028, to: 'to today', title: '' };
@@ -72,6 +73,15 @@
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
+    return n;
+  }
+  // Like el(), but text between *asterisks* becomes <em> (built as nodes, no HTML).
+  function richEl(tag, cls, text) {
+    var n = el(tag, cls);
+    String(text).split('*').forEach(function (part, i) {
+      if (!part) return;
+      n.appendChild(i % 2 ? el('em', null, part) : document.createTextNode(part));
+    });
     return n;
   }
   function parseISO(s) {
@@ -183,7 +193,7 @@
       yrs.appendChild(el('span', 'sec-to', s.to));
       b.appendChild(yrs);
       b.appendChild(el('span', 'sec-title', s.title));
-      if (s.sub) b.appendChild(el('span', 'sec-sub', s.sub));
+      if (s.sub) b.appendChild(richEl('span', 'sec-sub', s.sub));
       // Clicking the open section again goes back to all years.
       b.addEventListener('click', function () { setSection(on ? 'all' : s.id); });
       // Hovering a decade also marks its stretch of the year axis.
@@ -200,7 +210,7 @@
       $('dec-intro-title').textContent = d.title;
       var txt = $('dec-intro-text');
       txt.textContent = '';
-      d.text.forEach(function (p) { txt.appendChild(el('p', null, p)); });
+      d.text.forEach(function (p) { txt.appendChild(richEl('p', null, p)); });
     }
     box.classList.toggle('has-open', state.decade !== 'all'); // dims the other decades
     // Where the strip scrolls sideways (tablet, phone), bring the open decade into view.
@@ -467,7 +477,7 @@
       yrs.appendChild(el('span', 'sec-to', g.sec.to));
       head.appendChild(yrs);
       head.appendChild(el('span', 'm-decade-title', g.sec.title));
-      if (g.sec.sub) head.appendChild(el('span', 'm-decade-sub', g.sec.sub));
+      if (g.sec.sub) head.appendChild(richEl('span', 'm-decade-sub', g.sec.sub));
       head.appendChild(el('span', 'm-decade-count', plural(g.items.length, 'item')));
       box.appendChild(head);
       var ol = el('ol', 'm-items');
