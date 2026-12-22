@@ -427,8 +427,8 @@
   }
 
   // While a series parent's panel is open, its items are drawn as faint
-  // dots in rows under the milestones, joined to the parent by a thin line.
-  // Returns the track height, taller if the dots need the room.
+  // dots in rows above the milestones, joined to the parent by a thin line.
+  // Returns the track height (unchanged: the rows above have room).
   var GHOST_H = 20;
   // With `preview` (hovering a parent), the same dots are drawn for a look
   // only: they can't be clicked, sit at the years on screen without joining
@@ -438,7 +438,9 @@
     if (!cur || !cur.series || phone.matches || (!preview && !isOpen())) return h;
     var subs = cur.series.filter(function (sub) { return sub.s >= a && sub.s < b; });
     if (!subs.length) return h;
-    var gTop = top + rows * ROW_H + 12, ends = [];
+    // Row 0 of the dots sits just above the first row of milestones; any
+    // further rows stack upward from there.
+    var gTop = Math.max(top - 26, 4), ends = [];
     function at(node, s0, s1) {
       if (!preview) { put(node, s0, s1); return; }
       node.style.left = ((s0 - a) / (b - a)) * 100 + '%';
@@ -452,7 +454,7 @@
       if (preview) {
         var pg = el('span', 'mk point ghost preview');
         pg.setAttribute('aria-hidden', 'true');
-        pg.style.top = (gTop + r * GHOST_H) + 'px';
+        pg.style.top = Math.max(0, gTop - r * GHOST_H) + 'px';
         pg.appendChild(el('span', 'm'));
         at(pg, sub.s);
         track.appendChild(pg);
@@ -462,7 +464,7 @@
       g.type = 'button';
       g.dataset.sub = sub.id;
       if (state.sub === sub.id) g.classList.add('open');
-      g.style.top = (gTop + r * GHOST_H) + 'px';
+      g.style.top = Math.max(0, gTop - r * GHOST_H) + 'px';
       g.setAttribute('aria-label', plain(sub.title) + ', ' + sub.textDate + ' (' + sub.thread + ')');
       g.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
       put(g, sub.s);
@@ -483,12 +485,12 @@
     var pm = track.querySelector('.mk[data-id="' + cur.id + '"]');
     if (pm && cur.s >= a) {
       var drop = el('span', 'series-drop' + (preview ? ' preview' : '')), py = parseFloat(pm.style.top) + 9;
-      drop.style.top = py + 'px';
-      drop.style.height = (lineY - py) + 'px';
+      drop.style.top = lineY + 'px';
+      drop.style.height = (py - lineY) + 'px';
       at(drop, cur.s);
       track.insertBefore(drop, track.firstChild);
     }
-    return Math.max(h, gTop + ends.length * GHOST_H + 14);
+    return h;
   }
 
   // Hovering (or tabbing to) a series parent previews its dots. Another
@@ -621,7 +623,8 @@
   // ---- Detail -------------------------------------------------------------
   var returnFocus = null;
   function renderDetail() {
-    var cur = current(), vis = visible();
+    // Previous and Next run through every milestone, across decades (see step).
+    var cur = current(), vis = items;
     var idx = cur ? vis.indexOf(cur) : -1;
     if (!cur) return;
     setRich($('d-title'), cur.title);
@@ -633,7 +636,7 @@
     $('d-media').hidden = !cur.media;
     $('d-media-cap').textContent = cur.media;
     renderSeries(cur);
-    var pos = idx === -1 ? 'Not in the current view' : 'Item ' + (idx + 1) + ' of ' + vis.length + ' in view';
+    var pos = idx === -1 ? '' : 'Item ' + (idx + 1) + ' of ' + vis.length;
     $('d-pos').textContent = pos;
     $('sheet-pos').textContent = idx === -1 ? '' : (idx + 1) + ' of ' + vis.length;
     $('prev').disabled = idx === 0 || !vis.length;
@@ -702,12 +705,27 @@
     if (li) li.classList.toggle('hl', on);
   }
 
+  // Steps through every milestone in date order. With a decade open, stepping
+  // past its first or last item opens the neighboring decade (with the same
+  // sliding zoom as choosing it).
+  function sectionOf(it) {
+    var y = it.start.getUTCFullYear();
+    return SECTIONS.filter(function (s) { return y >= s.a && y < s.b; })[0] || null;
+  }
   function step(delta) {
-    var vis = visible(), cur = current();
-    if (!vis.length) return;
-    var idx = cur ? vis.indexOf(cur) : -1;
-    var i = idx === -1 ? 0 : Math.min(vis.length - 1, Math.max(0, idx + delta));
-    select(vis[i].id, isOpen() ? null : document.activeElement);
+    var cur = current();
+    if (!items.length) return;
+    var idx = cur ? items.indexOf(cur) : -1;
+    var i = idx === -1 ? 0 : Math.min(items.length - 1, Math.max(0, idx + delta));
+    var next = items[i];
+    if (state.decade !== 'all') {
+      var d = decade(), sec = sectionOf(next);
+      if (sec && !(next.s >= d.a && next.s < d.b) && sec.id !== state.decade) {
+        state.decade = sec.id;
+        renderSections();
+      }
+    }
+    select(next.id, isOpen() ? null : document.activeElement);
   }
 
   // Select an item and show it in the item panel (a side panel on wider
