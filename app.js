@@ -262,12 +262,30 @@
   var placed = [], view = null, zoomFrame = 0;
   var ZOOM_MS = 650;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function put(node, s, e, min) { placed.push({ n: node, s: s, e: e, min: min || 0 }); }
+  function put(node, s, e, min) { var p = { n: node, s: s, e: e, min: min || 0 }; placed.push(p); return p; }
+  // Click areas: each dot's is up to HIT px wide, but never wider than the
+  // room to its neighbors in the same row, so no two overlap (see spaceHits).
+  var HIT = 28;
   function place(a, b) {
-    var w = b - a;
+    var w = b - a, tr = $('lanes').querySelector('.track'), W = tr ? tr.clientWidth : 0;
     placed.forEach(function (p) {
       p.n.style.left = ((p.s - a) / w) * 100 + '%';
       if (p.e != null) p.n.style.width = Math.max(p.min, ((p.e - p.s) / w) * 100) + '%';
+      if (p.room != null) p.n.style.setProperty('--hit', Math.min(HIT, 2 * (p.room / w) * W) + 'px');
+    });
+  }
+  // `rows` holds, for each row, its placed dots and bars in date order. Each
+  // dot gets `room`: half the gap to a neighboring dot, or all the gap to
+  // the near end of a neighboring bar (bars keep their own length).
+  function spaceHits(rows) {
+    rows.forEach(function (list) {
+      list.forEach(function (p, i) {
+        if (p.e != null) return;
+        var room = Infinity, l = list[i - 1], r = list[i + 1];
+        if (l) room = Math.min(room, l.e != null ? p.s - l.e : (p.s - l.s) / 2);
+        if (r) room = Math.min(room, r.e != null ? r.s - p.s : (r.s - p.s) / 2);
+        p.room = Math.max(0, room);
+      });
     });
   }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -390,7 +408,7 @@
       track.setAttribute('role', 'group');
       track.setAttribute('aria-label', c.id);
       // pack markers into rows so they do not overlap
-      var ends = [];
+      var ends = [], hitRows = [];
       its.forEach(function (it) {
         var x0 = ((Math.max(it.s, a) - a) / (b - a)) * PACK_WIDTH;
         var x1 = ((Math.min(it.e, b) - a) / (b - a)) * PACK_WIDTH;
@@ -408,8 +426,8 @@
         m.dataset.r = r; // row; placed once the number of rows is known
         // Ranges are cut to the years in view; while zooming, the parts
         // beyond the edges are clipped (see .zooming in styles.css).
-        if (it.end) put(m, Math.max(it.s, a), Math.min(it.e, b), 0.6);
-        else put(m, it.s);
+        var p = it.end ? put(m, Math.max(it.s, a), Math.min(it.e, b), 0.6) : put(m, it.s);
+        (hitRows[r] = hitRows[r] || []).push(p);
         m.setAttribute('aria-label', plain(it.title) + ', ' + it.textDate);
         m.dataset.id = it.id;
         m.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
@@ -420,6 +438,7 @@
         m.addEventListener('blur', function () { hideTip(); clearPreview(); });
         track.appendChild(m);
       });
+      spaceHits(hitRows);
       var rows = Math.max(1, ends.length);
       var h = Math.max(TRACK_MIN, rows * ROW_H + 40);
       var top = (h - rows * ROW_H) / 2 + (ROW_H - 18) / 2; // 18px: marker height
@@ -450,7 +469,7 @@
     if (!subs.length && (cur.s < a || cur.s >= b)) return h;
     // Row 0 of the dots sits just above the first row of milestones; any
     // further rows stack upward from there.
-    var gTop = Math.max(top - 26, 4), ends = [];
+    var gTop = Math.max(top - 26, 4), ends = [], hitRows = [];
     function at(node, s0, s1) {
       if (!preview) { put(node, s0, s1); return; }
       node.style.left = ((s0 - a) / (b - a)) * 100 + '%';
@@ -477,7 +496,7 @@
       g.style.top = Math.max(0, gTop - r * GHOST_H) + 'px';
       g.setAttribute('aria-label', plain(sub.title) + ', ' + sub.textDate + ' (' + sub.thread + ')');
       g.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
-      put(g, sub.s);
+      (hitRows[r] = hitRows[r] || []).push(put(g, sub.s));
       g.addEventListener('click', function () { openSub(sub.id, true); });
       g.addEventListener('mouseenter', function () { showTip(g, sub, sub.thread + ' · Click to read'); markSub(sub.id, true); });
       g.addEventListener('mouseleave', function () { hideTip(); markSub(sub.id, false); });
@@ -485,6 +504,7 @@
       g.addEventListener('blur', hideTip);
       track.appendChild(g);
     });
+    spaceHits(hitRows);
     // The thin line: from the parent's date (or the edge of the view) along
     // the first row of dots, with a drop from the parent's marker.
     var lineY = gTop + 9, x0 = cur.s, x1 = cur.s;
@@ -496,24 +516,28 @@
     line.style.top = lineY + 'px';
     at(line, x0, x1);
     track.insertBefore(line, track.firstChild);
-    [[before, a, '← ' + before + ' earlier', 'start'], [after, b, after + ' later →', 'end']].forEach(function (e) {
-      if (!e[0]) return;
-      var more = el('span', 'series-more ' + e[3] + (preview ? ' preview' : ''), e[2]);
+    // Labels set above the line clear every row of dots.
+    var aboveY = Math.max(0, gTop - Math.max(0, ends.length - 1) * GHOST_H - 12);
+    if (after) {
+      var more = el('span', 'series-more end' + (preview ? ' preview' : ''), after + ' later →');
       more.setAttribute('aria-hidden', 'true');
-      more.style.top = Math.max(0, gTop - 12) + 'px'; // just above the line's end
-      at(more, e[1]);
+      more.style.top = aboveY + 'px'; // just above the line's end
+      at(more, b);
       track.appendChild(more);
-    });
+    }
     // The thread's name labels the row: just left of where the line starts,
     // or, with no room there (at the edge of the view), just above it.
     var lab = el('span', 'series-label' + (preview ? ' preview' : ''), cur.thread);
     lab.setAttribute('aria-hidden', 'true');
+    // Items before the view: the line starts at the left edge, where the
+    // name sits too, so the count joins the name.
+    if (before) lab.appendChild(el('span', 'series-more inline', '← ' + before + ' earlier'));
     at(lab, x0);
     track.appendChild(lab);
     function fitLabel() {
       var before = ((x0 - a) / (b - a)) * track.clientWidth >= lab.offsetWidth + 12;
       lab.classList.toggle('before', before);
-      lab.style.top = (before ? lineY : Math.max(0, gTop - 12)) + 'px';
+      lab.style.top = (before ? lineY : aboveY) + 'px';
     }
     // Measuring needs the track on the page; a fresh one is added after this.
     if (track.isConnected) fitLabel(); else requestAnimationFrame(fitLabel);
@@ -851,6 +875,9 @@
     step(e.key === 'ArrowLeft' ? -1 : 1);
   });
   window.addEventListener('scroll', hideTip, { passive: true });
+  // Click areas are sized in pixels: redo them when the chart changes width
+  // (the window, or the side panel opening beside it).
+  if (window.ResizeObserver) new ResizeObserver(function () { if (view) place(view.a, view.b); }).observe($('lanes'));
 
   if (!items.length) {
     $('status').textContent = 'The timeline data could not be loaded.';
