@@ -84,6 +84,13 @@
     });
     return n;
   }
+  // Fills an existing node the same way, replacing what it held.
+  function setRich(n, text) {
+    var t = richEl('span', null, text);
+    n.textContent = '';
+    while (t.firstChild) n.appendChild(t.firstChild);
+  }
+  function plain(text) { return String(text).replace(/\*/g, ''); }
   function parseISO(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
     return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
@@ -373,7 +380,7 @@
         // beyond the edges are clipped (see .zooming in styles.css).
         if (it.end) put(m, Math.max(it.s, a), Math.min(it.e, b), 0.6);
         else put(m, it.s);
-        m.setAttribute('aria-label', it.title + ', ' + it.textDate);
+        m.setAttribute('aria-label', plain(it.title) + ', ' + it.textDate);
         m.dataset.id = it.id;
         m.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
         m.addEventListener('click', function () { select(it.id, m); });
@@ -397,7 +404,7 @@
   function showTip(btn, it) {
     var tip = $('tip'), body = $('tl-body');
     $('tip-date').textContent = it.textDate;
-    $('tip-title').textContent = it.title;
+    setRich($('tip-title'), it.title);
     $('tip-meta').textContent = (it.media ? 'Has media · ' : '') + 'Click to find out more';
     tip.hidden = false;
     var br = btn.getBoundingClientRect(), cr = body.getBoundingClientRect();
@@ -494,7 +501,7 @@
         b.dataset.id = it.id;
         if (cur && cur.id === it.id) b.setAttribute('aria-current', 'true');
         b.appendChild(el('span', 'm-date', it.textDate));
-        b.appendChild(el('span', 'm-title', it.title));
+        b.appendChild(richEl('span', 'm-title', it.title));
         if (it.end) b.appendChild(el('span', 'm-cat', 'Date range'));
         b.addEventListener('click', function () { select(it.id, b); });
         li.appendChild(b);
@@ -510,11 +517,11 @@
     var cur = current(), vis = visible();
     var idx = cur ? vis.indexOf(cur) : -1;
     if (!cur) return;
-    $('d-title').textContent = cur.title;
+    setRich($('d-title'), cur.title);
     $('d-date').textContent = cur.textDate;
     var text = $('d-text');
     text.textContent = '';
-    if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(el('p', null, p)); });
+    if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(richEl('p', null, p)); });
     else text.appendChild(el('p', 'none', 'No description yet.'));
     $('d-media').hidden = !cur.media;
     $('d-media-cap').textContent = cur.media;
