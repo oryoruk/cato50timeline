@@ -192,9 +192,11 @@
     var main = document.querySelector('main'), y0 = window.scrollY;
     return function () {
       releaseHold();
-      // Only the space needed to keep the screen where it was.
-      var short = y0 + window.innerHeight - document.documentElement.scrollHeight;
-      if (short > 0) {
+      // Only the space needed to keep the screen where it was. The page's
+      // own height, not scrollHeight: that is never less than the window,
+      // so on a tall window it hides how much is missing.
+      var short = y0 + window.innerHeight - document.documentElement.getBoundingClientRect().height;
+      if (y0 > 0 && short > 0) { // at the very top nothing can move
         var nat = main.offsetHeight;
         hold = { main: main, nat: nat, h: nat + short, y: y0 };
         main.style.minHeight = hold.h + 'px';
@@ -212,7 +214,7 @@
     // Scrolled up by d: the page's end is d further below the screen, so
     // d of the kept space can go without anything moving.
     var h = Math.max(hold.nat, hold.h - Math.max(0, hold.y - window.scrollY));
-    if (h <= hold.nat) releaseHold();
+    if (h <= hold.nat || window.scrollY <= 0) releaseHold(); // at the top nothing can move
     else { hold.h = h; hold.y = Math.min(hold.y, window.scrollY); hold.main.style.minHeight = h + 'px'; }
   }, { passive: true });
   window.addEventListener('resize', releaseHold);
