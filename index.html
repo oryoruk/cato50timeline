@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..600&family=Montserrat:wght@200..500&display=swap">
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
 <a class="skip-link" href="#timeline">Skip to the timeline</a>
@@ -30,15 +30,7 @@
 <main class="wrap page">
   <section class="timeline" id="timeline" aria-labelledby="tl-heading" tabindex="-1">
     <h2 class="sr-only" id="tl-heading">Timeline</h2>
-    <div class="tl-bar">
-      <div class="tl-status">
-        <div class="tl-status-main">
-          <span class="section-label">Decades</span>
-          <span class="status" id="status" aria-live="polite"></span>
-        </div>
-        <button type="button" class="btn" id="show-all" hidden>Show all years</button>
-      </div>
-    </div>
+    <p class="sr-only" id="status" aria-live="polite"></p>
     <div class="strip-row">
       <nav class="sec-strip" id="sections" aria-label="Decades"></nav>
     </div>
@@ -106,7 +98,7 @@
   </div>
 </footer>
 
-<script src="data/timeline-data.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="data/timeline-data.js?v=32"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>

@@ -231,7 +231,6 @@
       b.addEventListener('mouseleave', function () { previewSection(null); });
       box.appendChild(b);
     });
-    $('show-all').hidden = state.decade === 'all';
     // The open decade's full text, under the chart (above the list on phones).
     var d = sectionById[state.decade], intro = $('dec-intro');
     intro.hidden = !(d && d.text);
@@ -303,7 +302,6 @@
     var vis = visible(), cur = current();
     var status = $('status');
     status.textContent = (allYearsLabel(d)) + ' · Showing ' + vis.length + ' of ' + items.length + ' items';
-    if (d.id === 'all') status.appendChild(el('span', 'status-hint', ' · Choose a decade to zoom in'));
     $('empty').hidden = vis.length > 0;
     hideTip();
 
@@ -791,8 +789,7 @@
   var actions = {
     'prev': function () { step(-1); },
     'next': function () { step(1); },
-    'sheet-close': closeSheet,
-    'show-all': function () { setSection('all'); }
+    'sheet-close': closeSheet
   };
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('button[id]');
@@ -831,6 +828,7 @@
 
   if (!items.length) {
     $('status').textContent = 'The timeline data could not be loaded.';
+    $('status').classList.remove('sr-only');
     $('detail').hidden = true;
     return;
   }
