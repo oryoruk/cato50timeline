@@ -36,7 +36,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Milestone",
   "entryType": "Milestone with dropdown",
-  "thread": "Policy Analysis",
+  "thread": "Policy Analyses",
   "text": [
    "In “A Step Toward Feudalism: The Chrysler Bailout,” David Henderson made the case that taxpayers should not have to subsidize failed firms. Cato has opposed corporate welfare and government entanglement in private industry since its earliest days."
   ],
@@ -302,7 +302,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Policy Analysis",
+  "thread": "Policy Analyses",
   "text": [
    "The *Washington Post* called the handbook, now the *Cato Handbook for Policymakers*, “a soup-to-nuts agenda to reduce spending, kill programs, terminate whole agencies and dramatically restrict the power of the federal government.”"
   ],
@@ -316,7 +316,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Policy Analysis",
+  "thread": "Policy Analyses",
   "text": [
    "Cato released a report, copublished by the Fraser Institute, measuring how consistently the institutions and policies of various countries allow voluntary exchange and other dimensions of economic freedom."
   ],
@@ -372,7 +372,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Milestone",
   "entryType": "Milestone with dropdown",
-  "thread": "Endowed chairs",
+  "thread": "Endowed Chairs",
   "text": [
    "Roger Pilon was appointed the first B. Kenneth Simon Chair in Constitutional Studies."
   ],
@@ -792,7 +792,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Policy Analysis",
+  "thread": "Policy Analyses",
   "text": [
    "Cato released the *Human Freedom Index*, copublished by the Fraser Institute, which presents the state of human freedom in the world based on a broad measure encompassing personal, civil, and economic freedom."
   ],
@@ -834,7 +834,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Endowed chairs",
+  "thread": "Endowed Chairs",
   "text": [
    "Longtime Cato supporter Evan Scharf passed away in 2016. Prior to his death, Evan and his wife, Sue, worked with executive vice president David Boaz and Cato’s development team to endow the R. Evan Scharf Chair for the Public Understanding of Economics. Evan’s vision was that a persuasive economist using timely research and commentary could help educate the world about the benefits of freedom—ideas that are too often undervalued and underrepresented in public discourse."
   ],
@@ -904,7 +904,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Policy Analysis",
+  "thread": "Policy Analyses",
   "text": [
    "Cato launched the Simon Abundance Index, building on the work of the late economist and Cato scholar Julian Simon and his observation of the underappreciated abundance provided by modern markets."
   ],
@@ -1030,7 +1030,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Endowed chairs",
+  "thread": "Endowed Chairs",
   "text": [
    "Deirdre McCloskey has long been recognized as one of the world’s eminent economic historians and theorists of classical liberalism. The chair was made possible by a generous gift from longtime Cato Board Chair Robert A. Levy. It honors both its holder and the great liberal philosopher and historian Isaiah Berlin."
   ],
@@ -1058,7 +1058,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Endowed chairs",
+  "thread": "Endowed Chairs",
   "text": [
    "James M. Kilts, a member of Cato’s Board of Directors, partnered with the Institute to establish the Kilts Family Chair in Fiscal Studies, held by tax and budget scholar Chris Edwards. Edwards is a 20-year veteran of the Cato Institute who previously served as senior economist for the congressional Joint Economic Committee."
   ],
@@ -1240,7 +1240,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Policy Analysis",
+  "thread": "Policy Analyses",
   "text": [
    "Cato published its 1,000th policy analysis, “Aimless Rivalry: The Futility of US–China Competition in the Middle East,” by Jon Hoffman."
   ],
@@ -1268,7 +1268,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Endowed chairs",
+  "thread": "Endowed Chairs",
   "text": [
    "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by director of immigration studies David Bier, its inaugural holder."
   ],
@@ -1282,7 +1282,7 @@ window.TIMELINE_DATA = [
   "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
-  "thread": "Endowed chairs",
+  "thread": "Endowed Chairs",
   "text": [
    "Ian Vásquez, vice president for international studies and director of the Center for Global Liberty and Prosperity, was appointed to occupy the David Boaz Chair, named in honor of Cato’s late longtime executive vice president and distinguished senior fellow."
   ],
