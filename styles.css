@@ -421,7 +421,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   .dec-intro-text { grid-template-columns: 1fr; gap: 16px; }
 
   .detail { width: auto; left: 0; border-left: 0; box-shadow: none; transform: none; transition: none; display: none; padding-left: env(safe-area-inset-left, 0px); }
-  .detail.open { display: block; }
+  .detail.open { display: block; touch-action: pan-y; } /* sideways swipes go to app.js */
   .sheet-bar { padding: env(safe-area-inset-top, 0px) 16px 0 8px; }
   .sheet-bar #sheet-pos { order: 0; font-size: inherit; }
   .on-phone { display: inline; }

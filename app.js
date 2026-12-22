@@ -915,6 +915,52 @@
     step(e.key === 'ArrowLeft' ? -1 : 1);
   });
   window.addEventListener('scroll', hideTip, { passive: true });
+
+  // Phones: swiping the open item sideways goes to the previous or next one,
+  // like the buttons. The item follows the finger a little; a short swipe,
+  // or one past the first or last item, springs back.
+  (function () {
+    var box = $('detail'), inner = box.querySelector('.detail-inner'), t = null;
+    function slide(x, o, ms) {
+      inner.style.transition = ms ? 'transform ' + ms + 'ms var(--ease), opacity ' + ms + 'ms var(--ease)' : 'none';
+      inner.style.transform = x ? 'translateX(' + x + 'px)' : '';
+      inner.style.opacity = o == null ? '' : o;
+    }
+    box.addEventListener('touchstart', function (e) {
+      t = phone.matches && e.touches.length === 1 && isOpen()
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, side: null, t0: Date.now() } : null;
+    }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (!t) return;
+      var dx = e.touches[0].clientX - t.x, dy = e.touches[0].clientY - t.y;
+      // Decide once, after 10px, whether this is a sideways swipe or a scroll.
+      if (t.side === null) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        t.side = Math.abs(dx) > Math.abs(dy);
+      }
+      if (!t.side) return;
+      t.dx = dx;
+      var stuck = $(dx < 0 ? 'next' : 'prev').disabled;
+      slide(dx * (stuck ? 0.15 : 0.5), stuck ? null : 1 - Math.min(0.5, Math.abs(dx) / 600), 0);
+    }, { passive: true });
+    function end() {
+      if (!t || !t.side) { t = null; return; }
+      var dx = t.dx, quick = Math.abs(dx) > 30 && Date.now() - t.t0 < 300, dir = dx < 0 ? 1 : -1;
+      t = null;
+      if ((Math.abs(dx) > 70 || quick) && !$(dir > 0 ? 'next' : 'prev').disabled) {
+        step(dir);
+        if (calm.matches) { slide(0, null, 0); return; }
+        // The new item comes in from the side it lies on.
+        slide(dir * 48, 0, 0);
+        inner.getBoundingClientRect();
+        slide(0, null, 220);
+      } else {
+        slide(0, null, calm.matches ? 0 : 200);
+      }
+    }
+    box.addEventListener('touchend', end);
+    box.addEventListener('touchcancel', end);
+  })();
   // Click areas are sized in pixels: redo them when the chart changes width
   // (the window, or the side panel opening beside it).
   if (window.ResizeObserver) new ResizeObserver(function () { if (view) place(view.a, view.b); }).observe($('lanes'));
