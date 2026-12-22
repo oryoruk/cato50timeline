@@ -239,6 +239,9 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .mk.ghost.open .m { background: var(--blue); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--blue); }
 .series-line { position: absolute; height: 0; border-top: 1px dashed var(--silver-flat); opacity: 0.6; pointer-events: none; }
 .series-drop { position: absolute; width: 0; border-left: 1px dashed var(--silver-flat); opacity: 0.6; pointer-events: none; }
+/* Hovering another parent: its preview dots stand in for the open series' */
+.track.previewing .ghost:not(.preview), .track.previewing .series-line:not(.preview), .track.previewing .series-drop:not(.preview) { visibility: hidden; }
+.mk.ghost.preview { pointer-events: none; }
 .m-btn .m-series { color: var(--gold-text); font-weight: 500; }
 
 .tip {

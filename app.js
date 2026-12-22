@@ -408,10 +408,10 @@
         m.dataset.id = it.id;
         m.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
         m.addEventListener('click', function () { select(it.id, m); });
-        m.addEventListener('mouseenter', function () { showTip(m, it); });
-        m.addEventListener('mouseleave', hideTip);
-        m.addEventListener('focus', function () { showTip(m, it); });
-        m.addEventListener('blur', hideTip);
+        m.addEventListener('mouseenter', function () { showTip(m, it); previewSeries(it, m); });
+        m.addEventListener('mouseleave', function () { hideTip(); clearPreview(); });
+        m.addEventListener('focus', function () { showTip(m, it); previewSeries(it, m); });
+        m.addEventListener('blur', function () { hideTip(); clearPreview(); });
         track.appendChild(m);
       });
       var rows = Math.max(1, ends.length);
@@ -430,16 +430,34 @@
   // dots in rows under the milestones, joined to the parent by a thin line.
   // Returns the track height, taller if the dots need the room.
   var GHOST_H = 20;
-  function drawSeries(track, cur, a, b, top, rows, h) {
-    if (!cur || !cur.series || !isOpen() || phone.matches) return h;
+  // With `preview` (hovering a parent), the same dots are drawn for a look
+  // only: they can't be clicked, sit at the years on screen without joining
+  // the zoom, and leave the chart's height alone.
+  function drawSeries(track, cur, a, b, top, rows, h, preview) {
+    if (!preview) track._lay = { top: top, rows: rows };
+    if (!cur || !cur.series || phone.matches || (!preview && !isOpen())) return h;
     var subs = cur.series.filter(function (sub) { return sub.s >= a && sub.s < b; });
     if (!subs.length) return h;
     var gTop = top + rows * ROW_H + 12, ends = [];
+    function at(node, s0, s1) {
+      if (!preview) { put(node, s0, s1); return; }
+      node.style.left = ((s0 - a) / (b - a)) * 100 + '%';
+      if (s1 != null) node.style.width = ((s1 - s0) / (b - a)) * 100 + '%';
+    }
     subs.forEach(function (sub) {
       var x = ((sub.s - a) / (b - a)) * PACK_WIDTH, r = -1;
       for (var k = 0; k < ends.length; k++) { if (ends[k] <= x - 10) { r = k; break; } }
       if (r === -1) { r = ends.length; ends.push(0); }
       ends[r] = x + 10;
+      if (preview) {
+        var pg = el('span', 'mk point ghost preview');
+        pg.setAttribute('aria-hidden', 'true');
+        pg.style.top = (gTop + r * GHOST_H) + 'px';
+        pg.appendChild(el('span', 'm'));
+        at(pg, sub.s);
+        track.appendChild(pg);
+        return;
+      }
       var g = el('button', 'mk point ghost');
       g.type = 'button';
       g.dataset.sub = sub.id;
@@ -458,19 +476,34 @@
     // The thin line: from the parent's date (or the edge of the view) along
     // the first row of dots, with a drop from the parent's marker.
     var lineY = gTop + 9, x0 = Math.max(a, Math.min(cur.s, subs[0].s)), x1 = Math.min(b, Math.max(cur.s, subs[subs.length - 1].s));
-    var line = el('span', 'series-line');
+    var line = el('span', 'series-line' + (preview ? ' preview' : ''));
     line.style.top = lineY + 'px';
-    put(line, x0, x1);
+    at(line, x0, x1);
     track.insertBefore(line, track.firstChild);
     var pm = track.querySelector('.mk[data-id="' + cur.id + '"]');
     if (pm && cur.s >= a) {
-      var drop = el('span', 'series-drop'), py = parseFloat(pm.style.top) + 9;
+      var drop = el('span', 'series-drop' + (preview ? ' preview' : '')), py = parseFloat(pm.style.top) + 9;
       drop.style.top = py + 'px';
       drop.style.height = (lineY - py) + 'px';
-      put(drop, cur.s);
+      at(drop, cur.s);
       track.insertBefore(drop, track.firstChild);
     }
     return Math.max(h, gTop + ends.length * GHOST_H + 14);
+  }
+
+  // Hovering (or tabbing to) a series parent previews its dots. Another
+  // open series' dots step aside meanwhile; the open parent needs no preview.
+  function previewSeries(it, m) {
+    clearPreview();
+    var track = m.parentNode, cur = current();
+    if (!it.series || !view || !track._lay || $('tl-body').classList.contains('zooming')) return;
+    if (isOpen() && cur === it) return;
+    track.classList.add('previewing');
+    drawSeries(track, it, view.a, view.b, track._lay.top, track._lay.rows, 0, true);
+  }
+  function clearPreview() {
+    $('lanes').querySelectorAll('.preview').forEach(function (n) { n.remove(); });
+    $('lanes').querySelectorAll('.previewing').forEach(function (t) { t.classList.remove('previewing'); });
   }
 
   function showTip(btn, it, meta) {
