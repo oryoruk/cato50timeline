@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..600&family=Montserrat:wght@200..500&display=swap">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
 <a class="skip-link" href="#timeline">Skip to the timeline</a>
@@ -83,6 +83,13 @@
           <h3 id="d-title"></h3>
         </div>
         <div class="d-text" id="d-text"></div>
+        <section class="d-series" id="d-series" aria-labelledby="d-series-name" hidden>
+          <div class="d-series-head">
+            <h4 id="d-series-name"></h4>
+            <span class="muted" id="d-series-count"></span>
+          </div>
+          <ol class="s-list" id="d-series-list"></ol>
+        </section>
         <div class="d-nav">
           <button type="button" class="btn" id="prev"><span aria-hidden="true">←</span> Previous</button>
           <button type="button" class="btn" id="next">Next <span aria-hidden="true">→</span></button>
@@ -99,7 +106,7 @@
   </div>
 </footer>
 
-<script src="data/timeline-data.js?v=26"></script>
-<script src="app.js?v=26"></script>
+<script src="data/timeline-data.js?v=27"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>

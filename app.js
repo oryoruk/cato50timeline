@@ -23,6 +23,9 @@
   // Only these Category 2 values appear on the page. The stakeholders chose
   // milestones only; add a name back here to show it again.
   var SHOWN = { 'Milestone': true };
+  // Dropdown items whose title still has a placeholder stay off the page
+  // until they are filled in.
+  var SUB_HIDE = /TKTK/;
   var ANNIVERSARY = Date.UTC(2027, 8, 24);  // 50th Anniversary and Benefactor Summit
   // The five ten-year sections. `title` and `text` are the decade copy from
   // "timeline narrative_JB (1).pdf", the copy-edited version (2026-12-22);
@@ -125,22 +128,42 @@
     var s = frac(start);
     items.push({
       id: r.id, title: r.title, textDate: r.textDate || '', start: start, end: end,
-      cat: cat, text: r.text || [], media: r.media || '', s: s, e: end ? frac(end) : s
+      cat: cat, text: r.text || [], media: r.media || '', s: s, e: end ? frac(end) : s,
+      thread: r.entryType === 'Milestone with dropdown' ? r.thread || '' : ''
     });
+  });
+  // Series: a "Milestone with dropdown" and the "Dropdown item" rows that share
+  // its Thread. The items are listed in the parent's panel and, while that
+  // panel is open, drawn as faint dots under the chart.
+  var subById = {}, byThread = {};
+  (window.TIMELINE_DATA || []).forEach(function (r) {
+    if (r.entryType !== 'Dropdown item' || !r.thread || SUB_HIDE.test(r.title)) return;
+    var start = parseISO(r.start);
+    if (!start) return;
+    var sub = { id: r.id, title: r.title, textDate: r.textDate || '', start: start,
+      text: r.text || [], thread: r.thread, s: frac(start) };
+    (byThread[r.thread] = byThread[r.thread] || []).push(sub);
   });
   items.sort(function (p, q) { return p.s - q.s || (p.id < q.id ? -1 : 1); });
   cats = cats.filter(function (c) { return items.some(function (it) { return it.cat === c; }); });
   var itemById = {};
-  items.forEach(function (it) { itemById[it.id] = it; });
+  items.forEach(function (it) {
+    itemById[it.id] = it;
+    var list = it.thread && byThread[it.thread];
+    if (!list) return;
+    it.series = list.sort(function (p, q) { return p.s - q.s; });
+    it.series.forEach(function (sub) { sub.parent = it; subById[sub.id] = sub; });
+  });
 
   // ---- State --------------------------------------------------------------
   // Nothing is selected until someone opens an item (or a link names one).
-  var state = { off: {}, decade: 'all', sel: null };
+  var state = { off: {}, decade: 'all', sel: null, sub: null };
   var sectionById = {};
   SECTIONS.forEach(function (s) { sectionById[s.id] = s; });
   function applyHash() {
     var h = location.hash.slice(1);
     if (itemById[h]) { state.sel = h; return true; }
+    if (subById[h]) { state.sel = subById[h].parent.id; state.sub = h; return true; }
     if (sectionById[h]) { state.decade = h; return true; }
     return false;
   }
@@ -163,14 +186,14 @@
     state.decade = sectionById[id] ? id : 'all';
     // With the item panel open, move it to the decade's first item.
     var first = firstInSection();
-    if (first && state.decade !== 'all' && isOpen()) state.sel = first.id;
+    if (first && state.decade !== 'all' && isOpen()) { state.sel = first.id; state.sub = null; }
     setHash();
     render();
   }
   // The address names the open item, else the open decade, else nothing.
   function setHash() {
     if (!history.replaceState) return;
-    var h = isOpen() && state.sel ? state.sel : state.decade !== 'all' ? state.decade : '';
+    var h = isOpen() && state.sel ? state.sub || state.sel : state.decade !== 'all' ? state.decade : '';
     history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   }
   function isOpen() { return $('detail').classList.contains('open'); }
@@ -254,7 +277,7 @@
     }
     var from = { a: view.a, b: view.b }, t0 = null;
     var moves = [];
-    $('lanes').querySelectorAll('.mk').forEach(function (m) {
+    $('lanes').querySelectorAll('.mk[data-id]').forEach(function (m) {
       var old = tops[m.dataset.id];
       if (old != null && old !== m.style.top) moves.push({ n: m, y0: parseFloat(old), y1: parseFloat(m.style.top) });
     });
@@ -275,7 +298,7 @@
     var d = decade(), a = d.a, b = d.b;
     // Where each marker sat before this redraw, by item id.
     var tops = {};
-    $('lanes').querySelectorAll('.mk').forEach(function (m) { tops[m.dataset.id] = m.style.top; });
+    $('lanes').querySelectorAll('.mk[data-id]').forEach(function (m) { tops[m.dataset.id] = m.style.top; });
     placed = [];
     var vis = visible(), cur = current();
     var status = $('status');
@@ -373,6 +396,7 @@
         var m = el('button', 'mk ' + (it.end ? 'range' : 'point'));
         m.type = 'button';
         if (it.media) m.classList.add('has-media');
+        if (it.series) m.classList.add('has-series');
         if (cur && it.id === cur.id) { m.classList.add('selected'); m.setAttribute('aria-current', 'true'); }
         m.style.setProperty('--c', c.color);
         m.dataset.r = r; // row; placed once the number of rows is known
@@ -394,6 +418,7 @@
       var h = Math.max(TRACK_MIN, rows * ROW_H + 40);
       var top = (h - rows * ROW_H) / 2 + (ROW_H - 18) / 2; // 18px: marker height
       track.querySelectorAll('.mk').forEach(function (m) { m.style.top = (top + m.dataset.r * ROW_H) + 'px'; });
+      h = drawSeries(track, cur, a, b, top, rows, h);
       track.style.minHeight = h + 'px';
       row.appendChild(track);
       lanes.appendChild(row);
@@ -401,11 +426,59 @@
     zoomTo(a, b, tops);
   }
 
-  function showTip(btn, it) {
+  // While a series parent's panel is open, its items are drawn as faint
+  // dots in rows under the milestones, joined to the parent by a thin line.
+  // Returns the track height, taller if the dots need the room.
+  var GHOST_H = 20;
+  function drawSeries(track, cur, a, b, top, rows, h) {
+    if (!cur || !cur.series || !isOpen() || phone.matches) return h;
+    var subs = cur.series.filter(function (sub) { return sub.s >= a && sub.s < b; });
+    if (!subs.length) return h;
+    var gTop = top + rows * ROW_H + 12, ends = [];
+    subs.forEach(function (sub) {
+      var x = ((sub.s - a) / (b - a)) * PACK_WIDTH, r = -1;
+      for (var k = 0; k < ends.length; k++) { if (ends[k] <= x - 10) { r = k; break; } }
+      if (r === -1) { r = ends.length; ends.push(0); }
+      ends[r] = x + 10;
+      var g = el('button', 'mk point ghost');
+      g.type = 'button';
+      g.dataset.sub = sub.id;
+      if (state.sub === sub.id) g.classList.add('open');
+      g.style.top = (gTop + r * GHOST_H) + 'px';
+      g.setAttribute('aria-label', plain(sub.title) + ', ' + sub.textDate + ' (' + sub.thread + ')');
+      g.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
+      put(g, sub.s);
+      g.addEventListener('click', function () { openSub(sub.id, true); });
+      g.addEventListener('mouseenter', function () { showTip(g, sub, sub.thread + ' · Click to read'); markSub(sub.id, true); });
+      g.addEventListener('mouseleave', function () { hideTip(); markSub(sub.id, false); });
+      g.addEventListener('focus', function () { showTip(g, sub, sub.thread + ' · Click to read'); });
+      g.addEventListener('blur', hideTip);
+      track.appendChild(g);
+    });
+    // The thin line: from the parent's date (or the edge of the view) along
+    // the first row of dots, with a drop from the parent's marker.
+    var lineY = gTop + 9, x0 = Math.max(a, Math.min(cur.s, subs[0].s)), x1 = Math.min(b, Math.max(cur.s, subs[subs.length - 1].s));
+    var line = el('span', 'series-line');
+    line.style.top = lineY + 'px';
+    put(line, x0, x1);
+    track.insertBefore(line, track.firstChild);
+    var pm = track.querySelector('.mk[data-id="' + cur.id + '"]');
+    if (pm && cur.s >= a) {
+      var drop = el('span', 'series-drop'), py = parseFloat(pm.style.top) + 9;
+      drop.style.top = py + 'px';
+      drop.style.height = (lineY - py) + 'px';
+      put(drop, cur.s);
+      track.insertBefore(drop, track.firstChild);
+    }
+    return Math.max(h, gTop + ends.length * GHOST_H + 14);
+  }
+
+  function showTip(btn, it, meta) {
     var tip = $('tip'), body = $('tl-body');
     $('tip-date').textContent = it.textDate;
     setRich($('tip-title'), it.title);
-    $('tip-meta').textContent = (it.media ? 'Has media · ' : '') + 'Click to find out more';
+    $('tip-meta').textContent = meta || ((it.media ? 'Has media · ' : '') +
+      (it.series ? plural(it.series.length, 'more item') + ' in this series · ' : '') + 'Click to find out more');
     tip.hidden = false;
     var br = btn.getBoundingClientRect(), cr = body.getBoundingClientRect();
     var left = br.left - cr.left;
@@ -503,6 +576,7 @@
         b.appendChild(el('span', 'm-date', it.textDate));
         b.appendChild(richEl('span', 'm-title', it.title));
         if (it.end) b.appendChild(el('span', 'm-cat', 'Date range'));
+        if (it.series) b.appendChild(el('span', 'm-cat m-series', plural(it.series.length, 'more item') + ' in this series'));
         b.addEventListener('click', function () { select(it.id, b); });
         li.appendChild(b);
         ol.appendChild(li);
@@ -525,11 +599,74 @@
     else text.appendChild(el('p', 'none', 'No description yet.'));
     $('d-media').hidden = !cur.media;
     $('d-media-cap').textContent = cur.media;
+    renderSeries(cur);
     var pos = idx === -1 ? 'Not in the current view' : 'Item ' + (idx + 1) + ' of ' + vis.length + ' in view';
     $('d-pos').textContent = pos;
     $('sheet-pos').textContent = idx === -1 ? '' : (idx + 1) + ' of ' + vis.length;
     $('prev').disabled = idx === 0 || !vis.length;
     $('next').disabled = idx === vis.length - 1 || !vis.length;
+  }
+
+  // The parent's series, as a list of collapsed rows; opening one shows its
+  // text. One row is open at a time, and its id goes in the address.
+  function renderSeries(cur) {
+    var box = $('d-series'), list = $('d-series-list');
+    box.hidden = !cur.series;
+    list.textContent = '';
+    if (!cur.series) return;
+    $('d-series-name').textContent = cur.thread;
+    $('d-series-count').textContent = plural(cur.series.length, 'more item') + ' in this series';
+    cur.series.forEach(function (sub) {
+      var li = el('li', 's-item');
+      li.dataset.sub = sub.id;
+      var b = el('button', 's-head');
+      b.type = 'button';
+      b.id = 'sh-' + sub.id;
+      b.setAttribute('aria-controls', 'sb-' + sub.id);
+      b.appendChild(el('span', 's-date', sub.textDate));
+      b.appendChild(richEl('span', 's-title', sub.title));
+      b.appendChild(el('span', 's-chev')).setAttribute('aria-hidden', 'true');
+      b.addEventListener('click', function () { openSub(state.sub === sub.id ? null : sub.id, false); });
+      b.addEventListener('mouseenter', function () { markSub(sub.id, true); });
+      b.addEventListener('mouseleave', function () { markSub(sub.id, false); });
+      li.appendChild(b);
+      var body = el('div', 's-body');
+      body.id = 'sb-' + sub.id;
+      if (sub.text.length) sub.text.forEach(function (p) { body.appendChild(richEl('p', null, p)); });
+      else body.appendChild(el('p', 'none', 'No description yet.'));
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+    syncSub();
+  }
+  // Shows the open row and its dot without redrawing either.
+  function syncSub() {
+    $('d-series-list').querySelectorAll('.s-item').forEach(function (li) {
+      var on = li.dataset.sub === state.sub;
+      li.classList.toggle('open', on);
+      li.querySelector('.s-head').setAttribute('aria-expanded', on ? 'true' : 'false');
+      li.querySelector('.s-body').hidden = !on;
+    });
+    $('lanes').querySelectorAll('.ghost').forEach(function (g) { g.classList.toggle('open', g.dataset.sub === state.sub); });
+  }
+  // Open one series row (null closes them). From a dot, also bring the row
+  // into view in the panel and move focus to it.
+  function openSub(id, fromDot) {
+    state.sub = id;
+    syncSub();
+    setHash();
+    if (id && fromDot) {
+      var head = $('sh-' + id);
+      head.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      head.focus({ preventScroll: true });
+    }
+  }
+  // Hovering a row lights its dot, and the other way round.
+  function markSub(id, on) {
+    var g = $('lanes').querySelector('.ghost[data-sub="' + id + '"]');
+    if (g) g.classList.toggle('hl', on);
+    var li = $('d-series-list').querySelector('.s-item[data-sub="' + id + '"]');
+    if (li) li.classList.toggle('hl', on);
   }
 
   function step(delta) {
@@ -542,13 +679,15 @@
 
   // Select an item and show it in the item panel (a side panel on wider
   // screens, a full-screen sheet on phones). `opener` gets focus back on close.
-  function select(id, opener) {
+  function select(id, opener, subId) {
     state.sel = id;
+    state.sub = subId || null;
+    if (!isOpen()) openSheet(opener || $('timeline'));
     renderTimeline();
     renderList();
     renderDetail();
-    if (!isOpen()) openSheet(opener || $('timeline'));
     $('detail').scrollTop = 0;
+    if (state.sub) $('sh-' + state.sub).scrollIntoView({ block: 'center' });
     setHash();
     // keep keyboard focus on the marker that was chosen
     var again = document.querySelector('.mk[data-id="' + id + '"]');
@@ -564,6 +703,8 @@
   function closeSheet() {
     $('detail').classList.remove('open');
     document.body.classList.remove('sheet-open');
+    state.sub = null;
+    renderTimeline(); // takes away the series dots
     setHash();
     var back = returnFocus && document.querySelector((phone.matches ? '.m-btn' : '.mk') + '[data-id="' + state.sel + '"]');
     (back || returnFocus || $('timeline')).focus();
@@ -598,9 +739,10 @@
   // page is open.
   window.addEventListener('hashchange', function () {
     var h = location.hash.slice(1);
-    if (h === state.sel || h === state.decade) return;
+    if (h === state.sel || h === state.decade || (h && h === state.sub)) return;
     if (sectionById[h]) setSection(h);
     else if (itemById[h]) select(h);
+    else if (subById[h]) select(subById[h].parent.id, null, h);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
@@ -628,6 +770,9 @@
     $('detail').hidden = true;
     return;
   }
+  // A link to an item opens its panel; a link to a series item opens its
+  // parent with that row open.
+  if (fromHash && (itemById[fromHash] || subById[fromHash])) openSheet($('timeline'));
   render();
-  if (fromHash && itemById[fromHash]) openSheet($('timeline'));
+  if (state.sub && isOpen()) $('sh-' + state.sub).scrollIntoView({ block: 'center' });
 })();
