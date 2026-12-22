@@ -250,8 +250,10 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .series-line { position: absolute; height: 0; border-top: 1px dashed var(--silver-flat); opacity: 0.6; pointer-events: none; }
 .series-drop { position: absolute; width: 0; border-left: 1px dashed var(--silver-flat); opacity: 0.6; pointer-events: none; }
 /* Hovering another parent: its preview dots stand in for the open series' */
-.track.previewing .ghost:not(.preview), .track.previewing .series-line:not(.preview), .track.previewing .series-drop:not(.preview), .track.previewing .series-label:not(.preview) { visibility: hidden; }
+.track.previewing .ghost:not(.preview), .track.previewing .series-line:not(.preview), .track.previewing .series-drop:not(.preview), .track.previewing .series-label:not(.preview), .track.previewing .series-more:not(.preview) { visibility: hidden; }
 .series-label { position: absolute; font-family: var(--font-num); font-size: 10px; font-weight: 600; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); white-space: nowrap; pointer-events: none; }
+.series-more { position: absolute; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.series-more.end { transform: translateX(-100%); }
 .series-label.before { transform: translate(calc(-100% - 8px), -50%); }
 .mk.ghost.preview { pointer-events: none; }
 .m-btn .m-series { color: var(--gold-text); font-weight: 500; }

@@ -442,8 +442,12 @@
   function drawSeries(track, cur, a, b, top, rows, h, preview) {
     if (!preview) track._lay = { top: top, rows: rows };
     if (!cur || !cur.series || phone.matches || (!preview && !isOpen())) return h;
+    // Zoomed to a decade, items outside it can't sit on the axis: the row
+    // still shows, and its line runs to the edge, ending in a count of them.
     var subs = cur.series.filter(function (sub) { return sub.s >= a && sub.s < b; });
-    if (!subs.length) return h;
+    var before = cur.series.filter(function (sub) { return sub.s < a; }).length;
+    var after = cur.series.length - subs.length - before;
+    if (!subs.length && (cur.s < a || cur.s >= b)) return h;
     // Row 0 of the dots sits just above the first row of milestones; any
     // further rows stack upward from there.
     var gTop = Math.max(top - 26, 4), ends = [];
@@ -483,11 +487,23 @@
     });
     // The thin line: from the parent's date (or the edge of the view) along
     // the first row of dots, with a drop from the parent's marker.
-    var lineY = gTop + 9, x0 = Math.max(a, Math.min(cur.s, subs[0].s)), x1 = Math.min(b, Math.max(cur.s, subs[subs.length - 1].s));
+    var lineY = gTop + 9, x0 = cur.s, x1 = cur.s;
+    if (subs.length) { x0 = Math.min(x0, subs[0].s); x1 = Math.max(x1, subs[subs.length - 1].s); }
+    if (before) x0 = a;
+    if (after) x1 = b;
+    x0 = Math.max(a, x0); x1 = Math.min(b, x1);
     var line = el('span', 'series-line' + (preview ? ' preview' : ''));
     line.style.top = lineY + 'px';
     at(line, x0, x1);
     track.insertBefore(line, track.firstChild);
+    [[before, a, '← ' + before + ' earlier', 'start'], [after, b, after + ' later →', 'end']].forEach(function (e) {
+      if (!e[0]) return;
+      var more = el('span', 'series-more ' + e[3] + (preview ? ' preview' : ''), e[2]);
+      more.setAttribute('aria-hidden', 'true');
+      more.style.top = Math.max(0, gTop - 12) + 'px'; // just above the line's end
+      at(more, e[1]);
+      track.appendChild(more);
+    });
     // The thread's name labels the row: just left of where the line starts,
     // or, with no room there (at the edge of the view), just above it.
     var lab = el('span', 'series-label' + (preview ? ' preview' : ''), cur.thread);
