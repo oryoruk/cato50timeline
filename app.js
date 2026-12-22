@@ -206,7 +206,7 @@
       var b = el('button', 'sec');
       b.type = 'button';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', s.a + ' ' + s.to + ': ' + s.title);
+      b.setAttribute('aria-label', s.a + ' ' + s.to + ': ' + s.title + (on ? '. Press to show all years' : ''));
       var line = el('span', 'sec-line');
       line.setAttribute('aria-hidden', 'true');
       // A tick for every year (see tickClass) and a bar along the line that
@@ -222,6 +222,14 @@
       yrs.appendChild(el('span', 'sec-year foil', String(s.a)));
       yrs.appendChild(el('span', 'sec-to', s.to));
       b.appendChild(yrs);
+      // The open decade shows how to get back out, above the end of its bar;
+      // hovering it adds a hint.
+      if (on) {
+        var reset = el('span', 'sec-reset', 'All years');
+        reset.setAttribute('aria-hidden', 'true');
+        reset.appendChild(el('span', 'sec-hint', 'Click to show all years'));
+        line.appendChild(reset);
+      }
       b.appendChild(el('span', 'sec-title', s.title));
       if (s.sub) b.appendChild(richEl('span', 'sec-sub', s.sub));
       // Clicking the open section again goes back to all years.
@@ -807,7 +815,9 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      // Esc closes the panel first; pressed again, it zooms back out.
       if ($('detail').classList.contains('open')) closeSheet();
+      else if (state.decade !== 'all') setSection('all');
       else hideTip();
       return;
     }

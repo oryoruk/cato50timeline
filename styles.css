@@ -147,6 +147,21 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .has-open .sec[aria-pressed="false"]:focus-visible .sec-sub { opacity: 0.8; }
 .sec[aria-pressed="true"] .sec-year { background: none; animation: none; color: var(--blue); -webkit-text-fill-color: var(--blue); }
 .sec[aria-pressed="true"] .sec-to { color: var(--blue); }
+/* The open decade's way back out: "× All years", with a hint on hover */
+.sec-reset {
+  position: absolute; right: 0; bottom: calc(100% - 4px); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  transition: color var(--dur-quick) var(--ease);
+}
+.sec-reset::before { content: "\00d7"; font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1; }
+.sec:hover .sec-reset, .sec:focus-visible .sec-reset { color: var(--blue); }
+.sec-hint {
+  position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: 2px;
+  background: var(--navy); color: #fff; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none;
+  opacity: 0; transform: translateY(4px); pointer-events: none;
+  transition: opacity var(--dur-quick) var(--ease), transform var(--dur-quick) var(--ease);
+}
+.sec:hover .sec-hint, .sec:focus-visible .sec-hint { opacity: 1; transform: none; }
 
 /* The open decade's full text, under the chart */
 .dec-intro { display: grid; grid-template-columns: minmax(200px, 1fr) 3fr; gap: 24px 64px; padding: 40px 0 8px; }
@@ -384,7 +399,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   .hero h1 { font-size: 32px; }
   .lead { font-size: 18px; }
   .page { padding-top: 32px; padding-bottom: 64px; gap: 24px; }
-  .sec-strip { grid-template-columns: repeat(5, 190px); overflow-x: auto; scrollbar-width: none; margin: 0 -22px; padding: 0 22px 8px; }
+  .sec-strip { grid-template-columns: repeat(5, 190px); overflow-x: auto; scrollbar-width: none; margin: 0 -22px; padding: 24px 22px 8px; }
   .sec-years { flex-wrap: nowrap; }
   .sec-year { font-size: 38px; }
   .tl-body { display: none; }
