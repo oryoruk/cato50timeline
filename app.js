@@ -482,6 +482,19 @@
     line.style.top = lineY + 'px';
     at(line, x0, x1);
     track.insertBefore(line, track.firstChild);
+    // The thread's name labels the row: just left of where the line starts,
+    // or, with no room there (at the edge of the view), just above it.
+    var lab = el('span', 'series-label' + (preview ? ' preview' : ''), cur.thread);
+    lab.setAttribute('aria-hidden', 'true');
+    at(lab, x0);
+    track.appendChild(lab);
+    function fitLabel() {
+      var before = ((x0 - a) / (b - a)) * track.clientWidth >= lab.offsetWidth + 12;
+      lab.classList.toggle('before', before);
+      lab.style.top = (before ? lineY : Math.max(0, gTop - 12)) + 'px';
+    }
+    // Measuring needs the track on the page; a fresh one is added after this.
+    if (track.isConnected) fitLabel(); else requestAnimationFrame(fitLabel);
     var pm = track.querySelector('.mk[data-id="' + cur.id + '"]');
     if (pm && cur.s >= a) {
       var drop = el('span', 'series-drop' + (preview ? ' preview' : '')), py = parseFloat(pm.style.top) + 9;
@@ -513,7 +526,7 @@
     $('tip-date').textContent = it.textDate;
     setRich($('tip-title'), it.title);
     $('tip-meta').textContent = meta || ((it.media ? 'Has media · ' : '') +
-      (it.series ? plural(it.series.length, 'more item') + ' in this series · ' : '') + 'Click to find out more');
+      (it.series ? it.thread + ' · ' + plural(it.series.length, 'more item') + ' · ' : '') + 'Click to find out more');
     tip.hidden = false;
     var br = btn.getBoundingClientRect(), cr = body.getBoundingClientRect();
     var left = br.left - cr.left;
@@ -611,7 +624,7 @@
         b.appendChild(el('span', 'm-date', it.textDate));
         b.appendChild(richEl('span', 'm-title', it.title));
         if (it.end) b.appendChild(el('span', 'm-cat', 'Date range'));
-        if (it.series) b.appendChild(el('span', 'm-cat m-series', plural(it.series.length, 'more item') + ' in this series'));
+        if (it.series) b.appendChild(el('span', 'm-cat m-series', it.thread + ' · ' + plural(it.series.length, 'more item')));
         b.addEventListener('click', function () { select(it.id, b); });
         li.appendChild(b);
         ol.appendChild(li);

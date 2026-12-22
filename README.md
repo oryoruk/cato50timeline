@@ -32,7 +32,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
    python3 tools/build_data.py "path/to/milestones.csv"
    ```
 
-3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=30` to `?v=31`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
+3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=31` to `?v=32`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
 4. Reload the page.
 
 The script lists rows it left out because they have no Start Date in YYYY-MM-DD form.
@@ -43,7 +43,7 @@ How the columns are used:
 - **Title** and **Text** appear in the item panel. Each line in Text becomes its own paragraph. Text wrapped in `<i>…</i>` is set in italics.
 - **Start Date** and **End Date** place the item on the timeline. An End Date makes it a date range.
 - **Date** is the date shown to readers, exactly as written.
-- **Entry type** decides whether an item shows (see Milestones only above). **Thread** groups a series: it is shown as the series' name in the parent's panel.
+- **Entry type** decides whether an item shows (see Milestones only above). **Thread** groups a series and is its name: it heads the series list in the parent's panel, labels the row of faint dots, and appears in the parent's tooltip and in the phone list (for example "Books · 12 more items").
 - **Original row(s)** and **Change made** are ignored.
 
 The CSV and the `review/` folder are kept out of git (`.gitignore`): the review pages carry reviewers' comments that shouldn't be published with the site.
