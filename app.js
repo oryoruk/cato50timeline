@@ -182,13 +182,50 @@
   function current() { return itemById[state.sel] || null; }
 
   // Choose a section ('all' for every year) and select its first item.
+  // Changing decade swaps the decade text under the chart, and the page can
+  // get shorter. The browser would then pull the page up; instead the lost
+  // height is kept as space at the end of the page and given back only as
+  // the reader scrolls up past it. Call before the change; call what it
+  // returns after.
+  var hold = null;
+  function holdPage() {
+    var main = document.querySelector('main'), y0 = window.scrollY;
+    return function () {
+      releaseHold();
+      // Only the space needed to keep the screen where it was.
+      var short = y0 + window.innerHeight - document.documentElement.scrollHeight;
+      if (short > 0) {
+        var nat = main.offsetHeight;
+        hold = { main: main, nat: nat, h: nat + short, y: y0 };
+        main.style.minHeight = hold.h + 'px';
+      }
+      if (window.scrollY !== y0) window.scrollTo(window.scrollX, y0);
+    };
+  }
+  function releaseHold() {
+    if (!hold) return;
+    hold.main.style.minHeight = '';
+    hold = null;
+  }
+  window.addEventListener('scroll', function () {
+    if (!hold) return;
+    // Scrolled up by d: the page's end is d further below the screen, so
+    // d of the kept space can go without anything moving.
+    var h = Math.max(hold.nat, hold.h - Math.max(0, hold.y - window.scrollY));
+    if (h <= hold.nat) releaseHold();
+    else { hold.h = h; hold.y = Math.min(hold.y, window.scrollY); hold.main.style.minHeight = h + 'px'; }
+  }, { passive: true });
+  window.addEventListener('resize', releaseHold);
+
   function setSection(id) {
+    var keep = holdPage();
     state.decade = sectionById[id] ? id : 'all';
     // With the item panel open, move it to the decade's first item.
     var first = firstInSection();
     if (first && state.decade !== 'all' && isOpen()) { state.sel = first.id; state.sub = null; }
     setHash();
     render();
+    keep();
   }
   // The address names the open item, else the open decade, else nothing.
   function setHash() {
@@ -776,7 +813,7 @@
     if (!items.length) return;
     var idx = cur ? items.indexOf(cur) : -1;
     var i = idx === -1 ? 0 : Math.min(items.length - 1, Math.max(0, idx + delta));
-    var next = items[i];
+    var next = items[i], keep = holdPage();
     if (state.decade !== 'all') {
       var d = decade(), sec = sectionOf(next);
       if (sec && !(next.s >= d.a && next.s < d.b) && sec.id !== state.decade) {
@@ -785,6 +822,7 @@
       }
     }
     select(next.id, isOpen() ? null : document.activeElement);
+    keep();
   }
 
   // Select an item and show it in the item panel (a side panel on wider
