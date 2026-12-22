@@ -435,6 +435,20 @@ window.TIMELINE_DATA = [
   "media": ""
  },
  {
+  "id": "r58",
+  "title": "Cato establishes the Center for Educational Freedom.",
+  "textDate": "February 2002",
+  "start": "2002-02-01",
+  "end": "",
+  "category": "Dropdown item",
+  "entryType": "Dropdown item",
+  "thread": "Centers",
+  "text": [
+   "Over more than two decades, the Center for Educational Freedom laid the groundwork for expanding education savings accounts, scholarship tax credits, and regulatory freedom for private schools and homeschoolers. Scholars at this center advance policies to empower parents to choose the educational approaches they think are best for their children."
+  ],
+  "media": ""
+ },
+ {
   "id": "r66",
   "title": "Cato celebrates its 25th anniversary.",
   "textDate": "May 2002",
@@ -459,20 +473,6 @@ window.TIMELINE_DATA = [
   "thread": "Milton Friedman Prize",
   "text": [
    "The eminent development economist Peter Bauer was the first recipient. Bauer unfortunately passed away shortly before being able to accept the award."
-  ],
-  "media": ""
- },
- {
-  "id": "r58",
-  "title": "Cato establishes the Center for Educational Freedom.",
-  "textDate": "2002; February 18, 2022",
-  "start": "2002-07-01",
-  "end": "",
-  "category": "Dropdown item",
-  "entryType": "Dropdown item",
-  "thread": "Centers",
-  "text": [
-   "Over more than two decades, the Center for Educational Freedom laid the groundwork for expanding education savings accounts, scholarship tax credits, and regulatory freedom for private schools and homeschoolers. Scholars at this center advance policies to empower parents to choose the educational approaches they think are best for their children."
   ],
   "media": ""
  },

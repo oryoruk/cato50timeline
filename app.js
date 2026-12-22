@@ -503,8 +503,12 @@
     // Zoomed to a decade, items outside it can't sit on the axis: the row
     // still shows, and its line runs to the edge, ending in a count of them.
     var subs = cur.series.filter(function (sub) { return sub.s >= a && sub.s < b; });
-    var before = cur.series.filter(function (sub) { return sub.s < a; }).length;
-    var after = cur.series.length - subs.length - before;
+    // Counted outside the view: the series' items and, when it is off
+    // screen too, the parent milestone itself, in date order.
+    var outside = [cur].concat(cur.series).sort(function (x, y) { return x.s - y.s; });
+    var earlierAll = outside.filter(function (x) { return x.s < a; });
+    var laterAll = outside.filter(function (x) { return x.s >= b; });
+    var before = earlierAll.length, after = laterAll.length;
     if (!subs.length && (cur.s < a || cur.s >= b)) return h;
     // Row 0 of the dots sits just above the first row of milestones; any
     // further rows stack upward from there.
@@ -557,9 +561,22 @@
     track.insertBefore(line, track.firstChild);
     // Labels set above the line clear every row of dots.
     var aboveY = Math.max(0, gTop - Math.max(0, ends.length - 1) * GHOST_H - 12);
+    // The counts of items outside the view. With the series open they are
+    // buttons: zoom to the decade of the nearest such item and open it.
+    function moreTag(cls, text, target) {
+      if (preview) {
+        var t = el('span', cls + ' preview', text);
+        t.setAttribute('aria-hidden', 'true');
+        return t;
+      }
+      var btn = el('button', cls + ' go', text);
+      btn.type = 'button';
+      btn.setAttribute('aria-label', text.replace(/[←→]/g, '').trim() + ' in ' + cur.thread + '. Go to ' + plain(target.title) + ', ' + target.textDate);
+      btn.addEventListener('click', function () { goToSub(cur, target); });
+      return btn;
+    }
     if (after) {
-      var more = el('span', 'series-more end' + (preview ? ' preview' : ''), after + ' later →');
-      more.setAttribute('aria-hidden', 'true');
+      var more = moreTag('series-more end', after + ' later →', laterAll[0]);
       more.style.top = aboveY + 'px'; // just above the line's end
       at(more, b);
       track.appendChild(more);
@@ -570,7 +587,10 @@
     lab.setAttribute('aria-hidden', 'true');
     // Items before the view: the line starts at the left edge, where the
     // name sits too, so the count joins the name.
-    if (before) lab.appendChild(el('span', 'series-more inline', '← ' + before + ' earlier'));
+    if (before) {
+      lab.appendChild(moreTag('series-more inline', '← ' + before + ' earlier', earlierAll[before - 1]));
+      if (!preview) lab.removeAttribute('aria-hidden'); // it holds a button
+    }
     at(lab, x0);
     track.appendChild(lab);
     function fitLabel() {
@@ -806,6 +826,14 @@
   // Steps through every milestone in date order. With a decade open, stepping
   // past its first or last item opens the neighboring decade (with the same
   // sliding zoom as choosing it).
+  // From a series count ("5 later →"): zoom to the decade of `sub` and open
+  // it in its parent's panel, keeping the page where it is.
+  function goToSub(parent, sub) {
+    var sec = sectionOf(sub), keep = holdPage();
+    if (sec && sec.id !== state.decade) { state.decade = sec.id; renderSections(); }
+    select(parent.id, null, sub === parent ? null : sub.id);
+    keep();
+  }
   function sectionOf(it) {
     var y = it.start.getUTCFullYear();
     return SECTIONS.filter(function (s) { return y >= s.a && y < s.b; })[0] || null;

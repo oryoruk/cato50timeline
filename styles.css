@@ -264,6 +264,10 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .series-more { position: absolute; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; pointer-events: none; }
 .series-more.end { transform: translateX(-100%); }
 .series-more.inline { position: static; margin-left: 10px; text-transform: none; letter-spacing: 0.04em; font-family: var(--font-sans); }
+/* With the series open, the counts are buttons */
+.series-more.go { margin: -6px -4px; padding: 6px 4px; border: 0; background: none; font-family: var(--font-sans); cursor: pointer; pointer-events: auto; }
+.series-more.inline.go { margin: -6px -4px -6px 6px; }
+.series-more.go:hover, .series-more.go:focus-visible { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .series-label.before { transform: translate(calc(-100% - 8px), -50%); }
 .mk.ghost.preview { pointer-events: none; }
 .m-btn .m-series { color: var(--gold-text); font-weight: 500; }
