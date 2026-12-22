@@ -128,7 +128,7 @@
     var s = frac(start);
     items.push({
       id: r.id, title: r.title, textDate: r.textDate || '', start: start, end: end,
-      cat: cat, text: r.text || [], media: r.media || '', s: s, e: end ? frac(end) : s,
+      cat: cat, text: r.text || [], media: r.media || '', pdf: r.pdf || '', size: r.size || [], s: s, e: end ? frac(end) : s,
       thread: r.entryType === 'Milestone with dropdown' ? r.thread || '' : ''
     });
   });
@@ -141,7 +141,8 @@
     var start = parseISO(r.start);
     if (!start) return;
     var sub = { id: r.id, title: r.title, textDate: r.textDate || '', start: start,
-      text: r.text || [], thread: r.thread, s: frac(start) };
+      text: r.text || [], thread: r.thread, s: frac(start),
+      media: r.media || '', pdf: r.pdf || '', size: r.size || [] };
     (byThread[r.thread] = byThread[r.thread] || []).push(sub);
   });
   items.sort(function (p, q) { return p.s - q.s || (p.id < q.id ? -1 : 1); });
@@ -751,14 +752,44 @@
     text.textContent = '';
     if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(richEl('p', null, p)); });
     else text.appendChild(el('p', 'none', 'No description yet.'));
-    $('d-media').hidden = !cur.media;
-    $('d-media-cap').textContent = cur.media;
+    fillMedia($('d-media'), cur);
     renderSeries(cur);
     var pos = idx === -1 ? '' : 'Item ' + (idx + 1) + ' of ' + vis.length;
     $('d-pos').textContent = pos;
     $('sheet-pos').textContent = idx === -1 ? '' : (idx + 1) + ' of ' + vis.length;
     $('prev').disabled = idx === 0 || !vis.length;
     $('next').disabled = idx === vis.length - 1 || !vis.length;
+  }
+
+  // An item's picture. For a PDF the picture is its first page, and both the
+  // picture and a line under it open the PDF in a new tab.
+  function fillMedia(fig, it) {
+    fig.textContent = '';
+    fig.hidden = !it.media;
+    if (!it.media) return;
+    var img = el('img');
+    img.src = it.media;
+    img.alt = '';
+    img.decoding = 'async';
+    if (it.size.length === 2) { img.width = it.size[0]; img.height = it.size[1]; }
+    if (!it.pdf) { fig.appendChild(img); return; }
+    var a = el('a', 'media-pdf');
+    a.href = it.pdf;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.tabIndex = -1;
+    a.setAttribute('aria-hidden', 'true');
+    a.appendChild(img);
+    fig.appendChild(a);
+    var cap = el('figcaption');
+    var link = el('a', 'pdf-link', 'Open the PDF');
+    link.href = it.pdf;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
+    link.appendChild(el('span', null, ' \u2197')).setAttribute('aria-hidden', 'true');
+    cap.appendChild(link);
+    fig.appendChild(cap);
   }
 
   // The parent's series, as a list of collapsed rows; opening one shows its
@@ -786,6 +817,12 @@
       li.appendChild(b);
       var body = el('div', 's-body');
       body.id = 'sb-' + sub.id;
+      if (sub.media) {
+        var fig = el('figure', 'media');
+        fillMedia(fig, sub);
+        fig.querySelector('img').loading = 'lazy';
+        body.appendChild(fig);
+      }
       if (sub.text.length) sub.text.forEach(function (p) { body.appendChild(richEl('p', null, p)); });
       else body.appendChild(el('p', 'none', 'No description yet.'));
       li.appendChild(body);

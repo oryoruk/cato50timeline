@@ -12,7 +12,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato opened its doors in January 1977 in San Francisco. From the beginning, Cato’s task was to apply the ideas of thinkers like John Locke, Adam Smith, the American Founders, and F. A. Hayek to contemporary policy issues."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r93",
@@ -26,7 +28,9 @@ window.TIMELINE_DATA = [
   "text": [
    "In 1982, Cato turned *Inquiry* over to the Libertarian Review Foundation, and it was renamed *Inquiry: A Libertarian Review*."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r73",
@@ -40,7 +44,9 @@ window.TIMELINE_DATA = [
   "text": [
    "In “A Step Toward Feudalism: The Chrysler Bailout,” David Henderson made the case that taxpayers should not have to subsidize failed firms. Cato has opposed corporate welfare and government entanglement in private industry since its earliest days."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r79",
@@ -54,7 +60,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato began its work to fundamentally rethink how the country’s public pension system should operate."
   ],
-  "media": ""
+  "media": "media/1-social-security-fc.jpg",
+  "pdf": "",
+  "size": [
+   743,
+   1200
+  ]
  },
  {
   "id": "r92",
@@ -68,7 +79,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato published the first issue of *Policy Report*, later renamed *Cato Policy Report*. More than 300 issues of *CPR* were published before it was wound down with the September/October 2023 issue."
   ],
-  "media": ""
+  "media": "media/final-cato-policy-report-db.jpg",
+  "pdf": "media/final-cato-policy-report-db.pdf",
+  "size": [
+   927,
+   1200
+  ]
  },
  {
   "id": "r94",
@@ -82,7 +98,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Among the contributors were Arthur A. Ekirch Jr., D. N. McCloskey, Max Hartwell, and Arthur Laffer. Edited by James A. Dorn for nearly all of its 40 years, the *Cato Journal* was one of the leading outlets for applied policy scholarship not only in economics but across the social sciences."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r72",
@@ -96,7 +114,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato relocated from San Francisco to Washington, DC, occupying the historic George Watterston House on Second Street SE."
   ],
-  "media": ""
+  "media": "media/cato-building-watterson-house-3.jpg",
+  "pdf": "",
+  "size": [
+   852,
+   1200
+  ]
  },
  {
   "id": "r80",
@@ -110,7 +133,9 @@ window.TIMELINE_DATA = [
   "text": [
    "The collection of classical-liberal essays translated into Polish was smuggled into Poland during the Solidarity movement against communism."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r71",
@@ -124,7 +149,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Over the years, Cato’s monetary conferences have welcomed some of the most influential voices in central banking, including sitting Federal Reserve chairs Alan Greenspan, Ben Bernanke, and Jerome Powell and future chair Kevin Warsh, as well as several Nobel Prize–winning economists."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r70",
@@ -138,7 +165,9 @@ window.TIMELINE_DATA = [
   "text": [
    "At the event, Epstein argued that the courts had ceded far too much ground to the executive and legislative bodies following President Franklin D. Roosevelt’s court-packing scheme and that they had an obligation to strike down much post–New Deal legislation. Scalia argued for “judicial restraint.” The event helped seed the idea for Cato’s Center for Constitutional Studies, which was later established in 1989."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r81",
@@ -152,7 +181,9 @@ window.TIMELINE_DATA = [
   "text": [
    "The book contains three essays by Milton Friedman—“The Relation Between Economic Freedom and Political Freedom,” “The Power of the Market,” and “Created Equal”—as well as “Who, Whom?” from F. A. Hayek’s *The Road to Serfdom*. The book was widely distributed through unofficial channels within the Soviet Union."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r69",
@@ -166,7 +197,12 @@ window.TIMELINE_DATA = [
   "text": [
    "William A. Niskanen, former member of President Reagan’s Council of Economic Advisers and chief economist at Ford, became Chair of the Cato Institute’s Board of Directors."
   ],
-  "media": ""
+  "media": "media/niskanen.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r65",
@@ -180,7 +216,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The *New York Times* wrote, “Cato has managed to generate more activity and interest across a wider political spectrum than some of its more sedate competitors with much larger budgets.”"
   ],
-  "media": ""
+  "media": "media/nyt-cato10.jpg",
+  "pdf": "",
+  "size": [
+   927,
+   1200
+  ]
  },
  {
   "id": "r63",
@@ -194,7 +235,12 @@ window.TIMELINE_DATA = [
   "text": [
    "It is believed to be the first conference on free markets and the rule of law ever held in what was then the world’s most populous country. Speakers included Nobel laureate Milton Friedman, economist Steven N. S. Cheung, and author George Gilder."
   ],
-  "media": ""
+  "media": "media/china-03.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   823
+  ]
  },
  {
   "id": "r64",
@@ -208,7 +254,12 @@ window.TIMELINE_DATA = [
   "text": [
    "David Boaz authored a controversial op-ed in the *New York Times* titled “Let’s Quit the Drug War” in 1988. In 1990, Cato published *The Crisis in Drug Prohibition*, edited by Boaz. Cato’s work on this issue has continued since, including the publication of *The Fire Next Door: Mexico’s Drug Violence and the Danger to America* by a longtime Cato foreign policy scholar in 2012."
   ],
-  "media": ""
+  "media": "media/david-boaz-1988-drug-war-nyt.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   986
+  ]
  },
  {
   "id": "r56",
@@ -222,7 +273,9 @@ window.TIMELINE_DATA = [
   "text": [
    "This center was founded with the fundamental mission of advancing “principled judicial engagement,” an approach distinct from judicial activism and judicial restraint."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r55",
@@ -236,7 +289,12 @@ window.TIMELINE_DATA = [
   "text": [
    "At the conference, “Transition to Freedom: The New Soviet Challenge,” Ed Crane presented a bust of F. A. Hayek to Yevgeny Primakov, chair of the Soviet of the Union, one chamber of the Soviet parliament."
   ],
-  "media": ""
+  "media": "media/crane-presents-bust-to-primakov.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   844
+  ]
  },
  {
   "id": "r95",
@@ -250,7 +308,9 @@ window.TIMELINE_DATA = [
   "text": [
    "For five decades, this quarterly journal has examined nearly every market, from agriculture to health and transportation, and nearly every government intervention, from interstate commerce to labor law and price controls."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r82",
@@ -264,7 +324,12 @@ window.TIMELINE_DATA = [
   "text": [
    "*Patient Power*, by John C. Goodman and Gerald L. Musgrave, proposed tax-free medical savings accounts (MSAs) to give individuals direct control over health care spending and incentives to use resources wisely. More than 300,000 copies of an abridged 1993 edition, *Patient Power: The Free-Enterprise Alternative to Clinton’s Health Plan*, were distributed."
   ],
-  "media": ""
+  "media": "media/4-patient-power-fc.jpg",
+  "pdf": "",
+  "size": [
+   727,
+   1200
+  ]
  },
  {
   "id": "r54",
@@ -278,7 +343,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Nobel laureate Milton Friedman and Nadine Strossen, then president of the American Civil Liberties Union, both spoke at the grand opening dinner, attended by 1,000 guests."
   ],
-  "media": ""
+  "media": "media/wash-post-cato-building.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   933
+  ]
  },
  {
   "id": "r53",
@@ -292,7 +362,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato became one of the first think tanks with a comprehensive website."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r74",
@@ -306,7 +378,9 @@ window.TIMELINE_DATA = [
   "text": [
    "The *Washington Post* called the handbook, now the *Cato Handbook for Policymakers*, “a soup-to-nuts agenda to reduce spending, kill programs, terminate whole agencies and dramatically restrict the power of the federal government.”"
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r75",
@@ -320,7 +394,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato released a report, copublished by the Fraser Institute, measuring how consistently the institutions and policies of various countries allow voluntary exchange and other dimensions of economic freedom."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r83",
@@ -334,7 +410,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato published its 100th book, *China in the New Millennium: Market Reforms and Social Development*, edited by James A. Dorn. Dorn served as a visiting fellow at Fudan University during his long tenure at Cato and organized several conferences in China for Cato."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r84",
@@ -348,7 +426,12 @@ window.TIMELINE_DATA = [
   "text": [
    "David Boaz presented the essential guidebook to the libertarian perspective, detailing its roots, central tenets, solutions to contemporary policy dilemmas, and future in American politics."
   ],
-  "media": ""
+  "media": "media/6-libertarianism-a-primer-topaz.jpg",
+  "pdf": "",
+  "size": [
+   750,
+   1200
+  ]
  },
  {
   "id": "r52",
@@ -362,7 +445,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato released the *Cato Pocket Constitution and Declaration of Independence* with a preface by Roger Pilon. To date, Cato has distributed more than 10 million copies and published bilingual editions in Spanish and Arabic."
   ],
-  "media": ""
+  "media": "media/catopockcon-roger-pilon.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   654
+  ]
  },
  {
   "id": "r46",
@@ -376,7 +464,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Roger Pilon was appointed the first B. Kenneth Simon Chair in Constitutional Studies."
   ],
-  "media": ""
+  "media": "media/roger-pilon.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   811
+  ]
  },
  {
   "id": "r57",
@@ -390,7 +483,9 @@ window.TIMELINE_DATA = [
   "text": [
    "After its creation, the Herbert A. Stiefel Center for Trade Policy Studies quickly became a leading academic and policy force for free trade in the world. This center’s core mission is to advocate free trade and market openness by showing how specialization, exchange, and reduced trade barriers increase wealth, innovation, and living standards."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r45",
@@ -404,7 +499,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Since 1999, Cato’s Center for Constitutional Studies has filed more than 1,000 amicus and certiorari briefs, with a 59 percent win rate on the merits—and 70 percent at the Supreme Court. The blog *Empirical SCOTUS* ranked Cato one of the top two amicus brief filers in the country in terms of policy success. Cato’s briefs have been cited at least 13 times in Supreme Court opinions."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r44",
@@ -418,7 +515,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Bradley A. Smith took the oath of office from James L. Buckley, a federal judge who, as a senator from New York, led, along with Eugene McCarthy and Cato president Ed Crane, the court challenge that overturned federal campaign spending limits in 1976. Smith was approved 64 to 35. This event was part of Cato’s long-running efforts to liberalize campaign finance laws on constitutional and practical grounds."
   ],
-  "media": ""
+  "media": "media/brad-smith-sworn-in.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   620
+  ]
  },
  {
   "id": "r30",
@@ -432,7 +534,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato Chair William A. Niskanen and former director of the Central Intelligence Agency James Woolsey debated the merits of the war against Iraq."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r58",
@@ -446,7 +550,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Over more than two decades, the Center for Educational Freedom laid the groundwork for expanding education savings accounts, scholarship tax credits, and regulatory freedom for private schools and homeschoolers. Scholars at this center advance policies to empower parents to choose the educational approaches they think are best for their children."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r66",
@@ -460,7 +566,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato celebrated its 25th anniversary, marking a quarter century of promoting individual liberty, limited government, and free markets."
   ],
-  "media": ""
+  "media": "media/cranemiltonfriedman.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   806
+  ]
  },
  {
   "id": "r31",
@@ -474,7 +585,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The eminent development economist Peter Bauer was the first recipient. Bauer unfortunately passed away shortly before being able to accept the award."
   ],
-  "media": ""
+  "media": "media/peter-bauer.jpg",
+  "pdf": "",
+  "size": [
+   948,
+   1200
+  ]
  },
  {
   "id": "r96",
@@ -488,7 +604,9 @@ window.TIMELINE_DATA = [
   "text": [
    "It was the first scholarly review to appear after the term’s end and the only one to critique the Court from a Madisonian perspective."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r29",
@@ -502,7 +620,12 @@ window.TIMELINE_DATA = [
   "text": [
    "“A Liberal Agenda for the New Century: A Global Perspective” took place in Moscow, Russia. The program featured Vladimir Putin, Ed Crane, Charles Murray, and José Piñera, among others."
   ],
-  "media": ""
+  "media": "media/russia-brochure.jpg",
+  "pdf": "media/russia-brochure.pdf",
+  "size": [
+   1200,
+   776
+  ]
  },
  {
   "id": "r32",
@@ -516,7 +639,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2004 Milton Friedman Prize to economist and property rights activist Hernando de Soto."
   ],
-  "media": ""
+  "media": "media/hernando-de-soto.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r33",
@@ -530,7 +658,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2006 Milton Friedman Prize to Mart Laar, the former prime minister of Estonia responsible for guiding his country’s successful transition from communism to a democratic market economy."
   ],
-  "media": ""
+  "media": "media/2006-mart-laar.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r28",
@@ -544,7 +677,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato debuted a podcast where scholars explore policy issues of the day through the lens of individual liberty, limited government, free markets, and peace. In 2026, the podcast would relaunch as *The Cato Weekly Podcast*."
   ],
-  "media": ""
+  "media": "media/daily-podcast.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   675
+  ]
  },
  {
   "id": "r59",
@@ -558,7 +696,9 @@ window.TIMELINE_DATA = [
   "text": [
    "The Center for Global Liberty and Prosperity promotes a better understanding of the benefits of policy solutions to address some of the most pressing problems faced by developing nations. Every year, this center works with the Fraser Institute in Canada and more than 70 think tanks around the world to produce the *Economic Freedom of the World* report, which measures how well each country’s institutions and policies support voluntary exchange and other aspects of economic freedom. This center also produces the annual *Human Freedom Index*, which measures the degree to which liberty is present in countries across a variety of dimensions."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r86",
@@ -572,7 +712,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Interweaving historical scholarship, legal analysis, and trenchant cultural commentary, *The Cult of the Presidency* traces America’s decades-long drift from the Framers’ vision for the presidency. *The Economist* praised its “uncanny prescience.” The book was reissued with a new preface in 2024, and Cato continues its work on the dangers of excessive executive power with the publication of a handbook containing 20 brief articles in January 2027."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r27",
@@ -586,7 +728,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The case was originated, organized, and funded by Cato senior fellow Robert A. Levy. Cato senior vice president for legal studies Clark Neily—then at the Institute for Justice—served as cocounsel."
   ],
-  "media": ""
+  "media": "media/bob-levy-heller.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   817
+  ]
  },
  {
   "id": "r34",
@@ -600,7 +747,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2008 Milton Friedman Prize to Venezuelan activist Yon Goicoechea."
   ],
-  "media": ""
+  "media": "media/2008-yon-goicoechea.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r26",
@@ -614,7 +766,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Levy joined Cato in 1997 as a senior fellow in constitutional studies after attending law school, which followed a long and successful business career."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r25",
@@ -628,7 +782,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Machado, the recipient of the 2025 Nobel Peace Prize, spent decades building the moral and political foundation for a free Venezuela."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r35",
@@ -642,7 +798,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2010 Milton Friedman Prize to Akbar Ganji, an Iranian writer and journalist who spent six years in prison for advocating a secular democracy and exposing government involvement in the assassination of individuals who opposed Iran’s theocratic regime."
   ],
-  "media": ""
+  "media": "media/2010-akbar-ganji.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r23",
@@ -656,7 +817,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato’s Liberating the Future campaign successfully raised $50 million, hired nearly 50 new staff members, and acquired the building next to the Institute’s 1000 Massachusetts Avenue NW headquarters, doubling Cato’s facilities."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r24",
@@ -670,7 +833,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato debuted a site offering a wealth of original essays and classic reprints by great classical liberals and libertarians as well as articles from modern-day thinkers, a libertarian encyclopedia, videos, books, and more."
   ],
-  "media": ""
+  "media": "media/libertarianism-org.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   898
+  ]
  },
  {
   "id": "r22",
@@ -684,7 +852,12 @@ window.TIMELINE_DATA = [
   "text": [
    "John A. Allison became the interim CEO and president of the Cato Institute."
   ],
-  "media": ""
+  "media": "media/ed-crane-extended.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1049
+  ]
  },
  {
   "id": "r36",
@@ -698,7 +871,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2012 Milton Friedman Prize to Mao Yushi, founder and chair of the Unirule Institute, based in Beijing, China."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r21",
@@ -712,7 +887,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The site gathers and presents data showing the dramatic improvements in human well-being throughout much of the world."
   ],
-  "media": ""
+  "media": "media/human-progress-logo.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r37",
@@ -726,7 +906,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2014 Milton Friedman Prize to Leszek Balcerowicz, former deputy prime minister and finance minister of Poland."
   ],
-  "media": ""
+  "media": "media/friedmanprize2014-20140521-291-final-mm.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   982
+  ]
  },
  {
   "id": "r60",
@@ -740,7 +925,12 @@ window.TIMELINE_DATA = [
   "text": [
    "This center advances policy solutions that challenge today’s centralized, bureaucratic, and discretionary systems of monetary and financial regulation. George Selgin was named director of this center, and many of the world’s leading monetary economists and financial experts have joined its Executive Advisory Council and Council of Academic Advisors."
   ],
-  "media": ""
+  "media": "media/monetaryconference-20141105-3-1.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r20",
@@ -754,7 +944,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The conference featured Edward Snowden, a former National Security Agency contractor and renowned whistleblower who leaked classified information to the media starting in June 2013."
   ],
-  "media": ""
+  "media": "media/surveillancecon-201412120021-4-final.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r19",
@@ -768,7 +963,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato was the only organization in the country to support the challenges to both the right to same-sex marriage in *Obergefell v. Hodges* and the right of the bakers in *Masterpiece Cakeshop v. Colorado Civil Rights Commission* not to celebrate such marriages."
   ],
-  "media": ""
+  "media": "media/obergefell-cover.jpg",
+  "pdf": "",
+  "size": [
+   807,
+   1200
+  ]
  },
  {
   "id": "r18",
@@ -782,7 +982,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Peter Goettler was appointed president and CEO of the Cato Institute in April 2015, succeeding John Allison."
   ],
-  "media": ""
+  "media": "media/peter-goettler-portrait.jpg",
+  "pdf": "",
+  "size": [
+   842,
+   1200
+  ]
  },
  {
   "id": "r76",
@@ -796,7 +1001,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato released the *Human Freedom Index*, copublished by the Fraser Institute, which presents the state of human freedom in the world based on a broad measure encompassing personal, civil, and economic freedom."
   ],
-  "media": ""
+  "media": "media/human-freedom-index7rev3-jpg-mm.jpg",
+  "pdf": "",
+  "size": [
+   728,
+   1200
+  ]
  },
  {
   "id": "r85",
@@ -810,7 +1020,12 @@ window.TIMELINE_DATA = [
   "text": [
    "An updated edition of David Boaz’s timeless primer on libertarianism, with a new preface by the author."
   ],
-  "media": ""
+  "media": "media/libertarianmind-20150224-8-11-final.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r38",
@@ -824,7 +1039,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2016 Milton Friedman Prize to Flemming Rose, author of *The Tyranny of Silence*, Cato’s 250th book. Rose joined Cato as a senior fellow in 2016."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r47",
@@ -838,7 +1055,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Longtime Cato supporter Evan Scharf passed away in 2016. Prior to his death, Evan and his wife, Sue, worked with executive vice president David Boaz and Cato’s development team to endow the R. Evan Scharf Chair for the Public Understanding of Economics. Evan’s vision was that a persuasive economist using timely research and commentary could help educate the world about the benefits of freedom—ideas that are too often undervalued and underrepresented in public discourse."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r67",
@@ -852,7 +1071,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato hosted its 40th anniversary at its headquarters in Washington, DC, with more than 700 attendees."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r61",
@@ -866,7 +1087,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Robert A. Levy began his career with Cato as a senior fellow and served for 26 years, including 15 on the Board of Directors and 14 as its Chair. Aptly, Cato’s legal center, where Levy initially applied for a job in 1996, now bears his name."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r39",
@@ -880,7 +1103,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2018 Milton Friedman Prize to the Ladies in White, a human rights organization led by the wives and female relatives of imprisoned dissidents in Cuba."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r17",
@@ -894,7 +1119,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato launched a national campaign to eliminate qualified immunity, which shields government officials from personal civil lawsuits. The campaign has since attracted a remarkably diverse coalition of organizations from across the ideological spectrum. Although qualified immunity persists at the federal level, several states have enacted reforms limiting or eliminating its application under state law, and Cato’s campaign has transformed a once-obscure legal doctrine into a national issue of governmental accountability."
   ],
-  "media": ""
+  "media": "media/qualifiedimmunityprotest.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r77",
@@ -908,7 +1138,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato launched the Simon Abundance Index, building on the work of the late economist and Cato scholar Julian Simon and his observation of the underappreciated abundance provided by modern markets."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r15",
@@ -922,7 +1154,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Tragically, John Russell Paslaqua passed away suddenly in 2017. The Paslaqua family generously established the John Russell Paslaqua Intern Seminar Series to honor John’s legacy. He aspired to combine his love for libertarian ideas and passion for constitutional law with a future legal career."
   ],
-  "media": ""
+  "media": "media/paslaqua.jpg",
+  "pdf": "media/paslaqua.pdf",
+  "size": [
+   927,
+   1200
+  ]
  },
  {
   "id": "r16",
@@ -936,7 +1173,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Sphere Education Initiatives, a professional development program for middle and high school educators, held its inaugural seminar at the Sphere Summit, “Teaching Civic Culture Together.”"
   ],
-  "media": ""
+  "media": "media/sphere-summit-event.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r14",
@@ -950,7 +1192,9 @@ window.TIMELINE_DATA = [
   "text": [
    "In line with its long-standing policy against taking taxpayer money, Cato declined to accept a loan under the Coronavirus Aid, Relief, and Economic Security Act. Chair Robert A. Levy and CEO Peter Goettler authored an op-ed in the *Wall Street Journal* explaining why Cato stuck to its limited-government principles, a stance made possible by the ongoing support of Cato’s generous donors."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r87",
@@ -964,7 +1208,9 @@ window.TIMELINE_DATA = [
   "text": [
    "It became the number one bestseller in Amazon’s globalization and politics category."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r12",
@@ -978,7 +1224,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The Fellowship provides bipartisan, bicameral cohorts of policy staff with the opportunity to immerse themselves in policy study through readings, lectures, and discussions. In the 119th Congress, 52 percent of senators and 25 percent of House members had staff who had participated in a Fellowship."
   ],
-  "media": ""
+  "media": "media/2022-07-21-cato-institute-congressional-fellows-dc-rcd-164.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r13",
@@ -992,7 +1243,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Following 9/11, Cato scholars endorsed retaliating against al Qaeda while opposing civil liberties violations and expanding the war in general, particularly to Iraq. Scholars then came to oppose the Afghanistan war once the retaliation stopped and the amorphous state-building campaign took over."
   ],
-  "media": ""
+  "media": "media/afghanistan.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   797
+  ]
  },
  {
   "id": "r40",
@@ -1006,7 +1262,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2021 Milton Friedman Prize to the Innocence Project."
   ],
-  "media": ""
+  "media": "media/friedman-winners.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r11",
@@ -1020,7 +1281,9 @@ window.TIMELINE_DATA = [
   "text": [
    "George Will called the case the “term’s most momentous decision.”"
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r48",
@@ -1034,7 +1297,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Deirdre McCloskey has long been recognized as one of the world’s eminent economic historians and theorists of classical liberalism. The chair was made possible by a generous gift from longtime Cato Board Chair Robert A. Levy. It honors both its holder and the great liberal philosopher and historian Isaiah Berlin."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r88",
@@ -1048,7 +1313,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Tupy and Pooley won the Competitive Enterprise Institute’s Julian L. Simon Memorial Award in 2023 for *Superabundance*."
   ],
-  "media": ""
+  "media": "media/superabundance.jpg",
+  "pdf": "",
+  "size": [
+   852,
+   1200
+  ]
  },
  {
   "id": "r49",
@@ -1062,7 +1332,9 @@ window.TIMELINE_DATA = [
   "text": [
    "James M. Kilts, a member of Cato’s Board of Directors, partnered with the Institute to establish the Kilts Family Chair in Fiscal Studies, held by tax and budget scholar Chris Edwards. Edwards is a 20-year veteran of the Cato Institute who previously served as senior economist for the congressional Joint Economic Committee."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r10",
@@ -1076,7 +1348,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Jay Lapeyre became Board Chair. Robert A. Levy retired as Chair of Cato’s Board after 14 years of leadership."
   ],
-  "media": ""
+  "media": "media/boblevy-peter-20160318-2-3.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r9",
@@ -1090,7 +1367,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato’s leadership released its Statement of Principles to make clear the values to which the Institute is—and will remain—anchored."
   ],
-  "media": ""
+  "media": "media/statement-of-principles-page.jpg",
+  "pdf": "media/statement-of-principles-page.pdf",
+  "size": [
+   1200,
+   825
+  ]
  },
  {
   "id": "r41",
@@ -1104,7 +1386,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The Cato Institute awarded the 2023 Milton Friedman Prize to Jimmy Lai, Hong Kong entrepreneur and freedom activist."
   ],
-  "media": ""
+  "media": "media/jimmy-lai.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   750
+  ]
  },
  {
   "id": "r8",
@@ -1118,7 +1405,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The Cato Institute raised $400 million in support of the five-year Vision for Liberty campaign to expand its policy capacity, invest in future generations, and reach broader audiences with the case for liberty."
   ],
-  "media": ""
+  "media": "media/vfl.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   675
+  ]
  },
  {
   "id": "r89",
@@ -1132,7 +1424,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato launched the Defending Globalization project, spearheaded by Scott Lincicome, to correct the record on globalization—what it is, what it has produced, and how individuals have benefited—and offer a strong, proactive case for more global integration."
   ],
-  "media": ""
+  "media": "media/defending-globalization.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   798
+  ]
  },
  {
   "id": "r90",
@@ -1146,7 +1443,12 @@ window.TIMELINE_DATA = [
   "text": [
    "INSERT STAT ON SALE"
   ],
-  "media": ""
+  "media": "media/the-capitalist-manifesto-cover.jpg",
+  "pdf": "",
+  "size": [
+   833,
+   1200
+  ]
  },
  {
   "id": "r97",
@@ -1160,7 +1462,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato launched *Free Society*, a magazine featuring exclusive interviews with leading public figures, on-the-ground reporting exposing the impact of government overreach, and commentary on the day’s most pressing issues."
   ],
-  "media": ""
+  "media": "media/free-society-spring-2024.jpg",
+  "pdf": "",
+  "size": [
+   862,
+   1200
+  ]
  },
  {
   "id": "r100",
@@ -1174,7 +1481,12 @@ window.TIMELINE_DATA = [
   "text": [
    "*Boaz joined Cato in 1981 and served as vice president for public policy and executive vice president over a tenure that spanned more than four decades. He was a foundational figure in the modern libertarian movement and played an indispensable role in Cato’s growth from a small office in San Francisco to a world-renowned think tank in Washington, DC. *"
   ],
-  "media": ""
+  "media": "media/db-hero-tribute.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1200
+  ]
  },
  {
   "id": "r5",
@@ -1188,7 +1500,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The conference, cosponsored by the Cato Institute and Libertad y Progreso, featured keynotes from Argentine President Javier Milei and Elon Musk."
   ],
-  "media": ""
+  "media": "media/fundacion-hilton-0970.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r6",
@@ -1202,7 +1519,12 @@ window.TIMELINE_DATA = [
   "text": [
    "From the beginning, Cato has been at the center of the fight against *Chevron*, making the case for restoring the judiciary’s constitutional role in interpreting the law. Cato’s 2023 amicus brief provided original data demonstrating how frequently appellate courts deferred to the government under *Chevron*. These data proved so compelling that former Solicitor General Paul Clement cited Cato’s work twice during oral arguments before the Court in 2024. The majority opinion ultimately aligned with all three of Cato’s arguments, delivering a decisive blow to unaccountable executive power."
   ],
-  "media": ""
+  "media": "media/epstein-brief.jpg",
+  "pdf": "media/epstein-brief.pdf",
+  "size": [
+   808,
+   1200
+  ]
  },
  {
   "id": "r7",
@@ -1216,7 +1538,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato University is the Cato Institute’s premier educational event series for college and graduate students, reaching hundreds of students annually."
   ],
-  "media": ""
+  "media": "media/cato-university-gmu.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   798
+  ]
  },
  {
   "id": "r42",
@@ -1230,7 +1557,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The Cato Institute awarded the 2025 Milton Friedman Prize to Charles Koch, chair and co-CEO of Koch Inc. and Cato cofounder."
   ],
-  "media": ""
+  "media": "media/milton-friedman-prize-dinner-charles-koch.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   798
+  ]
  },
  {
   "id": "r78",
@@ -1244,7 +1576,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato published its 1,000th policy analysis, “Aimless Rivalry: The Futility of US–China Competition in the Middle East,” by Jon Hoffman."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r4",
@@ -1258,7 +1592,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato Courses, the Institute’s new learning site, debuted with interactive online courses and advanced AI features for high school and college students."
   ],
-  "media": ""
+  "media": "media/cato-courses-homepage.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   675
+  ]
  },
  {
   "id": "r50",
@@ -1272,7 +1611,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by director of immigration studies David Bier, its inaugural holder."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r51",
@@ -1286,7 +1627,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Ian Vásquez, vice president for international studies and director of the Center for Global Liberty and Prosperity, was appointed to occupy the David Boaz Chair, named in honor of Cato’s late longtime executive vice president and distinguished senior fellow."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r91",
@@ -1300,7 +1643,9 @@ window.TIMELINE_DATA = [
   "text": [
    "*The Economist* named Johan Norberg’s *Peak Human: What We Can Learn from the Rise and Fall of Golden Ages* one of its best books of 2025, and the *Wall Street Journal* chose George Selgin’s *False Dawn: The New Deal and the Promise of Recovery, 1933–1947* as one of its 10 best books of the year."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r99",
@@ -1314,7 +1659,9 @@ window.TIMELINE_DATA = [
   "text": [
    "*Crane cofounded Cato in 1977 and served as its president until October 2012, guiding it from a three-person outfit in San Francisco into one of the nation’s most prominent public policy research organizations. *"
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r3",
@@ -1328,7 +1675,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The decision was a major victory for the constitutional separation of powers and rule of law. Ilya Somin, former Cato intern and the Institute’s B. Kenneth Simon Chair in Constitutional Studies, served as cocounsel in *Trump v. V.O.S. Selections Inc.*, one of the cases at issue."
   ],
-  "media": ""
+  "media": "media/supreme-court-ieepa.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   800
+  ]
  },
  {
   "id": "r2",
@@ -1342,7 +1694,12 @@ window.TIMELINE_DATA = [
   "text": [
    "The United States was the first country to prohibit its central bank from creating a CBDC, marking a significant victory for Cato’s Center for Monetary and Financial Alternatives. A CBDC would provide countless opportunities for the government to control citizens’ financial activity."
   ],
-  "media": ""
+  "media": "media/cbdc-image.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   654
+  ]
  },
  {
   "id": "r62",
@@ -1356,7 +1713,9 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato’s Technology Policy Center serves as a leading resource for policymakers, media, entrepreneurs, and the public on technology policy grounded in individual liberty, innovation, free expression, and limited government."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r43",
@@ -1370,7 +1729,9 @@ window.TIMELINE_DATA = [
   "text": [
    "TKTK was named the 2027 recipient of the Milton Friedman Prize."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  },
  {
   "id": "r68",
@@ -1384,6 +1745,8 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato celebrated its 50th anniversary, hosting its closest supporters at the Institute for a three-day Benefactor Summit."
   ],
-  "media": ""
+  "media": "",
+  "pdf": "",
+  "size": []
  }
 ];
