@@ -350,7 +350,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .detail.memoriam .d-head { gap: 10px; }
 .detail.memoriam .d-date { order: 2; font-family: var(--font-sans); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); background: none; -webkit-text-fill-color: currentColor; }
 .detail.memoriam .d-article h3 { font-size: 40px; }
-.detail.memoriam .media img { max-height: 360px; }
 /* The date: numerals in silver foil */
 .d-date { font-family: var(--font-num); font-weight: 200; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
 /* Callout heading */
