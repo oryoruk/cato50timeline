@@ -807,14 +807,16 @@
     fig.appendChild(cap);
   }
 
-  // An item's web links, each opening in a new tab: "Read more on wsj.com ↗".
+  // An item's web links, each opening in a new tab. A link's text comes from
+  // the CSV's Link Text column, else "Read more on wsj.com"; then " ↗".
   function fillLinks(box, it) {
     box.textContent = '';
     box.hidden = !it.links.length;
-    it.links.forEach(function (url) {
+    it.links.forEach(function (link) {
+      var url = link.url;
       // the site's own name: timesmachine.nytimes.com -> nytimes.com
       var host = url.replace(/^https?:\/\//i, '').split('/')[0].split('.').slice(-2).join('.');
-      var a = el('a', 'ext-link', 'Read more on ' + host);
+      var a = el('a', 'ext-link', link.text || 'Read more on ' + host);
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener';

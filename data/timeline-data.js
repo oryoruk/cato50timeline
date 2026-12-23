@@ -155,7 +155,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Over the years, Cato’s monetary conferences have welcomed some of the most influential voices in central banking, including sitting Federal Reserve chairs Alan Greenspan, Ben Bernanke, and Jerome Powell and future chair Kevin Warsh, as well as several Nobel Prize–winning economists."
+   "Over the years, Cato’s monetary conferences have welcomed some of the most influential voices in central banking, including sitting Federal Reserve chairs Alan Greenspan, Ben Bernanke, and Jerome Powell and future Chair Kevin Warsh, as well as several Nobel Prize–winning economists."
   ],
   "media": "",
   "pdf": "",
@@ -275,7 +275,10 @@ window.TIMELINE_DATA = [
    986
   ],
   "links": [
-   "https://timesmachine.nytimes.com/timesmachine/1988/03/17/issue.html"
+   {
+    "url": "https://timesmachine.nytimes.com/timesmachine/1988/03/17/issue.html",
+    "text": ""
+   }
   ]
  },
  {
@@ -544,7 +547,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Bradley A. Smith took the oath of office from James L. Buckley, a federal judge who, as a senator from New York, led, along with Eugene McCarthy and Cato president Ed Crane, the court challenge that overturned federal campaign spending limits in 1976. Smith was approved 64 to 35. This event was part of Cato’s long-running efforts to liberalize campaign finance laws on constitutional and practical grounds."
+   "Bradley A. Smith took the oath of office from James L. Buckley, a federal judge who, as a senator from New York, led, along with Eugene McCarthy and Cato President Ed Crane, the court challenge that overturned federal campaign spending limits in 1976. Smith was approved 64 to 35. This event was part of Cato’s long-running efforts to liberalize campaign finance laws on constitutional and practical grounds."
   ],
   "media": "media/brad-smith-sworn-in.jpg",
   "pdf": "",
@@ -564,7 +567,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Cato Chair William A. Niskanen and former director of the Central Intelligence Agency James Woolsey debated the merits of the war against Iraq."
+   "Cato Chair William A. Niskanen and former Director of the Central Intelligence Agency James Woolsey debated the merits of the war against Iraq."
   ],
   "media": "",
   "pdf": "",
@@ -724,7 +727,10 @@ window.TIMELINE_DATA = [
    675
   ],
   "links": [
-   "https://www.cato.org/podcasts"
+   {
+    "url": "https://www.cato.org/podcasts",
+    "text": "Explore Cato Podcasts"
+   }
   ]
  },
  {
@@ -771,7 +777,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "The case was originated, organized, and funded by Cato senior fellow Robert A. Levy. Cato senior vice president for legal studies Clark Neily—then at the Institute for Justice—served as cocounsel."
+   "The case was originated, organized, and funded by Cato Senior Fellow Robert A. Levy. Cato Senior Vice President for Legal Studies Clark Neily—then at the Institute for Justice—served as cocounsel."
   ],
   "media": "media/bob-levy-heller.jpg",
   "pdf": "",
@@ -1116,7 +1122,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Endowed Chairs",
   "text": [
-   "Longtime Cato supporter Evan Scharf passed away in 2016. Prior to his death, Evan and his wife, Sue, worked with executive vice president David Boaz and Cato’s development team to endow the R. Evan Scharf Chair for the Public Understanding of Economics. Evan’s vision was that a persuasive economist using timely research and commentary could help educate the world about the benefits of freedom—ideas that are too often undervalued and underrepresented in public discourse."
+   "Longtime Cato supporter Evan Scharf passed away in 2016. Prior to his death, Evan and his wife, Sue, worked with Executive Vice President David Boaz and Cato’s development team to endow the R. Evan Scharf Chair for the Public Understanding of Economics. Evan’s vision was that a persuasive economist using timely research and commentary could help educate the world about the benefits of freedom—ideas that are too often undervalued and underrepresented in public discourse."
   ],
   "media": "",
   "pdf": "",
@@ -1267,7 +1273,10 @@ window.TIMELINE_DATA = [
   "pdf": "",
   "size": [],
   "links": [
-   "https://www.wsj.com/articles/why-we-say-no-thanks-to-a-cares-act-loan-11586988384"
+   {
+    "url": "https://www.wsj.com/articles/why-we-say-no-thanks-to-a-cares-act-loan-11586988384",
+    "text": ""
+   }
   ]
  },
  {
@@ -1520,7 +1529,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r90",
-  "title": "Cato senior fellow Johan Norberg publishes *The Capitalist Manifesto: Why the Global Free Market Will Save the World*.",
+  "title": "Cato Senior Fellow Johan Norberg publishes *The Capitalist Manifesto: Why the Global Free Market Will Save the World*.",
   "textDate": "September 19, 2023",
   "start": "2023-09-01",
   "end": "",
@@ -1705,7 +1714,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Endowed Chairs",
   "text": [
-   "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by director of immigration studies David Bier, its inaugural holder."
+   "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by Director of Immigration Studies David Bier, its inaugural holder."
   ],
   "media": "",
   "pdf": "",

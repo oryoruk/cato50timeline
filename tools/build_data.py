@@ -6,7 +6,7 @@ Usage:
 
 Columns used, by name (the copy-edited data of 2026-12-22):
     Row, Entry type, Thread, Date, Start Date, End Date, Title, Text
-and, if present, Media File and Links. Other columns (Original row(s),
+and, if present, Media File, Links and Link Text. Other columns (Original row(s),
 Change made) are ignored.
 
 - `Row` becomes the item's id and link: row 23 is /#r23.
@@ -22,7 +22,9 @@ Change made) are ignored.
   exist in media/ are used, so run build_media.py first.
 - `Links` may hold web addresses (several separated by "; " or spaces).
   Only cells that are addresses become links; page titles without an
-  address are skipped and listed.
+  address are skipped and listed. `Link Text` is the wording of each link,
+  in the same order ("; " between them); a blank one reads "Read more on
+  <site>".
 - Italics are written <i>...</i> in the CSV and become *...* here, which the
   page sets in italics.
 """
@@ -108,7 +110,9 @@ def main(path):
             end = ""
         kind = r["Entry type"]
         img, pdf = media_for(r.get("Media File", ""))
-        links = links_for(r.get("Links", ""))
+        urls = links_for(r.get("Links", ""))
+        texts = [t.strip() for t in r.get("Link Text", "").split(";")]
+        links = [{"url": u, "text": texts[k] if k < len(texts) else ""} for k, u in enumerate(urls)]
         if r.get("Links") and not links:
             nolink.append((r["Row"], r["Links"]))
         size = jpeg_size(os.path.join(MEDIA, "..", img)) if img else (0, 0)
