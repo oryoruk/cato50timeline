@@ -468,7 +468,6 @@
 
         var m = el('button', 'mk ' + (it.end ? 'range' : 'point'));
         m.type = 'button';
-        if (it.media) m.classList.add('has-media');
         if (it.series) m.classList.add('has-series');
         if (it.memoriam) m.classList.add('memoriam');
         if (cur && it.id === cur.id) { m.classList.add('selected'); m.setAttribute('aria-current', 'true'); }

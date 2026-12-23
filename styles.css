@@ -240,9 +240,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .mk.point:hover .m, .mk.point:focus-visible .m { transform: scale(1.35); }
 .mk.range .m { width: 100%; height: 10px; }
 .mk.range:hover .m { transform: scaleY(1.3); }
-.mk.has-media::after { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--paper); pointer-events: none; }
-.mk.point.has-media::after { left: 7px; top: 7px; }
-.mk.range.has-media::after { left: 3px; top: 7px; }
 /* The selected item is where you are: Cato Blue */
 .mk.selected { z-index: 3; }
 .mk.selected .m { background: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -255,7 +252,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .mk.point.memoriam .m { width: 3px; height: 18px; border-radius: 1.5px; background: var(--silver-flat); box-shadow: none; }
 .mk.point.memoriam:hover .m, .mk.point.memoriam:focus-visible .m { transform: scaleY(1.2); }
 .mk.point.memoriam.selected .m { background: var(--blue); box-shadow: none; outline: 2px solid var(--blue); outline-offset: 3px; }
-.mk.memoriam.has-media::after { display: none; }
 /* The open parent's series: faint hollow dots joined to it by a thin line */
 .mk.ghost::before { height: 20px; } /* series rows are 20px apart */
 .mk.ghost .m { width: 11px; height: 11px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--silver-flat); }
