@@ -6,8 +6,8 @@ Usage:
 
 Columns used, by name (the copy-edited data of 2026-12-22):
     Row, Entry type, Thread, Date, Start Date, End Date, Title, Text
-and, if present, Media File. Other columns (Original row(s), Change made,
-Notes) are ignored.
+and, if present, Media File and Links. Other columns (Original row(s),
+Change made) are ignored.
 
 - `Row` becomes the item's id and link: row 23 is /#r23.
 - `Date` is the date shown on the page; Start and End Date (YYYY-MM-DD)
@@ -20,6 +20,9 @@ Notes) are ignored.
 - `Media File` names an image or PDF; tools/build_media.py turns it into
   media/<name>.jpg (and copies a PDF to media/<name>.pdf). Only images that
   exist in media/ are used, so run build_media.py first.
+- `Links` may hold web addresses (several separated by "; " or spaces).
+  Only cells that are addresses become links; page titles without an
+  address are skipped and listed.
 - Italics are written <i>...</i> in the CSV and become *...* here, which the
   page sets in italics.
 """
@@ -73,6 +76,18 @@ def media_for(name):
     return img, pdf
 
 
+URL = re.compile(r"^(https?://)?([a-z0-9-]+\.)+[a-z]{2,}(/\S*)?$", re.I)
+
+
+def links_for(cell):
+    """The web addresses in a Links cell; anything else is left out."""
+    out = []
+    for part in re.split(r"[;\s]+", cell.strip()):
+        if part and URL.match(part):
+            out.append(part if part.lower().startswith("http") else "https://" + part)
+    return out
+
+
 def main(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -80,7 +95,7 @@ def main(path):
     if missing:
         sys.exit("The CSV is missing these columns: %s" % ", ".join(missing))
 
-    items, skipped, nomedia = [], [], []
+    items, skipped, nomedia, nolink = [], [], [], []
     for r in rows:
         r = {k: (v or "").strip() for k, v in r.items()}
         if not r["Title"]:
@@ -93,6 +108,9 @@ def main(path):
             end = ""
         kind = r["Entry type"]
         img, pdf = media_for(r.get("Media File", ""))
+        links = links_for(r.get("Links", ""))
+        if r.get("Links") and not links:
+            nolink.append((r["Row"], r["Links"]))
         size = jpeg_size(os.path.join(MEDIA, "..", img)) if img else (0, 0)
         if r.get("Media File") and not img:
             nomedia.append((r["Row"], r["Media File"]))
@@ -109,6 +127,7 @@ def main(path):
             "media": img,
             "pdf": pdf,
             "size": list(size) if img else [],
+            "links": links,
         })
 
     items.sort(key=lambda i: (i["start"], int(i["id"][1:])))
@@ -128,6 +147,11 @@ def main(path):
         print("\nNo image in media/ for %d rows (see build_media.py):" % len(nomedia))
         for n, name in nomedia:
             print("  row %s: %s" % (n, name[:70]))
+    print("  with a link              %d" % sum(1 for i in items if i["links"]))
+    if nolink:
+        print("\nLinks cells with no web address, left out (%d):" % len(nolink))
+        for n, text in nolink:
+            print("  row %s: %s" % (n, text[:70]))
     if skipped:
         print("\nLeft out %d rows with no usable Start Date:" % len(skipped))
         for n, title, date in skipped:

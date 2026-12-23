@@ -24,6 +24,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 - **Series (dropdowns):** a "Milestone with dropdown" and the "Dropdown item" rows with the same Thread form a series, such as the Milton Friedman Prize. On the chart the parent's dot has a thin ring. Its panel lists the series as collapsed rows (date and title); clicking a row opens its text, one at a time. Hovering the parent's dot previews the series' items as faint hollow dots in a row above the milestones; while the panel is open, they stay, joined to the parent by a dashed line; hovering a dot or a row lights the other, and clicking a dot opens its row. The dots go away when the panel closes. Zoomed to a decade, the row shows the same way; items outside the decade are counted at the end of the line ("5 later →", "← 2 earlier"). With the series open, clicking a count zooms to the decade of the nearest such item and opens it. Previous and Next move between milestones only. Dropdown items whose title still says "TKTK" are left off (`SUB_HIDE` in `app.js`).
 - **Desktop and tablet (760px and wider):** the milestones sit in one row under the year axis, using the full width. Single dates are circles and date ranges are bars; a white center marks items with a picture. Hovering or tabbing to a marker shows its date and title, and clicking it opens the full item in a panel that slides in from the right (on screens 1200px and wider the chart moves over to make room). Previous, Next and the ← and → keys step through all milestones in date order; with a decade open, stepping past its first or last item zooms to the neighboring decade; Close or Esc closes the panel. A gold line marks the 50th anniversary (September 24, 2027).
 - **Pictures:** an item with a Media File shows its picture at the top of its panel (a series item, inside its open row). For a PDF the picture is its first page, and the picture and an "Open the PDF" link open the PDF in a new tab.
+- **Links:** web addresses in an item's Links column appear under its text as "Read more on wsj.com ↗" and open in a new tab.
 - **Phones (narrower than 760px):** a vertical list grouped by the same five sections. Tapping an item opens it full-screen, with Previous, Next and Back; swiping the item left or right also goes to the next or previous one.
 - **Links:** selecting an item puts its id in the address (for example `#r23`, the item's row in the CSV), so a link opens the page with that item's panel open. A series item's link (for example `#r35`) opens its parent's panel with that row open. `#s1977`, `#s1987`, `#s1997`, `#s2007` and `#s2017` open the page zoomed to a section, for links from the home page.
 
@@ -39,7 +40,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 
    `build_media.py` finds each Media File by its exact name anywhere in that folder, subfolders included, and lists the names it couldn't find.
 
-3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=41` to `?v=42`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
+3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=43` to `?v=44`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
 4. Reload the page.
 
 The script lists rows it left out because they have no Start Date in YYYY-MM-DD form.
@@ -52,7 +53,8 @@ How the columns are used:
 - **Date** is the date shown to readers, exactly as written.
 - **Entry type** decides whether an item shows (see Milestones only above). **Thread** groups a series and is its name: it heads the series list in the parent's panel, labels the row of faint dots, and appears in the parent's tooltip and in the phone list (for example "Books · 12 more items").
 - **Media File** is the name of the item's image or PDF in the media folder (see Pictures above). A name with no matching file, or a note in its place, leaves the item without a picture.
-- **Original row(s)**, **Change made** and **Notes** are ignored.
+- **Links** holds web addresses for "Read more" links (several separated by "; "). Cells that are only page titles, with no address, are left out.
+- **Original row(s)** and **Change made** are ignored.
 
 The CSV and the `review/` folder are kept out of git (`.gitignore`): the review pages carry reviewers' comments that shouldn't be published with the site.
 

@@ -14,7 +14,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r93",
@@ -30,7 +31,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r73",
@@ -46,7 +48,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r79",
@@ -65,7 +68,8 @@ window.TIMELINE_DATA = [
   "size": [
    743,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r92",
@@ -84,7 +88,8 @@ window.TIMELINE_DATA = [
   "size": [
    927,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r94",
@@ -100,7 +105,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r72",
@@ -119,7 +125,8 @@ window.TIMELINE_DATA = [
   "size": [
    852,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r80",
@@ -135,7 +142,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r71",
@@ -151,7 +159,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r70",
@@ -167,7 +176,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r81",
@@ -183,7 +193,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r69",
@@ -202,7 +213,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r65",
@@ -221,7 +233,8 @@ window.TIMELINE_DATA = [
   "size": [
    927,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r63",
@@ -240,7 +253,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    823
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r64",
@@ -259,6 +273,9 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    986
+  ],
+  "links": [
+   "https://timesmachine.nytimes.com/timesmachine/1988/03/17/issue.html"
   ]
  },
  {
@@ -275,7 +292,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r55",
@@ -294,7 +312,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    844
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r95",
@@ -310,7 +329,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r82",
@@ -329,7 +349,8 @@ window.TIMELINE_DATA = [
   "size": [
    727,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r54",
@@ -348,7 +369,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    933
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r53",
@@ -364,7 +386,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r74",
@@ -380,7 +403,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r75",
@@ -396,7 +420,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r83",
@@ -412,7 +437,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r84",
@@ -431,7 +457,8 @@ window.TIMELINE_DATA = [
   "size": [
    750,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r52",
@@ -450,7 +477,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    654
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r46",
@@ -469,7 +497,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    811
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r57",
@@ -485,7 +514,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r45",
@@ -501,7 +531,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r44",
@@ -520,7 +551,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    620
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r30",
@@ -536,7 +568,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r58",
@@ -552,7 +585,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r66",
@@ -571,7 +605,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    806
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r31",
@@ -590,7 +625,8 @@ window.TIMELINE_DATA = [
   "size": [
    948,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r96",
@@ -606,7 +642,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r29",
@@ -625,7 +662,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    776
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r32",
@@ -644,7 +682,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r33",
@@ -663,7 +702,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r28",
@@ -682,6 +722,9 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    675
+  ],
+  "links": [
+   "https://www.cato.org/podcasts"
   ]
  },
  {
@@ -698,7 +741,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r86",
@@ -714,7 +758,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r27",
@@ -733,7 +778,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    817
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r34",
@@ -752,7 +798,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r26",
@@ -768,7 +815,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r25",
@@ -784,7 +832,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r35",
@@ -803,7 +852,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r23",
@@ -819,7 +869,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r24",
@@ -838,7 +889,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    898
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r22",
@@ -857,7 +909,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1049
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r36",
@@ -873,7 +926,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r21",
@@ -892,7 +946,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r37",
@@ -911,7 +966,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    982
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r60",
@@ -930,7 +986,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r20",
@@ -949,7 +1006,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r19",
@@ -968,7 +1026,8 @@ window.TIMELINE_DATA = [
   "size": [
    807,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r18",
@@ -987,7 +1046,8 @@ window.TIMELINE_DATA = [
   "size": [
    842,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r76",
@@ -1006,7 +1066,8 @@ window.TIMELINE_DATA = [
   "size": [
    728,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r85",
@@ -1025,7 +1086,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r38",
@@ -1041,7 +1103,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r47",
@@ -1057,7 +1120,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r67",
@@ -1073,7 +1137,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r61",
@@ -1089,7 +1154,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r39",
@@ -1105,7 +1171,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r17",
@@ -1124,7 +1191,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r77",
@@ -1140,7 +1208,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r15",
@@ -1159,7 +1228,8 @@ window.TIMELINE_DATA = [
   "size": [
    927,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r16",
@@ -1178,13 +1248,14 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r14",
   "title": "Cato declines to accept a loan under the Coronavirus Aid, Relief, and Economic Security Act.",
-  "textDate": "2020?",
-  "start": "2020-07-01",
+  "textDate": "April 2020",
+  "start": "2020-04-15",
   "end": "",
   "category": "Milestone",
   "entryType": "Milestone",
@@ -1194,7 +1265,10 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": [
+   "https://www.wsj.com/articles/why-we-say-no-thanks-to-a-cares-act-loan-11586988384"
+  ]
  },
  {
   "id": "r87",
@@ -1210,7 +1284,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r12",
@@ -1229,7 +1304,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r13",
@@ -1248,7 +1324,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    797
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r40",
@@ -1267,7 +1344,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r11",
@@ -1283,7 +1361,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r48",
@@ -1299,7 +1378,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r88",
@@ -1318,7 +1398,8 @@ window.TIMELINE_DATA = [
   "size": [
    852,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r49",
@@ -1334,11 +1415,12 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r10",
-  "title": "Jay Lapeyre becomes Board Chair upon Robert A. Levy’s retirement after 14 years of leadership.",
+  "title": "James M. Lapeyre, Jr. becomes Board Chair upon Robert A. Levy’s retirement after 14 years of leadership.",
   "textDate": "October 4, 2022",
   "start": "2022-10-04",
   "end": "",
@@ -1346,14 +1428,15 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Jay Lapeyre became Board Chair. Robert A. Levy retired as Chair of Cato’s Board after 14 years of leadership."
+   "James M. Lapeyre, Jr. became Board Chair. Robert A. Levy retired as Chair of Cato’s Board after 14 years of leadership."
   ],
   "media": "media/boblevy-peter-20160318-2-3.jpg",
   "pdf": "",
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r9",
@@ -1372,7 +1455,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    825
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r41",
@@ -1391,7 +1475,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    750
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r8",
@@ -1410,7 +1495,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    675
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r89",
@@ -1429,7 +1515,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    798
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r90",
@@ -1448,7 +1535,8 @@ window.TIMELINE_DATA = [
   "size": [
    833,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r97",
@@ -1467,7 +1555,8 @@ window.TIMELINE_DATA = [
   "size": [
    862,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r100",
@@ -1486,7 +1575,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r5",
@@ -1505,7 +1595,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r6",
@@ -1524,7 +1615,8 @@ window.TIMELINE_DATA = [
   "size": [
    808,
    1200
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r7",
@@ -1543,7 +1635,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    798
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r42",
@@ -1562,7 +1655,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    798
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r78",
@@ -1578,7 +1672,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r4",
@@ -1597,7 +1692,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    675
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r50",
@@ -1613,7 +1709,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r51",
@@ -1629,7 +1726,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r91",
@@ -1645,7 +1743,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r99",
@@ -1661,7 +1760,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r3",
@@ -1680,7 +1780,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    800
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r2",
@@ -1699,7 +1800,8 @@ window.TIMELINE_DATA = [
   "size": [
    1200,
    654
-  ]
+  ],
+  "links": []
  },
  {
   "id": "r62",
@@ -1715,7 +1817,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r43",
@@ -1731,7 +1834,8 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  },
  {
   "id": "r68",
@@ -1747,6 +1851,7 @@ window.TIMELINE_DATA = [
   ],
   "media": "",
   "pdf": "",
-  "size": []
+  "size": [],
+  "links": []
  }
 ];

@@ -136,7 +136,7 @@
     var s = frac(start);
     items.push({
       id: r.id, title: r.title, textDate: r.textDate || '', start: start, end: end,
-      cat: cat, text: r.text || [], media: r.media || '', pdf: r.pdf || '', size: r.size || [], s: s, e: end ? frac(end) : s,
+      cat: cat, text: r.text || [], media: r.media || '', pdf: r.pdf || '', size: r.size || [], links: r.links || [], s: s, e: end ? frac(end) : s,
       thread: r.entryType === 'Milestone with dropdown' ? r.thread || '' : '',
       memoriam: mem, name: mem ? memName(r.title) : ''
     });
@@ -151,7 +151,7 @@
     if (!start) return;
     var sub = { id: r.id, title: r.title, textDate: r.textDate || '', start: start,
       text: r.text || [], thread: r.thread, s: frac(start),
-      media: r.media || '', pdf: r.pdf || '', size: r.size || [] };
+      media: r.media || '', pdf: r.pdf || '', size: r.size || [], links: r.links || [] };
     (byThread[r.thread] = byThread[r.thread] || []).push(sub);
   });
   items.sort(function (p, q) { return p.s - q.s || (p.id < q.id ? -1 : 1); });
@@ -767,6 +767,7 @@
     if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(richEl('p', null, mem ? unwrapItalic(p) : p)); });
     else text.appendChild(el('p', 'none', 'No description yet.'));
     fillMedia($('d-media'), cur);
+    fillLinks($('d-links'), cur);
     renderSeries(cur);
     var pos = idx === -1 || mem ? '' : 'Item ' + (idx + 1) + ' of ' + vis.length;
     $('d-pos').textContent = pos;
@@ -806,6 +807,23 @@
     fig.appendChild(cap);
   }
 
+  // An item's web links, each opening in a new tab: "Read more on wsj.com ↗".
+  function fillLinks(box, it) {
+    box.textContent = '';
+    box.hidden = !it.links.length;
+    it.links.forEach(function (url) {
+      // the site's own name: timesmachine.nytimes.com -> nytimes.com
+      var host = url.replace(/^https?:\/\//i, '').split('/')[0].split('.').slice(-2).join('.');
+      var a = el('a', 'ext-link', 'Read more on ' + host);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
+      a.appendChild(el('span', null, ' \u2197')).setAttribute('aria-hidden', 'true');
+      box.appendChild(a);
+    });
+  }
+
   // The parent's series, as a list of collapsed rows; opening one shows its
   // text. One row is open at a time, and its id goes in the address.
   function renderSeries(cur) {
@@ -839,6 +857,7 @@
       }
       if (sub.text.length) sub.text.forEach(function (p) { body.appendChild(richEl('p', null, p)); });
       else body.appendChild(el('p', 'none', 'No description yet.'));
+      if (sub.links.length) { var lk = el('div', 'd-links'); fillLinks(lk, sub); body.appendChild(lk); }
       li.appendChild(body);
       list.appendChild(li);
     });

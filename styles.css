@@ -340,6 +340,9 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .media img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; background: var(--tint); }
 .media-pdf { display: block; }
 .media figcaption { font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.6; }
+.d-links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ext-link { font-size: 15px; font-weight: 500; color: var(--gold-text); text-decoration: none; }
+.ext-link:hover, .ext-link:focus-visible { color: var(--ink); text-decoration: underline; }
 .pdf-link { color: var(--gold-text); font-weight: 500; text-decoration: none; }
 .pdf-link:hover, .pdf-link:focus-visible { color: var(--ink); text-decoration: underline; }
 .s-body .media img { max-height: 280px; }
