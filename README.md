@@ -40,7 +40,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 
    `build_media.py` finds each Media File by its exact name anywhere in that folder, subfolders included, and lists the names it couldn't find.
 
-3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=44` to `?v=45`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
+3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=45` to `?v=46`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
 4. Reload the page.
 
 The script lists rows it left out because they have no Start Date in YYYY-MM-DD form.

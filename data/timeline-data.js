@@ -81,7 +81,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone with dropdown",
   "thread": "Magazines",
   "text": [
-   "Cato published the first issue of *Policy Report*, later renamed *Cato Policy Report*. More than 300 issues of *CPR* were published before it was wound down with the September/October 2023 issue."
+   "Cato published the first issue of *Policy Report*, later renamed *Cato Policy Report*. More than 300 issues of *CPR* appeared before its last issue, in September/October 2023."
   ],
   "media": "media/final-cato-policy-report-db.jpg",
   "pdf": "media/final-cato-policy-report-db.pdf",
@@ -101,7 +101,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Magazines",
   "text": [
-   "Among the contributors were Arthur A. Ekirch Jr., D. N. McCloskey, Max Hartwell, and Arthur Laffer. Edited by James A. Dorn for nearly all of its 40 years, the *Cato Journal* was one of the leading outlets for applied policy scholarship not only in economics but across the social sciences."
+   "Among the contributors were Arthur A. Ekirch Jr., Deirdre N. McCloskey, Max Hartwell, and Arthur Laffer. Edited by James A. Dorn for nearly all of its 40 years, the *Cato Journal* was one of the leading outlets for applied policy scholarship not only in economics but across the social sciences."
   ],
   "media": "",
   "pdf": "",
@@ -1375,7 +1375,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r48",
-  "title": "Deirdre McCloskey joins Cato as the Isaiah Berlin Chair in Liberal Thought.",
+  "title": "Deirdre N. McCloskey joins Cato as the Isaiah Berlin Chair in Liberal Thought.",
   "textDate": "May/June 2022",
   "start": "2022-05-30",
   "end": "",
@@ -1383,7 +1383,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Endowed Chairs",
   "text": [
-   "Deirdre McCloskey has long been recognized as one of the world’s eminent economic historians and theorists of classical liberalism. The chair was made possible by a generous gift from longtime Cato Board Chair Robert A. Levy. It honors both its holder and the great liberal philosopher and historian Isaiah Berlin."
+   "Deirdre N. McCloskey has long been recognized as one of the world’s eminent economic historians and theorists of classical liberalism. The chair was made possible by a generous gift from longtime Cato Board Chair Robert A. Levy. It honors both its holder and the great liberal philosopher and historian Isaiah Berlin."
   ],
   "media": "",
   "pdf": "",
