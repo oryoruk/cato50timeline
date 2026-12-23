@@ -1579,10 +1579,10 @@ window.TIMELINE_DATA = [
   "text": [
    "*Boaz joined Cato in 1981 and served as vice president for public policy and executive vice president over a tenure that spanned more than four decades. He was a foundational figure in the modern libertarian movement and played an indispensable role in Cato’s growth from a small office in San Francisco to a world-renowned think tank in Washington, DC. *"
   ],
-  "media": "media/db-hero-tribute.jpg",
+  "media": "media/boazheadshot-formal.jpg",
   "pdf": "",
   "size": [
-   1200,
+   796,
    1200
   ],
   "links": []
@@ -1767,9 +1767,12 @@ window.TIMELINE_DATA = [
   "text": [
    "*Crane cofounded Cato in 1977 and served as its president until October 2012, guiding it from a three-person outfit in San Francisco into one of the nation’s most prominent public policy research organizations. *"
   ],
-  "media": "",
+  "media": "media/craneredo.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   797,
+   1200
+  ],
   "links": []
  },
  {

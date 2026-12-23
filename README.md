@@ -12,6 +12,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 | `data/timeline-data.js` | The timeline items, generated from the CSV. Don't edit it by hand |
 | `tools/build_data.py` | Turns the CSV export into `data/timeline-data.js` |
 | `tools/build_media.py` | Makes the web images in `media/` from the files named in the CSV (macOS) |
+| `tools/build_explorer.py` | Makes `review/explore.html`, a searchable table of the CSV for local review (not published) |
 | `media/` | The images (JPG, at most 1200px) and PDFs. Generated; don't edit by hand |
 | `assets/cato-logo-white.svg` | Cato Institute logo (white; shown black on the page) |
 
@@ -40,7 +41,7 @@ An interactive timeline of the Cato Institute's first fifty years (1977–2027),
 
    `build_media.py` finds each Media File by its exact name anywhere in that folder, subfolders included, and lists the names it couldn't find.
 
-3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=45` to `?v=46`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
+3. In `index.html`, raise the `?v=` number on the `styles.css`, `app.js` and `timeline-data.js` links (for example `?v=46` to `?v=47`). Browsers and GitHub Pages cache these files, and the new number makes every visitor load the new versions together. Do the same after any change to `styles.css` or `app.js`.
 4. Reload the page.
 
 The script lists rows it left out because they have no Start Date in YYYY-MM-DD form.
