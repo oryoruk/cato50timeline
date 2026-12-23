@@ -22,13 +22,16 @@
   var EXCLUDED = { 'Uncategorized': true }; // hidden from the page for now
   // Only these Category 2 values appear on the page. The stakeholders chose
   // milestones only; add a name back here to show it again.
-  var SHOWN = { 'Milestone': true };
+  var SHOWN = { 'Milestone': true, 'In Memoriam': true };
+  // In Memoriam rows share the milestones' row on the chart but get their own
+  // marker (a thin silver upright) and a tribute-style panel.
+  var MEMORIAM = 'In Memoriam';
   // Dropdown items whose title still has a placeholder stay off the page
   // until they are filled in.
   var SUB_HIDE = /TKTK/;
   var ANNIVERSARY = Date.UTC(2027, 8, 24);  // 50th Anniversary and Benefactor Summit
   // The five ten-year sections. `title` and `text` are the decade copy from
-  // "timeline narrative_JB (1).pdf", the copy-edited version (2026-12-22);
+  // "timeline narrative msb 122126.pdf" (2026-12-21 revision);
   // text between *asterisks* is set in italics (see richEl). `sub`, shown
   // under the title in the strip, is the first sentence of the first
   // paragraph. The full text shows under the chart while the decade is open. `id` is also the link to that section:
@@ -37,32 +40,32 @@
     { id: 's1977', a: 1977, b: 1987, to: 'to 1986', title: "Reasonable radicals",
       sub: "It wasn’t an easy time to start a libertarian think tank.",
       text: [
-        "It wasn’t an easy time to start a libertarian think tank. Communists controlled a third of the globe, textbooks predicted that the Soviet economy would pass America’s, and the New Deal order had just delivered Vietnam, Watergate, and stagflation. The top tax rate was 70 percent, and Washington decided who could fly, who could haul freight, and which railroads could compete. Ed Crane had spent time in Washington and noticed the outsized influence of a few small think tanks. Charles Koch agreed to fund one for liberty. Cato opened in San Francisco as a three-person outfit, named for *Cato’s Letters*, the 18th-century essays on freedom.",
-        "Cato’s ideas were radical by the standards of 1970s policy—though not by the standards of the Declaration of Independence. So its scholars presented their ideas in mainstream ways: serious policy studies, a journal, seminars, and eventually a home near Capitol Hill, with William A. Niskanen as chairman. Gradually, the direction of policy began to change. Airlines, trucking, and railroads were deregulated; by 1986, the top tax rate was 28 percent."
+        "It wasn’t an easy time to start a libertarian think tank. Communists controlled a third of the globe, textbooks predicted the Soviet economy would pass America’s, and the New Deal order had just delivered Vietnam, Watergate, and stagflation. The top tax rate was 70 percent, and Washington decided who could fly, who could haul freight, and which railroads could compete. Ed Crane had spent time in Washington and noticed how much influence a few small think tanks had. Charles Koch agreed to fund one for liberty. Cato opened in San Francisco as a three-person outfit, named for *Cato’s Letters*, the 18th-century essays on freedom.",
+        "Cato’s ideas were radical by the standards of 1970s policy (though not by the standards of the Declaration of Independence) so its scholars presented them in a mainstream way: serious policy studies, a journal, seminars, and eventually a home near Capitol Hill, with Bill Niskanen as chairman. During this time, the direction of policy began to change. Airlines, trucking and railroads were deregulated, and by 1986 the top tax rate was 28 percent."
       ] },
     { id: 's1987', a: 1987, b: 1997, to: 'to 1996', title: "Ideas that travel",
-      sub: "Cato’s mission is to advance free, open, and civil societies in the United States and throughout the world.",
+      sub: "Cato’s mission was to advance free, open, and civil societies in the United States and throughout the world.",
       text: [
-        "Cato’s mission is to advance free, open, and civil societies in the United States and throughout the world. So the Institute took the ideas of John Locke, Adam Smith, and F. A. Hayek abroad, becoming one of the first organizations to hold major conferences in China and the Soviet Union. Cato’s books reached behind the Iron Curtain too—some smuggled in by brave dissidents. In 1989, the Berlin Wall came down, and communism collapsed across Eastern Europe and the Soviet Union. The 20th century’s most consequential challenge to classical liberalism had failed.",
-        "At home, Cato grew from a scrappy start-up into an institution with a permanent address on Massachusetts Avenue, a growing number of scholars and policy centers, and a presence in the national policy debate. Cato helped popularize the idea of Social Security privatization, bringing José Piñera to Washington to explain Chile’s private account reform. President George W. Bush would later campaign on the very same idea. Cato’s book *Patient Power* offered a market alternative to the Clinton plan, and copies turned up at rallies against it."
+        "Cato’s mission was to advance free, open, and civil societies in the United States and throughout the world. So it took the ideas of Locke, Smith, and Hayek abroad, becoming the first organization to hold major conferences on freedom in communist China and the Soviet Union. Cato’s books reached behind the Iron Curtain too—some smuggled in by brave dissidents. In 1989 the Berlin Wall came down, and communism collapsed across Eastern Europe and the Soviet Union. The twentieth century’s most consequential challenge to classical liberalism had failed.",
+        "At home, Cato grew from a scrappy start-up into an institution with a permanent address on Massachusetts Avenue, a growing number of scholars and policy centers, and a presence in the national policy debate. Cato helped popularize the idea of Social Security privatization, bringing José Piñera to Washington to explain Chile’s private-account reform—an idea George W. Bush would later campaign on. Cato’s book *Patient Power* offered a market alternative to the Clinton plan, and copies turned up at rallies against it."
       ] },
     { id: 's1997', a: 1997, b: 2007, to: 'to 2006', title: "A leading voice",
-      sub: "Ideas that Cato had championed since its early years were moving from the margins to the mainstream.",
+      sub: "Ideas that Cato had championed since its early years were moving from the margins toward the mainstream.",
       text: [
-        "Ideas that Cato had championed since its early years were moving from the margins to the mainstream. Trade was opening, and health savings accounts became law. Cato’s Center for Constitutional Studies began filing amicus briefs at the Supreme Court. The Court cleared the way for school vouchers in *Zelman v. Simmons-Harris*, where Cato’s brief defended parents’ freedom to choose. Empirical SCOTUS would later rank Cato among the two most successful amicus filers in the country.",
-        "Cato had already shown its independence by opposing the First Gulf War. As the case for invading Iraq took shape, Cato scholars were among its earliest critics, warning of an endless nation-building mission years before that critique became conventional wisdom. In its 25th year, Cato awarded the first Milton Friedman Prize for Advancing Liberty, which has since gone to economists, reformers, and dissidents from Peru and Poland to Hong Kong."
+        "Ideas that Cato had championed since its early years were moving from the margins toward the mainstream. Trade was opening, and health savings accounts became law. Cato’s Center for Constitutional Studies began filing briefs at the Supreme Court—the Court cleared the way for school vouchers in *Zelman v. Simmons-Harris*, where Cato’s brief defended parents’ freedom to choose. Empirical SCOTUS would later rank Cato among the two most successful amicus filers in the country.",
+        "Cato had already shown its independence by opposing the first Gulf War. As the case for invading Iraq took shape, Cato scholars were among its earliest critics, warning of an endless nation-building mission years before that critique became conventional wisdom. In its 25th year Cato awarded the first Milton Friedman Prize for Advancing Liberty, which has since gone to economists, reformers, and dissidents from Peru to Poland to Hong Kong."
       ] },
     { id: 's2007', a: 2007, b: 2017, to: 'to 2016', title: "A new generation",
-      sub: "In 2008, the Supreme Court affirmed an individual right to bear arms in *District of Columbia v. Heller*, a case Cato’s Robert A. Levy organized and financed.",
+      sub: "In 2008 the Supreme Court affirmed an individual right to bear arms in *Heller*, a case Cato’s Robert A. Levy organized and financed.",
       text: [
-        "In 2008, the Supreme Court affirmed an individual right to bear arms in *District of Columbia v. Heller*, a case Cato’s Robert A. Levy organized and financed. That fall the financial crisis hit, and politicians turned to bailouts and printing money. Cato was a prominent voice against the return of big government, organizing a full-page newspaper ad opposing the stimulus bill that was signed by more than 300 economists. Cato scholars had argued against the drug war and in favor of marriage equality for decades. In 2012, Colorado and Washington became the first states to legalize recreational marijuana; in 2015, the Supreme Court affirmed the freedom to marry after Cato filed in support.",
-        "Cato’s leadership changed, but its principles did not. Levy succeeded William A. Niskanen, who had served as chairman for 23 years. Ed Crane retired after 35 years, and in 2015, Peter Goettler became CEO and president. A $50 million campaign expanded Cato’s staff and headquarters, and new projects like Libertarianism.org and HumanProgress.org carried the case for liberty to broader audiences."
+        "In 2008 the Supreme Court affirmed an individual right to bear arms in *Heller*, a case Cato’s Robert A. Levy organized and financed. That fall the financial crisis hit, and politicians turned to bailouts and printing money. Cato was a prominent voice against the return of big government, organizing a full-page newspaper ad opposing the stimulus bill, signed by more than 300 economists. Cato scholars had argued against the drug war and in favor of marriage equality for decades—in 2012 Colorado and Washington became the first states to legalize recreational marijuana, and in 2015 the Supreme Court affirmed the freedom to marry after Cato filed in support.",
+        "Cato’s leadership changed, but its principles did not. Levy succeeded Bill Niskanen, who had served as chairman for 23 years. Ed Crane retired after 35 years, and in 2015 Peter Goettler became CEO. A $50 million campaign expanded Cato’s staff and headquarters, and new projects like Libertarianism.org and HumanProgress.org carried the case for liberty to broader audiences."
       ] },
     { id: 's2017', a: 2017, b: 2028, to: 'to today', title: "Built to last",
-      sub: "Around the world, people enjoy more individual and economic freedom than they did 50 years ago, and the results can be measured.",
+      sub: "Around the world, people enjoy more personal and economic freedom than they did 50 years ago, and the results can be measured.",
       text: [
-        "Around the world, people enjoy more individual and economic freedom than they did 50 years ago, and the results can be measured. In 1981, more than four in 10 people on earth lived in extreme poverty. Today fewer than one in 10 do, and the average person lives about a decade longer. Even as new threats arise, the long project of limiting government power has kept moving forward. In 2022, the Supreme Court limited the Environmental Protection Agency’s power. In 2024, it ended Chevron deference. And in 2026, it struck down emergency tariffs, and Congress banned a central bank digital currency. Cato scholars have played leading roles in recent tax and permitting reforms and the fight to end qualified immunity.",
-        "As politics have grown more polarized, Cato’s answer has been to remain principled—consistently opposing bad policies from either major party and working with both on areas of common ground, from criminal justice reform and immigration to health care. Cato has remained relentlessly independent and never accepted government funding (including declining a pandemic loan in 2020). Instead, it relies on thousands of individual supporters who share its mission. In 2023, Cato’s Board of Directors adopted a Statement of Principles to anchor the Institute in that mission for the next five decades. Cato also lost two of its builders, Ed Crane and David Boaz. As Cato turns 50, their work and the case for liberty carries on."
+        "Around the world, people enjoy more personal and economic freedom than they did 50 years ago, and the results can be measured. In 1981, more than four in 10 people on earth lived in extreme poverty. Today fewer than one in 10 do, and the average person lives about a decade longer. Even as new threats arise, the long project of limiting government power has kept moving forward. In 2022 the Supreme Court limited the EPA’s power. In 2024 it ended Chevron deference. In 2026 it struck down emergency tariffs, and Congress banned a central bank digital currency. Cato scholars played leading roles in recent tax and permitting reforms, and the fight to end qualified immunity.",
+        "As politics grew more polarized, Cato’s answer was to remain principled—consistently opposing bad policies from either major party and working with both on areas of common ground, from criminal justice reform and immigration to health care. Cato has remained relentlessly independent and never accepted government funding (including declining a pandemic loan in 2020)—it relies instead on thousands of individual supporters who share its mission. In 2023 Cato’s board adopted a Statement of Principles to anchor the Institute in that mission for the next five decades. Cato also lost two of its builders, Ed Crane and David Boaz. As Cato nears 50, their work, and the case for liberty, carries on."
       ] }
   ];
   var ALL = { id: 'all', a: 1977, b: 2028, to: 'to today', title: '' };
@@ -110,6 +113,10 @@
   var phone = window.matchMedia('(max-width: 759px)');
 
   // ---- Data ---------------------------------------------------------------
+  // The person's name for a tribute heading: "Ed Crane passes away." -> "Ed Crane".
+  function memName(t) { return t.replace(/\*/g, '').replace(/\s+passe[sd] away\.?\s*$/i, '').trim(); }
+  // Text set wholly in italics (as the In Memoriam rows are) reads as roman.
+  function unwrapItalic(t) { var m = /^\*([^*]*)\*$/.exec(t.trim()); return m ? m[1].trim() : t; }
   var cats = CATEGORIES.map(function (c) { return { id: c[0], color: c[1] }; });
   var catById = {};
   cats.forEach(function (c) { catById[c.id] = c; });
@@ -119,7 +126,8 @@
     if (!start || EXCLUDED[r.category] || !SHOWN[r.category]) return;
     var end = parseISO(r.end);
     if (end && end <= start) end = null;
-    var cat = catById[r.category];
+    var mem = r.category === MEMORIAM;
+    var cat = catById[mem ? 'Milestone' : r.category];
     if (!cat) {
       cat = { id: r.category, color: EXTRA_COLORS[(cats.length - CATEGORIES.length) % EXTRA_COLORS.length] };
       cats.push(cat);
@@ -129,7 +137,8 @@
     items.push({
       id: r.id, title: r.title, textDate: r.textDate || '', start: start, end: end,
       cat: cat, text: r.text || [], media: r.media || '', pdf: r.pdf || '', size: r.size || [], s: s, e: end ? frac(end) : s,
-      thread: r.entryType === 'Milestone with dropdown' ? r.thread || '' : ''
+      thread: r.entryType === 'Milestone with dropdown' ? r.thread || '' : '',
+      memoriam: mem, name: mem ? memName(r.title) : ''
     });
   });
   // Series: a "Milestone with dropdown" and the "Dropdown item" rows that share
@@ -461,6 +470,7 @@
         m.type = 'button';
         if (it.media) m.classList.add('has-media');
         if (it.series) m.classList.add('has-series');
+        if (it.memoriam) m.classList.add('memoriam');
         if (cur && it.id === cur.id) { m.classList.add('selected'); m.setAttribute('aria-current', 'true'); }
         m.style.setProperty('--c', c.color);
         m.dataset.r = r; // row; placed once the number of rows is known
@@ -468,7 +478,7 @@
         // beyond the edges are clipped (see .zooming in styles.css).
         var p = it.end ? put(m, Math.max(it.s, a), Math.min(it.e, b), 0.6) : put(m, it.s);
         (hitRows[r] = hitRows[r] || []).push(p);
-        m.setAttribute('aria-label', plain(it.title) + ', ' + it.textDate);
+        m.setAttribute('aria-label', (it.memoriam ? MEMORIAM + ': ' + it.name : plain(it.title)) + ', ' + it.textDate);
         m.dataset.id = it.id;
         m.appendChild(el('span', 'm')).setAttribute('aria-hidden', 'true');
         m.addEventListener('click', function () { select(it.id, m); });
@@ -630,8 +640,8 @@
   function showTip(btn, it, meta) {
     var tip = $('tip'), body = $('tl-body');
     $('tip-date').textContent = it.textDate;
-    setRich($('tip-title'), it.title);
-    $('tip-meta').textContent = meta || ((it.media ? 'Has media · ' : '') +
+    setRich($('tip-title'), it.memoriam ? it.name : it.title);
+    $('tip-meta').textContent = meta || ((it.memoriam ? MEMORIAM + ' · ' : '') +
       (it.series ? it.thread + ' · ' + plural(it.series.length, 'more item') + ' · ' : '') + 'Click to find out more');
     tip.hidden = false;
     var br = btn.getBoundingClientRect(), cr = body.getBoundingClientRect();
@@ -719,7 +729,7 @@
         var li = el('li', 'm-item');
         var rail = el('div', 'm-rail');
         rail.setAttribute('aria-hidden', 'true');
-        var mark = el('span', 'm ' + (it.end ? 'range' : 'point'));
+        var mark = el('span', 'm ' + (it.end ? 'range' : 'point') + (it.memoriam ? ' memoriam' : ''));
         mark.style.setProperty('--c', it.cat.color);
         rail.appendChild(mark);
         li.appendChild(rail);
@@ -728,8 +738,9 @@
         b.dataset.id = it.id;
         if (cur && cur.id === it.id) b.setAttribute('aria-current', 'true');
         b.appendChild(el('span', 'm-date', it.textDate));
-        b.appendChild(richEl('span', 'm-title', it.title));
+        b.appendChild(richEl('span', 'm-title', it.memoriam ? it.name : it.title));
         if (it.end) b.appendChild(el('span', 'm-cat', 'Date range'));
+        if (it.memoriam) b.appendChild(el('span', 'm-cat m-memoriam', MEMORIAM));
         if (it.series) b.appendChild(el('span', 'm-cat m-series', it.thread + ' · ' + plural(it.series.length, 'more item')));
         b.addEventListener('click', function () { select(it.id, b); });
         li.appendChild(b);
@@ -746,17 +757,20 @@
     var cur = current(), vis = items;
     var idx = cur ? vis.indexOf(cur) : -1;
     if (!cur) return;
-    setRich($('d-title'), cur.title);
+    var mem = cur.memoriam;
+    $('detail').classList.toggle('memoriam', mem);
+    $('d-eyebrow').hidden = !mem;
+    setRich($('d-title'), mem ? cur.name : cur.title);
     $('d-date').textContent = cur.textDate;
     var text = $('d-text');
     text.textContent = '';
-    if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(richEl('p', null, p)); });
+    if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(richEl('p', null, mem ? unwrapItalic(p) : p)); });
     else text.appendChild(el('p', 'none', 'No description yet.'));
     fillMedia($('d-media'), cur);
     renderSeries(cur);
-    var pos = idx === -1 ? '' : 'Item ' + (idx + 1) + ' of ' + vis.length;
+    var pos = idx === -1 || mem ? '' : 'Item ' + (idx + 1) + ' of ' + vis.length;
     $('d-pos').textContent = pos;
-    $('sheet-pos').textContent = idx === -1 ? '' : (idx + 1) + ' of ' + vis.length;
+    $('sheet-pos').textContent = idx === -1 || mem ? '' : (idx + 1) + ' of ' + vis.length;
     $('prev').disabled = idx === 0 || !vis.length;
     $('next').disabled = idx === vis.length - 1 || !vis.length;
   }

@@ -251,6 +251,11 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 /* A series parent: a thin ring around its dot */
 .mk.point.has-series .m { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--c); }
 .mk.point.has-series.selected .m { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--blue); }
+/* In Memoriam: a thin silver upright instead of a dot */
+.mk.point.memoriam .m { width: 3px; height: 18px; border-radius: 1.5px; background: var(--silver-flat); box-shadow: none; }
+.mk.point.memoriam:hover .m, .mk.point.memoriam:focus-visible .m { transform: scaleY(1.2); }
+.mk.point.memoriam.selected .m { background: var(--blue); box-shadow: none; outline: 2px solid var(--blue); outline-offset: 3px; }
+.mk.memoriam.has-media::after { display: none; }
 /* The open parent's series: faint hollow dots joined to it by a thin line */
 .mk.ghost::before { height: 20px; } /* series rows are 20px apart */
 .mk.ghost .m { width: 11px; height: 11px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--silver-flat); }
@@ -297,6 +302,8 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .m-rail .m { position: relative; background: var(--c); }
 .m-rail .m.point { margin-top: 19px; width: 11px; height: 11px; border-radius: 50%; }
 .m-rail .m.range { margin-top: 16px; width: 5px; height: 48px; }
+.m-rail .m.point.memoriam { margin-top: 16px; width: 3px; height: 18px; border-radius: 1.5px; background: var(--silver-flat); }
+.m-memoriam { color: var(--silver-flat); }
 .m-btn {
   flex: 1 1 auto; min-width: 0; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--rule);
   padding: 14px 0 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
@@ -338,6 +345,13 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .s-body .media img { max-height: 280px; }
 .d-article { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .d-head { display: flex; flex-direction: column; gap: 16px; }
+/* In Memoriam panel: a quiet eyebrow over the person's name; the date of
+   passing sits under the name in plain muted type, not foil numerals. */
+.d-eyebrow { color: var(--silver-flat); letter-spacing: 0.2em; }
+.detail.memoriam .d-head { gap: 10px; }
+.detail.memoriam .d-date { order: 2; font-family: var(--font-sans); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); background: none; -webkit-text-fill-color: currentColor; }
+.detail.memoriam .d-article h3 { font-size: 40px; }
+.detail.memoriam .media img { max-height: 360px; }
 /* The date: numerals in silver foil */
 .d-date { font-family: var(--font-num); font-weight: 200; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
 /* Callout heading */
