@@ -20,9 +20,9 @@ window.TIMELINE_DATA = [
  {
   "id": "r93",
   "title": "Cato publishes *Inquiry* magazine, meant to compete with *National Review* and the *New Republic*.",
-  "textDate": "1977 to 1981",
+  "textDate": "1977 to 1982",
   "start": "1977-07-01",
-  "end": "1981-07-01",
+  "end": "1982-07-01",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
   "thread": "Magazines",
@@ -73,7 +73,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r92",
-  "title": "Cato publishes the first issue of *Policy Report*, later renamed *Cato Policy Report*.",
+  "title": "Cato publishes the first issue of its *Policy Report*, later renamed the *Cato Policy Report*.",
   "textDate": "1980",
   "start": "1980-07-01",
   "end": "",
@@ -81,7 +81,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone with dropdown",
   "thread": "Magazines",
   "text": [
-   "Cato published the first issue of *Policy Report*, later renamed *Cato Policy Report*. More than 300 issues of *CPR* appeared before its last issue, in September/October 2023."
+   "More than 300 issues of the *Cato Policy Report* appeared before its last issue, in September/October 2023."
   ],
   "media": "media/final-cato-policy-report-db.jpg",
   "pdf": "media/final-cato-policy-report-db.pdf",
@@ -357,7 +357,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r54",
-  "title": "Cato moves into a new building on 1000 Massachusetts Avenue NW, Washington, DC.",
+  "title": "Cato moves into a new building at 1000 Massachusetts Avenue NW, Washington, DC.",
   "textDate": "May 1, 1993",
   "start": "1993-05-01",
   "end": "",
@@ -513,7 +513,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Books",
   "text": [
-   "Cato published its 100th book, *China in the New Millennium: Market Reforms and Social Development*, edited by James A. Dorn. Dorn served as a visiting fellow at Fudan University during his long tenure at Cato and organized several conferences in China for Cato."
+   "Dorn served as a visiting fellow at Fudan University during his long tenure at Cato and organized several conferences in China for Cato."
   ],
   "media": "",
   "pdf": "",
@@ -547,7 +547,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Bradley A. Smith took the oath of office from James L. Buckley, a federal judge who, as a senator from New York, led, along with Eugene McCarthy and Cato President Ed Crane, the court challenge that overturned federal campaign spending limits in 1976. Smith was approved 64 to 35. This event was part of Cato’s long-running efforts to liberalize campaign finance laws on constitutional and practical grounds."
+   "Bradley A. Smith took the oath of office from James L. Buckley, a federal judge who, as a senator from New York, led, along with Eugene McCarthy and future Cato President Ed Crane, the court challenge that overturned federal campaign spending limits in 1976. Smith was approved 64 to 35. This event was part of Cato’s long-running efforts to liberalize campaign finance laws on constitutional and practical grounds."
   ],
   "media": "media/brad-smith-sworn-in.jpg",
   "pdf": "",
@@ -559,7 +559,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r30",
-  "title": "Cato hosts a debate on the war in Iraq.",
+  "title": "Cato hosts a debate on a potential war with Iraq.",
   "textDate": "December 2001",
   "start": "2001-12-13",
   "end": "",
@@ -567,7 +567,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Cato Chair William A. Niskanen and former Director of the Central Intelligence Agency James Woolsey debated the merits of the war against Iraq."
+   "Cato Chair William A. Niskanen and former Director of the Central Intelligence Agency James Woolsey debated the merits of a war against Iraq."
   ],
   "media": "",
   "pdf": "",
@@ -601,7 +601,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Anniversaries",
   "text": [
-   "Cato celebrated its 25th anniversary, marking a quarter century of promoting individual liberty, limited government, and free markets."
+   "Cato marked a quarter century of promoting individual liberty, limited government, and free markets."
   ],
   "media": "media/cranemiltonfriedman.jpg",
   "pdf": "",
@@ -634,9 +634,9 @@ window.TIMELINE_DATA = [
  {
   "id": "r96",
   "title": "Cato publishes the first issue of the *Cato Supreme Court Review*.",
-  "textDate": "September 17, 2002; September 17, 2026",
+  "textDate": "September 17, 2002",
   "start": "2002-09-17",
-  "end": "2026-09-17",
+  "end": "",
   "category": "Dropdown item",
   "entryType": "Dropdown item",
   "thread": "Magazines",
@@ -658,7 +658,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "“A Liberal Agenda for the New Century: A Global Perspective” took place in Moscow, Russia. The program featured Vladimir Putin, Ed Crane, Charles Murray, and José Piñera, among others."
+   "“A Liberal Agenda for the New Century: A Global Perspective” took place in Moscow. The program featured Vladimir Putin, Ed Crane, Charles Murray, and José Piñera, among others."
   ],
   "media": "media/russia-brochure.jpg",
   "pdf": "media/russia-brochure.pdf",
@@ -760,7 +760,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Books",
   "text": [
-   "Interweaving historical scholarship, legal analysis, and trenchant cultural commentary, *The Cult of the Presidency* traces America’s decades-long drift from the Framers’ vision for the presidency. *The Economist* praised its “uncanny prescience.” The book was reissued with a new preface in 2024, and Cato continues its work on the dangers of excessive executive power with the publication of a handbook containing 20 brief articles in January 2027."
+   "Interweaving historical scholarship, legal analysis, and trenchant cultural commentary, *The Cult of the Presidency* traces America’s decades-long drift from the Framers’ vision for the presidency. *The Economist* praised its “uncanny prescience.” The book was reissued with a new preface in 2024, and Cato will continue its work on the dangers of excessive executive power with a handbook of 20 brief articles due in January 2027."
   ],
   "media": "",
   "pdf": "",
@@ -769,7 +769,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r27",
-  "title": "Supreme Court affirms that the Second Amendment protects an individual’s right to bear arms in *District of Columbia v. Heller*.",
+  "title": "The Supreme Court affirms that the Second Amendment protects an individual’s right to bear arms in *District of Columbia v. Heller*.",
   "textDate": "June 26, 2008",
   "start": "2008-06-26",
   "end": "",
@@ -1025,7 +1025,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Cato was the only organization in the country to support the challenges to both the right to same-sex marriage in *Obergefell v. Hodges* and the right of the bakers in *Masterpiece Cakeshop v. Colorado Civil Rights Commission* not to celebrate such marriages."
+   "Cato was the only organization in the country to support both the right to same-sex marriage in *Obergefell v. Hodges* and the right of the baker in *Masterpiece Cakeshop v. Colorado Civil Rights Commission* not to celebrate such marriages."
   ],
   "media": "media/obergefell-cover.jpg",
   "pdf": "",
@@ -1045,7 +1045,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Peter Goettler was appointed president and CEO of the Cato Institute in April 2015, succeeding John Allison."
+   "Peter Goettler was appointed president and CEO of the Cato Institute in April 2015, succeeding John A. Allison."
   ],
   "media": "media/peter-goettler-portrait.jpg",
   "pdf": "",
@@ -1139,7 +1139,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Anniversaries",
   "text": [
-   "Cato hosted its 40th anniversary at its headquarters in Washington, DC, with more than 700 attendees."
+   "Cato celebrated its 40th anniversary at its headquarters in Washington, DC, with more than 700 attendees."
   ],
   "media": "",
   "pdf": "",
@@ -1156,7 +1156,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Centers",
   "text": [
-   "Robert A. Levy began his career with Cato as a senior fellow and served for 26 years, including 15 on the Board of Directors and 14 as its Chair. Aptly, Cato’s legal center, where Levy initially applied for a job in 1996, now bears his name."
+   "Robert A. Levy began his career with Cato as a senior fellow and served for 25 years, including 15 on the Board of Directors and 14 as its Chair. Aptly, Cato’s legal center, where Levy initially applied for a job in 1996, now bears his name."
   ],
   "media": "",
   "pdf": "",
@@ -1182,7 +1182,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r17",
-  "title": "Qualified immunity campaign begins.",
+  "title": "Cato launches its qualified immunity campaign.",
   "textDate": "2018",
   "start": "2018-07-01",
   "end": "",
@@ -1247,7 +1247,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Sphere Education Initiatives, a professional development program for middle and high school educators, held its inaugural seminar at the Sphere Summit, “Teaching Civic Culture Together.”"
+   "Sphere Education Initiatives, a professional development program for middle and high school educators, held its inaugural Sphere Summit with a seminar titled “Teaching Civic Culture Together.”"
   ],
   "media": "media/sphere-summit-event.jpg",
   "pdf": "",
@@ -1345,30 +1345,15 @@ window.TIMELINE_DATA = [
   "category": "Dropdown item",
   "entryType": "Dropdown item",
   "thread": "Milton Friedman Prize",
-  "text": [],
+  "text": [
+   "Cato awarded the 2021 Milton Friedman Prize to the Innocence Project, which works to exonerate wrongly convicted people."
+  ],
   "media": "media/friedman-winners.jpg",
   "pdf": "",
   "size": [
    1200,
    800
   ],
-  "links": []
- },
- {
-  "id": "r11",
-  "title": "Cato plays a role in the Supreme Court’s decision to limit the Environmental Protection Agency’s power in *West Virginia v. Environmental Protection Agency*.",
-  "textDate": "December 16, 2021",
-  "start": "2021-12-16",
-  "end": "",
-  "category": "Milestone",
-  "entryType": "Milestone",
-  "thread": "",
-  "text": [
-   "George Will called the case the “term’s most momentous decision.”"
-  ],
-  "media": "",
-  "pdf": "",
-  "size": [],
   "links": []
  },
  {
@@ -1382,6 +1367,23 @@ window.TIMELINE_DATA = [
   "thread": "Endowed Chairs",
   "text": [
    "Deirdre N. McCloskey has long been recognized as one of the world’s eminent economic historians and theorists of classical liberalism. The chair was made possible by a generous gift from longtime Cato Board Chair Robert A. Levy. It honors both its holder and the great liberal philosopher and historian Isaiah Berlin."
+  ],
+  "media": "",
+  "pdf": "",
+  "size": [],
+  "links": []
+ },
+ {
+  "id": "r11",
+  "title": "Cato plays a role in the Supreme Court’s decision to limit the Environmental Protection Agency’s power in *West Virginia v. Environmental Protection Agency*.",
+  "textDate": "June 30, 2022",
+  "start": "2022-06-30",
+  "end": "",
+  "category": "Milestone",
+  "entryType": "Milestone",
+  "thread": "",
+  "text": [
+   "George Will called the case the “term’s most momentous decision.”"
   ],
   "media": "",
   "pdf": "",
@@ -1446,8 +1448,8 @@ window.TIMELINE_DATA = [
  {
   "id": "r9",
   "title": "Cato’s Board of Directors adopts the Statement of Principles.",
-  "textDate": "Late 2022",
-  "start": "2022-12-01",
+  "textDate": "2023",
+  "start": "2023-01-15",
   "end": "",
   "category": "Milestone",
   "entryType": "Milestone",
@@ -1473,7 +1475,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Milton Friedman Prize",
   "text": [
-   "The Cato Institute awarded the 2023 Milton Friedman Prize to Jimmy Lai, Hong Kong entrepreneur and freedom activist."
+   "Cato awarded the 2023 Milton Friedman Prize to Jimmy Lai, Hong Kong entrepreneur and freedom activist."
   ],
   "media": "media/jimmy-lai.jpg",
   "pdf": "",
@@ -1493,7 +1495,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "The Cato Institute raised $400 million in support of the five-year Vision for Liberty campaign to expand its policy capacity, invest in future generations, and reach broader audiences with the case for liberty."
+   "The Cato Institute has raised $400 million in support of the five-year Vision for Liberty campaign to expand its policy capacity, invest in future generations, and reach broader audiences with the case for liberty."
   ],
   "media": "media/vfl.jpg",
   "pdf": "",
@@ -1603,7 +1605,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r6",
-  "title": "The Supreme Court overrules *Chevron* deference in *Loper Bright Enterprises v. Raimondo* and *Relentless Inc. v. Department of Commerce*.",
+  "title": "The Supreme Court overrules *Chevron* deference in *Loper Bright Enterprises v. Raimondo* and *Relentless, Inc. v. Department of Commerce*.",
   "textDate": "June 28, 2024",
   "start": "2024-06-28",
   "end": "",
@@ -1651,7 +1653,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Milton Friedman Prize",
   "text": [
-   "The Cato Institute awarded the 2025 Milton Friedman Prize to Charles Koch, chair and co-CEO of Koch Inc. and Cato cofounder."
+   "Cato awarded the 2025 Milton Friedman Prize to Charles Koch, chair and co-CEO of Koch Inc. and Cato cofounder."
   ],
   "media": "media/milton-friedman-prize-dinner-charles-koch.jpg",
   "pdf": "",
@@ -1679,6 +1681,23 @@ window.TIMELINE_DATA = [
   "links": []
  },
  {
+  "id": "r50",
+  "title": "The Selz Foundation establishes The Selz Foundation Chair in Immigration Policy.",
+  "textDate": "August 2025",
+  "start": "2025-08-01",
+  "end": "",
+  "category": "Dropdown item",
+  "entryType": "Dropdown item",
+  "thread": "Endowed Chairs",
+  "text": [
+   "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by Director of Immigration Studies David Bier."
+  ],
+  "media": "",
+  "pdf": "",
+  "size": [],
+  "links": []
+ },
+ {
   "id": "r4",
   "title": "Cato Courses launches.",
   "textDate": "October 2025",
@@ -1696,23 +1715,6 @@ window.TIMELINE_DATA = [
    1200,
    675
   ],
-  "links": []
- },
- {
-  "id": "r50",
-  "title": "The Selz Foundation establishes The Selz Foundation Chair in Immigration Policy.",
-  "textDate": "2025 Q3",
-  "start": "2025-10-01",
-  "end": "",
-  "category": "Dropdown item",
-  "entryType": "Dropdown item",
-  "thread": "Endowed Chairs",
-  "text": [
-   "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by Director of Immigration Studies David Bier, its inaugural holder."
-  ],
-  "media": "",
-  "pdf": "",
-  "size": [],
   "links": []
  },
  {
@@ -1779,7 +1781,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "The decision was a major victory for the constitutional separation of powers and rule of law. Ilya Somin, former Cato intern and the Institute’s B. Kenneth Simon Chair in Constitutional Studies, served as cocounsel in *Trump v. V.O.S. Selections Inc.*, one of the cases at issue."
+   "The decision was a major victory for the constitutional separation of powers and rule of law. Ilya Somin, former Cato intern and the Institute’s B. Kenneth Simon Chair in Constitutional Studies, served as cocounsel in *Trump v. V.O.S. Selections, Inc.*, one of the cases at issue."
   ],
   "media": "media/supreme-court-ieepa.jpg",
   "pdf": "",
