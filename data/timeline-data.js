@@ -101,7 +101,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Magazines",
   "text": [
-   "Among the contributors were Arthur A. Ekirch Jr., D.N. McCloskey, Max Hartwell, and Arthur Laffer. Edited by James A. Dorn for nearly all of its 40 years, the *Cato Journal* was one of the leading outlets for applied policy scholarship not only in economics but across the social sciences."
+   "Among the contributors were Arthur A. Ekirch Jr., D. N. McCloskey, Max Hartwell, and Arthur Laffer. Edited by James A. Dorn for nearly all of its 40 years, the *Cato Journal* was one of the leading outlets for applied policy scholarship not only in economics but across the social sciences."
   ],
   "media": "",
   "pdf": "",
