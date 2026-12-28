@@ -56,7 +56,7 @@
         "Cato had already shown its independence by opposing the first Gulf War. As the case for invading Iraq took shape, Cato scholars were among its earliest critics, warning of an endless nation-building mission years before that critique became conventional wisdom. In its 25th year Cato awarded the first Milton Friedman Prize for Advancing Liberty, which has since gone to economists, reformers, and dissidents from Peru to Poland to Hong Kong."
       ] },
     { id: 's2007', a: 2007, b: 2017, to: 'to 2016', title: "A new generation",
-      sub: "Freedom was gaining ground on issues Cato champions: Gun rights, marriage equality, and legal marijuana advanced.",
+      sub: "Freedom was gaining ground on issues Cato champions: gun rights, marriage equality, and legal marijuana advanced.",
       text: [
         "In 2008 the Supreme Court affirmed an individual’s right to bear arms in *Heller*, a case Cato’s Robert A. Levy organized and financed. That fall, the financial crisis hit, and politicians turned to bailouts and printing money. Cato was a prominent voice against the return of big government, organizing a full-page newspaper ad, signed by more than 300 economists, opposing the stimulus bill. Cato scholars had argued against the drug war and in favor of marriage equality for decades—in 2012 Colorado and Washington became the first states to legalize recreational marijuana, and in 2015 the Supreme Court affirmed the freedom to marry after Cato filed in support.",
         "Cato’s leadership changed, but its principles did not. Levy succeeded Bill Niskanen, who had served as Chairman for 23 years. Ed Crane retired after 35 years, and in 2015 Peter Goettler became CEO. A $50 million campaign expanded Cato’s staff and headquarters, and new projects like Libertarianism.org and HumanProgress.org carried the case for liberty to broader audiences."
@@ -256,6 +256,14 @@
       b.type = 'button';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.setAttribute('aria-label', s.a + ' ' + s.to + ': ' + s.title + (on ? '. Press to show all years' : ''));
+      // The decade's photo, the same one the landing page timeline uses.
+      var ph = el('span', 'sec-photo');
+      var img = el('img');
+      img.src = 'assets/decades/' + s.a + '.jpg';
+      img.alt = '';
+      img.loading = 'lazy';
+      ph.appendChild(img);
+      b.appendChild(ph);
       var line = el('span', 'sec-line');
       line.setAttribute('aria-hidden', 'true');
       // A tick for every year (see tickClass) and a bar along the line that

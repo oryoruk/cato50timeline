@@ -22,7 +22,7 @@
   --silver-flat: #747779;
   --logo-silver: #7c756d;
   /* Gold: what you act on. #b8963e is a fill or rule, never text. */
-  --gold: #b8963e;
+  --gold: #b0965d;           /* the landing page timeline gold */
   --gold-text: #8a6a1f;
   /* Cato Blue: where you are */
   --blue: #3043b4;
@@ -111,6 +111,14 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0;
   padding: 0 24px 4px 0; background: none; border: 0; text-align: left; cursor: pointer; color: var(--ink);
 }
+/* Decade photo, as on the landing page: full column width, bottoms lined up
+   (the box is as tall as the tallest photo, 800x571) */
+.sec-photo { align-self: stretch; aspect-ratio: 800 / 571; display: flex; align-items: flex-end; margin-bottom: 8px; }
+.sec-photo img { display: block; width: 100%; height: auto; }
+/* The last column covers 11 years, not 10: its box takes a 10-year width so
+   all five are the same height, and its photo still fills the column. */
+.sec:last-child .sec-photo { align-self: flex-start; width: calc((100% + 24px) * 10 / 11 - 24px); }
+.sec:last-child .sec-photo img { flex: none; width: calc((100% + 24px) * 11 / 10 - 24px); }
 /* A silver line with a tick per year; the open decade lays a blue bar on it */
 .sec-line { position: relative; align-self: stretch; height: 28px; margin-right: -24px; }
 .sec-line::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 1px; background: var(--silver-flat); }
@@ -135,10 +143,12 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .sec[aria-pressed="false"]:focus-visible .sec-bar,
 .sec.preview .sec-bar { transform: scaleX(1); opacity: 0.3; }
 /* With a decade open, the others fade back */
-.sec-years, .sec-title, .sec-sub { transition: opacity var(--dur-quick) var(--ease); }
+.sec-photo, .sec-years, .sec-title, .sec-sub { transition: opacity var(--dur-quick) var(--ease); }
+.has-open .sec[aria-pressed="false"] .sec-photo,
 .has-open .sec[aria-pressed="false"] .sec-years,
 .has-open .sec[aria-pressed="false"] .sec-title,
 .has-open .sec[aria-pressed="false"] .sec-sub { opacity: 0.35; }
+.has-open .sec[aria-pressed="false"]:hover .sec-photo,
 .has-open .sec[aria-pressed="false"]:hover .sec-years,
 .has-open .sec[aria-pressed="false"]:hover .sec-title,
 .has-open .sec[aria-pressed="false"]:hover .sec-sub,
@@ -216,12 +226,12 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .tick.major { border-left-color: var(--grid-major); }
 .guide-line { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--blue); opacity: 0.45; }
 .guide-band { position: absolute; top: 0; bottom: 0; background: rgba(48, 67, 180, 0.06); }
-/* The 50th anniversary is silver, like the logo's 50 */
-.ann-line { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--logo-silver); z-index: 4; pointer-events: none; }
+/* The 50th anniversary is gold, like the landing page timeline */
+.ann-line { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--gold); z-index: 4; pointer-events: none; }
 .axis .ann-line { top: 24px; bottom: 16px; }
 .ann-flag {
   position: absolute; top: 0; transform: translateX(-100%); z-index: 5; padding: 3px 8px;
-  background: var(--logo-silver); color: var(--paper); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; line-height: 1.5;
+  background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; line-height: 1.5;
 }
 
 .mk { position: absolute; height: 18px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; z-index: 2; }
@@ -433,6 +443,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   .hero h1 { font-size: 32px; }
   .lead { font-size: 18px; }
   .page { padding-top: 32px; padding-bottom: 64px; gap: 24px; }
+  .sec:last-child .sec-photo, .sec:last-child .sec-photo img { align-self: stretch; width: 100%; } /* columns are equal here */
   .sec-strip { grid-template-columns: repeat(5, 190px); overflow-x: auto; scrollbar-width: none; margin: 0 -22px; padding: 24px 22px 8px; }
   .sec-years { flex-wrap: nowrap; }
   .sec-year { font-size: 38px; }

@@ -2,7 +2,7 @@
 window.TIMELINE_DATA = [
  {
   "id": "r98",
-  "title": "The Cato Institute is founded by Edward H. Crane and Charles G. Koch.",
+  "title": "The Cato Institute is founded.",
   "textDate": "January 1977",
   "start": "1977-01-01",
   "end": "",
@@ -10,7 +10,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Cato opened its doors in January 1977 in San Francisco. From the beginning, Cato’s task was to apply the ideas of thinkers like John Locke, Adam Smith, the American Founders, and F. A. Hayek to contemporary policy issues."
+   "Edward H. Crane, Charles G. Koch, and Murray N. Rothbard launched Cato in January 1977 in San Francisco. From the beginning, Cato’s task was to apply the ideas of thinkers like John Locke, Adam Smith, the American Founders, and F. A. Hayek to contemporary policy issues."
   ],
   "media": "",
   "pdf": "",
@@ -94,7 +94,7 @@ window.TIMELINE_DATA = [
  {
   "id": "r94",
   "title": "Cato publishes the first issue of the *Cato Journal*.",
-  "textDate": "March 1981",
+  "textDate": "1981",
   "start": "1981-03-01",
   "end": "2021-03-01",
   "category": "Dropdown item",
@@ -559,7 +559,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r30",
-  "title": "Cato hosts a debate on a potential war with Iraq.",
+  "title": "Cato hosts a debate on whether to go to war with Iraq.",
   "textDate": "December 2001",
   "start": "2001-12-13",
   "end": "",
@@ -899,26 +899,6 @@ window.TIMELINE_DATA = [
   "links": []
  },
  {
-  "id": "r22",
-  "title": "Ed Crane retires as president.",
-  "textDate": "June 2012",
-  "start": "2012-06-01",
-  "end": "",
-  "category": "Milestone",
-  "entryType": "Milestone",
-  "thread": "",
-  "text": [
-   "Ed Crane retired as president after 35 years, and John A. Allison became the interim CEO and president of the Cato Institute."
-  ],
-  "media": "media/ed-crane-extended.jpg",
-  "pdf": "",
-  "size": [
-   1200,
-   1049
-  ],
-  "links": []
- },
- {
   "id": "r36",
   "title": "The 2012 Milton Friedman Prize is awarded to Mao Yushi.",
   "textDate": "June 12, 2012",
@@ -933,6 +913,26 @@ window.TIMELINE_DATA = [
   "media": "",
   "pdf": "",
   "size": [],
+  "links": []
+ },
+ {
+  "id": "r22",
+  "title": "Ed Crane retires as president.",
+  "textDate": "October 2012",
+  "start": "2012-10-01",
+  "end": "",
+  "category": "Milestone",
+  "entryType": "Milestone",
+  "thread": "",
+  "text": [
+   "Ed Crane retired as president after 35 years, and John A. Allison became the interim CEO and president of the Cato Institute."
+  ],
+  "media": "media/ed-crane-extended.jpg",
+  "pdf": "",
+  "size": [
+   1200,
+   1049
+  ],
   "links": []
  },
  {
@@ -1446,26 +1446,6 @@ window.TIMELINE_DATA = [
   "links": []
  },
  {
-  "id": "r9",
-  "title": "Cato’s Board of Directors adopts the Statement of Principles.",
-  "textDate": "2023",
-  "start": "2023-01-15",
-  "end": "",
-  "category": "Milestone",
-  "entryType": "Milestone",
-  "thread": "",
-  "text": [
-   "Cato’s leadership released its Statement of Principles to make clear the values to which the Institute is—and will remain—anchored."
-  ],
-  "media": "media/statement-of-principles-page.jpg",
-  "pdf": "media/statement-of-principles-page.pdf",
-  "size": [
-   1200,
-   825
-  ],
-  "links": []
- },
- {
   "id": "r41",
   "title": "The 2023 Milton Friedman Prize is awarded to Jimmy Lai.",
   "textDate": "May 18, 2023",
@@ -1495,7 +1475,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "The Cato Institute has raised $400 million in support of the five-year Vision for Liberty campaign to expand its policy capacity, invest in future generations, and reach broader audiences with the case for liberty."
+   "The Cato Institute aims to raise $400 million in support of the five-year Vision for Liberty campaign to expand its policy capacity, invest in future generations, and reach broader audiences with the case for liberty."
   ],
   "media": "media/vfl.jpg",
   "pdf": "",
@@ -1534,12 +1514,34 @@ window.TIMELINE_DATA = [
   "category": "Dropdown item",
   "entryType": "Dropdown item",
   "thread": "Books",
-  "text": [],
+  "text": [
+   "*The Capitalist Manifesto* garnered significant attention, including praise from Elon Musk, the *Financial Times*, and the *Economist*, and received a rave review in the *Journal of Economic Literature*."
+  ],
   "media": "media/the-capitalist-manifesto-cover.jpg",
   "pdf": "",
   "size": [
    833,
    1200
+  ],
+  "links": []
+ },
+ {
+  "id": "r9",
+  "title": "Cato’s Board of Directors adopts the Statement of Principles.",
+  "textDate": "October 2023",
+  "start": "2023-10-01",
+  "end": "",
+  "category": "Milestone",
+  "entryType": "Milestone",
+  "thread": "",
+  "text": [
+   "Cato’s leadership released its Statement of Principles to make clear the values to which the Institute is—and will remain—anchored."
+  ],
+  "media": "media/statement-of-principles-page.jpg",
+  "pdf": "media/statement-of-principles-page.pdf",
+  "size": [
+   1200,
+   825
   ],
   "links": []
  },
@@ -1773,7 +1775,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r3",
-  "title": "The Supreme Court rules 6–3 against President Trump’s tariffs under the International Emergency Economic Powers Act.",
+  "title": "The Supreme Court strikes down President Trump’s tariffs under the International Emergency Economic Powers Act, 6–3.",
   "textDate": "February 20, 2026",
   "start": "2026-02-20",
   "end": "",
@@ -1809,23 +1811,6 @@ window.TIMELINE_DATA = [
    1200,
    654
   ],
-  "links": []
- },
- {
-  "id": "r62",
-  "title": "Cato launches its Technology Policy Center.",
-  "textDate": "January 2027",
-  "start": "2027-01-01",
-  "end": "",
-  "category": "Dropdown item",
-  "entryType": "Dropdown item",
-  "thread": "Centers",
-  "text": [
-   "Cato’s Technology Policy Center serves as a leading resource for policymakers, media, entrepreneurs, and the public on technology policy grounded in individual liberty, innovation, free expression, and limited government."
-  ],
-  "media": "",
-  "pdf": "",
-  "size": [],
   "links": []
  },
  {
