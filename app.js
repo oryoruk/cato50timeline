@@ -41,7 +41,7 @@
       sub: "Cato was founded in 1977 to help build a movement dedicated to the principles of individual liberty and limited government.",
       text: [
         "It wasn’t an easy time to start a libertarian think tank. Communists controlled a third of the globe, textbooks predicted the Soviet economy would pass America’s, and the New Deal order had just delivered Vietnam, Watergate, and stagflation. The top tax rate was 70 percent, and Washington decided who could fly, who could haul freight, and which railroads could compete. Ed Crane had spent time in Washington and noticed how much influence a few small think tanks had. Charles Koch agreed to fund one for liberty. Cato opened in San Francisco as a three-person outfit, named for *Cato’s Letters*, the 18th-century essays on freedom.",
-        "Cato’s ideas were radical by the standards of 1970s policy (though not by the standards of the Declaration of Independence) so its scholars presented them in a mainstream way: serious policy studies, a journal, seminars, and eventually a home near Capitol Hill, with Bill Niskanen as chairman. During this time, the direction of policy began to change. Airlines, trucking and railroads were deregulated, and by 1986 the top tax rate was 28 percent."
+        "Cato’s ideas were radical by the standards of 1970s policy (though not by the standards of the Declaration of Independence) so its scholars presented them in a mainstream way: serious policy studies, a journal, seminars, and eventually a home near Capitol Hill, with Bill Niskanen as Chairman. During this time, the direction of policy began to change. Airlines, trucking and railroads were deregulated, and by 1986 the top tax rate was 28 percent."
       ] },
     { id: 's1987', a: 1987, b: 1997, to: 'to 1996', title: "Ideas that travel",
       sub: "Cato took the ideas of Locke, Smith, and Hayek around the world, while growing its presence in national policy debates.",
@@ -59,13 +59,13 @@
       sub: "Freedom was gaining ground on issues Cato champions: Gun rights, marriage equality, and legal marijuana advanced.",
       text: [
         "In 2008 the Supreme Court affirmed an individual right to bear arms in *Heller*, a case Cato’s Robert A. Levy organized and financed. That fall the financial crisis hit, and politicians turned to bailouts and printing money. Cato was a prominent voice against the return of big government, organizing a full-page newspaper ad opposing the stimulus bill, signed by more than 300 economists. Cato scholars had argued against the drug war and in favor of marriage equality for decades—in 2012 Colorado and Washington became the first states to legalize recreational marijuana, and in 2015 the Supreme Court affirmed the freedom to marry after Cato filed in support.",
-        "Cato’s leadership changed, but its principles did not. Levy succeeded Bill Niskanen, who had served as chairman for 23 years. Ed Crane retired after 35 years, and in 2015 Peter Goettler became CEO. A $50 million campaign expanded Cato’s staff and headquarters, and new projects like Libertarianism.org and HumanProgress.org carried the case for liberty to broader audiences."
+        "Cato’s leadership changed, but its principles did not. Levy succeeded Bill Niskanen, who had served as Chairman for 23 years. Ed Crane retired after 35 years, and in 2015 Peter Goettler became CEO. A $50 million campaign expanded Cato’s staff and headquarters, and new projects like Libertarianism.org and HumanProgress.org carried the case for liberty to broader audiences."
       ] },
     { id: 's2017', a: 2017, b: 2028, to: 'to today', title: "Built to last",
       sub: "Fifty years on, Cato has never traded principle for influence. The world is freer, and the Institute’s mission endures.",
       text: [
         "Around the world, people enjoy more personal and economic freedom than they did 50 years ago, and the results can be measured. In 1981, more than four in 10 people on earth lived in extreme poverty. Today fewer than one in 10 do, and the average person lives about a decade longer. Even as new threats arise, the long project of limiting government power has kept moving forward. In 2022 the Supreme Court limited the EPA’s power. In 2024 it ended Chevron deference. In 2026 it struck down emergency tariffs, and Congress banned a central bank digital currency. Cato scholars played leading roles in recent tax and permitting reforms, and the fight to end qualified immunity.",
-        "As politics grew more polarized, Cato’s answer was to remain principled—consistently opposing bad policies from either major party and working with both on areas of common ground, from criminal justice reform and immigration to health care. Cato has remained relentlessly independent and never accepted government funding (including declining a pandemic loan in 2020)—it relies instead on thousands of individual supporters who share its mission. In 2023 Cato’s board adopted a Statement of Principles to anchor the Institute in that mission for the next five decades. Cato also lost two of its builders, Ed Crane and David Boaz. As Cato nears 50, their work, and the case for liberty, carries on."
+        "As politics grew more polarized, Cato’s answer was to remain principled—consistently opposing bad policies from either major party and working with both on areas of common ground, from criminal justice reform and immigration to health care. Cato has remained relentlessly independent and never accepted government funding (including declining a pandemic loan in 2020)—it relies instead on thousands of individual supporters who share its mission. In 2023 Cato’s Board adopted a Statement of Principles to anchor the Institute in that mission for the next five decades. Cato also lost two of its builders, Ed Crane and David Boaz. As Cato nears 50, their work, and the case for liberty, carries on."
       ] }
   ];
   var ALL = { id: 'all', a: 1977, b: 2028, to: 'to today', title: '' };
@@ -763,8 +763,8 @@
     $('d-date').textContent = cur.textDate;
     var text = $('d-text');
     text.textContent = '';
+    text.hidden = !cur.text.length;
     if (cur.text.length) cur.text.forEach(function (p) { text.appendChild(richEl('p', null, mem ? unwrapItalic(p) : p)); });
-    else text.appendChild(el('p', 'none', 'No description yet.'));
     fillMedia($('d-media'), cur);
     fillLinks($('d-links'), cur);
     renderSeries(cur);
@@ -857,7 +857,6 @@
         body.appendChild(fig);
       }
       if (sub.text.length) sub.text.forEach(function (p) { body.appendChild(richEl('p', null, p)); });
-      else body.appendChild(el('p', 'none', 'No description yet.'));
       if (sub.links.length) { var lk = el('div', 'd-links'); fillLinks(lk, sub); body.appendChild(lk); }
       li.appendChild(body);
       list.appendChild(li);

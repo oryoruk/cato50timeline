@@ -94,7 +94,7 @@ window.TIMELINE_DATA = [
  {
   "id": "r94",
   "title": "Cato publishes the first issue of the *Cato Journal*.",
-  "textDate": "March 1981 to 2021; NEED",
+  "textDate": "March 1981",
   "start": "1981-03-01",
   "end": "2021-03-01",
   "category": "Dropdown item",
@@ -180,23 +180,6 @@ window.TIMELINE_DATA = [
   "links": []
  },
  {
-  "id": "r81",
-  "title": "Cato publishes *Friedman and Hayek on Freedom* in Russian and manages to distribute copies in the Soviet Union.",
-  "textDate": "1984",
-  "start": "1984-07-01",
-  "end": "",
-  "category": "Dropdown item",
-  "entryType": "Dropdown item",
-  "thread": "Books",
-  "text": [
-   "The book contains three essays by Milton Friedman—“The Relation Between Economic Freedom and Political Freedom,” “The Power of the Market,” and “Created Equal”—as well as “Who, Whom?” from F. A. Hayek’s *The Road to Serfdom*. The book was widely distributed through unofficial channels within the Soviet Union."
-  ],
-  "media": "",
-  "pdf": "",
-  "size": [],
-  "links": []
- },
- {
   "id": "r69",
   "title": "William A. Niskanen joins Cato.",
   "textDate": "May 1985",
@@ -214,6 +197,23 @@ window.TIMELINE_DATA = [
    1200,
    800
   ],
+  "links": []
+ },
+ {
+  "id": "r81",
+  "title": "Cato publishes *Friedman and Hayek on Freedom* in Russian and manages to distribute copies in the Soviet Union.",
+  "textDate": "1985",
+  "start": "1985-07-01",
+  "end": "",
+  "category": "Dropdown item",
+  "entryType": "Dropdown item",
+  "thread": "Books",
+  "text": [
+   "The book contains three essays by Milton Friedman—“The Relation Between Economic Freedom and Political Freedom,” “The Power of the Market,” and “Created Equal”—as well as “Who, Whom?” from F. A. Hayek’s *The Road to Serfdom*. The book was widely distributed through unofficial channels within the Soviet Union."
+  ],
+  "media": "",
+  "pdf": "",
+  "size": [],
   "links": []
  },
  {
@@ -246,7 +246,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "It is believed to be the first conference on free markets and the rule of law ever held in what was then the world’s most populous country. Speakers included Nobel laureate Milton Friedman, economist Steven N. S. Cheung, and author George Gilder."
+   "It was believed to be the first conference on free markets and the rule of law ever held in what was then the world’s most populous country. Speakers included Nobel laureate Milton Friedman, economist Steven N. S. Cheung, and author George Gilder."
   ],
   "media": "media/china-03.jpg",
   "pdf": "",
@@ -427,23 +427,6 @@ window.TIMELINE_DATA = [
   "links": []
  },
  {
-  "id": "r83",
-  "title": "Cato publishes its 100th book, *China in the New Millennium: Market Reforms and Social Development*, edited by James A. Dorn.",
-  "textDate": "June 1, 1997",
-  "start": "1997-06-01",
-  "end": "",
-  "category": "Dropdown item",
-  "entryType": "Dropdown item",
-  "thread": "Books",
-  "text": [
-   "Cato published its 100th book, *China in the New Millennium: Market Reforms and Social Development*, edited by James A. Dorn. Dorn served as a visiting fellow at Fudan University during his long tenure at Cato and organized several conferences in China for Cato."
-  ],
-  "media": "",
-  "pdf": "",
-  "size": [],
-  "links": []
- },
- {
   "id": "r84",
   "title": "David Boaz’s *Libertarianism: A Primer* is released.",
   "textDate": "1997",
@@ -514,6 +497,23 @@ window.TIMELINE_DATA = [
   "thread": "Centers",
   "text": [
    "After its creation, the Herbert A. Stiefel Center for Trade Policy Studies quickly became a leading academic and policy force for free trade in the world. This center’s core mission is to advocate free trade and market openness by showing how specialization, exchange, and reduced trade barriers increase wealth, innovation, and living standards."
+  ],
+  "media": "",
+  "pdf": "",
+  "size": [],
+  "links": []
+ },
+ {
+  "id": "r83",
+  "title": "Cato publishes its 100th book, *China in the New Millennium: Market Reforms and Social Development*, edited by James A. Dorn.",
+  "textDate": "1998",
+  "start": "1998-10-01",
+  "end": "",
+  "category": "Dropdown item",
+  "entryType": "Dropdown item",
+  "thread": "Books",
+  "text": [
+   "Cato published its 100th book, *China in the New Millennium: Market Reforms and Social Development*, edited by James A. Dorn. Dorn served as a visiting fellow at Fudan University during his long tenure at Cato and organized several conferences in China for Cato."
   ],
   "media": "",
   "pdf": "",
@@ -908,7 +908,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "John A. Allison became the interim CEO and president of the Cato Institute."
+   "Ed Crane retired as president after 35 years, and John A. Allison became the interim CEO and president of the Cato Institute."
   ],
   "media": "media/ed-crane-extended.jpg",
   "pdf": "",
@@ -1085,7 +1085,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Books",
   "text": [
-   "An updated edition of David Boaz’s timeless primer on libertarianism, with a new preface by the author."
+   "Cato released an updated edition of David Boaz’s timeless primer on libertarianism, with a new preface by the author."
   ],
   "media": "media/libertarianmind-20150224-8-11-final.jpg",
   "pdf": "",
@@ -1345,9 +1345,7 @@ window.TIMELINE_DATA = [
   "category": "Dropdown item",
   "entryType": "Dropdown item",
   "thread": "Milton Friedman Prize",
-  "text": [
-   "Cato awarded the 2021 Milton Friedman Prize to the Innocence Project."
-  ],
+  "text": [],
   "media": "media/friedman-winners.jpg",
   "pdf": "",
   "size": [
@@ -1436,9 +1434,7 @@ window.TIMELINE_DATA = [
   "category": "Milestone",
   "entryType": "Milestone",
   "thread": "",
-  "text": [
-   "James M. Lapeyre, Jr. became Board Chair. Robert A. Levy retired as Chair of Cato’s Board after 14 years of leadership."
-  ],
+  "text": [],
   "media": "media/boblevy-peter-20160318-2-3.jpg",
   "pdf": "",
   "size": [
@@ -1450,7 +1446,7 @@ window.TIMELINE_DATA = [
  {
   "id": "r9",
   "title": "Cato’s Board of Directors adopts the Statement of Principles.",
-  "textDate": "End of 2022 (NEED)",
+  "textDate": "Late 2022",
   "start": "2022-12-01",
   "end": "",
   "category": "Milestone",
@@ -1536,9 +1532,7 @@ window.TIMELINE_DATA = [
   "category": "Dropdown item",
   "entryType": "Dropdown item",
   "thread": "Books",
-  "text": [
-   "INSERT STAT ON SALE"
-  ],
+  "text": [],
   "media": "media/the-capitalist-manifesto-cover.jpg",
   "pdf": "",
   "size": [
@@ -1765,7 +1759,7 @@ window.TIMELINE_DATA = [
   "entryType": "In Memoriam",
   "thread": "In Memoriam",
   "text": [
-   "*Crane cofounded Cato in 1977 and served as its president until October 2012, guiding it from a three-person outfit in San Francisco into one of the nation’s most prominent public policy research organizations. *"
+   "*Crane cofounded Cato in 1977 and served as its president until 2012, guiding it from a three-person outfit in San Francisco into one of the nation’s most prominent public policy research organizations. *"
   ],
   "media": "media/craneredo.jpg",
   "pdf": "",
@@ -1777,7 +1771,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r3",
-  "title": "The Supreme Court’s 6–3 ruling against President Trump’s tariffs under the International Emergency Economic Powers Act.",
+  "title": "The Supreme Court rules 6–3 against President Trump’s tariffs under the International Emergency Economic Powers Act.",
   "textDate": "February 20, 2026",
   "start": "2026-02-20",
   "end": "",
@@ -1818,7 +1812,7 @@ window.TIMELINE_DATA = [
  {
   "id": "r62",
   "title": "Cato launches its Technology Policy Center.",
-  "textDate": "TBD Jan 2027",
+  "textDate": "January 2027",
   "start": "2027-01-01",
   "end": "",
   "category": "Dropdown item",
