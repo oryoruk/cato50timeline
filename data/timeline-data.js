@@ -12,9 +12,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Edward H. Crane, Charles G. Koch, and Murray N. Rothbard launched Cato in January 1977 in San Francisco. From the beginning, Cato’s task was to apply the ideas of thinkers like John Locke, Adam Smith, the American Founders, and F. A. Hayek to contemporary policy issues."
   ],
-  "media": "",
+  "media": "media/founding-handshake.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   916
+  ],
   "links": []
  },
  {
