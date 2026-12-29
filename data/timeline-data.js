@@ -103,9 +103,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Among the contributors were Arthur A. Ekirch Jr., D. N. McCloskey, Max Hartwell, and Arthur Laffer. Edited by James A. Dorn for nearly all of its 40 years, the *Cato Journal* was one of the leading outlets for applied policy scholarship not only in economics but across the social sciences."
   ],
-  "media": "",
+  "media": "media/cato-journal-cover.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   524,
+   553
+  ],
   "links": []
  },
  {
@@ -762,9 +765,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Interweaving historical scholarship, legal analysis, and trenchant cultural commentary, *The Cult of the Presidency* traces America’s decades-long drift from the Framers’ vision for the presidency. *The Economist* praised its “uncanny prescience.” The book was reissued with a new preface in 2024, and Cato will continue its work on the dangers of excessive executive power with a handbook of 20 brief articles due in January 2027."
   ],
-  "media": "",
+  "media": "media/cult-of-the-presidency-cover.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   811,
+   1200
+  ],
   "links": []
  },
  {
@@ -1141,9 +1147,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato celebrated its 40th anniversary at its headquarters in Washington, DC, with more than 700 attendees."
   ],
-  "media": "",
+  "media": "media/cato-40-collage.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   675
+  ],
   "links": []
  },
  {
@@ -1291,9 +1300,12 @@ window.TIMELINE_DATA = [
   "text": [
    "It became the number one bestseller in Amazon’s globalization and politics category."
   ],
-  "media": "",
+  "media": "media/ten-global-trends-cover.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   750,
+   1200
+  ],
   "links": []
  },
  {
@@ -1748,9 +1760,12 @@ window.TIMELINE_DATA = [
   "text": [
    "*The Economist* named Johan Norberg’s *Peak Human: What We Can Learn from the Rise and Fall of Golden Ages* one of its best books of 2025, and the *Wall Street Journal* chose George Selgin’s *False Dawn: The New Deal and the Promise of Recovery, 1933–1947* as one of its 10 best books of the year."
   ],
-  "media": "",
+  "media": "media/peak-human-false-dawn-covers.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   862
+  ],
   "links": []
  },
  {
