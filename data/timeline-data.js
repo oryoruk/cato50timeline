@@ -56,7 +56,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r79",
-  "title": "Cato publishes its first book, *Social Security: The Inherent Contradiction* by Peter Ferrara.",
+  "title": "Cato publishes its first book, *Social Security: The Inherent Contradiction*, by Peter Ferrara.",
   "textDate": "1980",
   "start": "1980-07-01",
   "end": "",
@@ -669,8 +669,8 @@ window.TIMELINE_DATA = [
   "media": "media/russia-brochure.jpg",
   "pdf": "media/russia-brochure.pdf",
   "size": [
-   1200,
-   776
+   1100,
+   496
   ],
   "links": []
  },
@@ -880,7 +880,7 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [
-   "Cato’s Liberating the Future campaign successfully raised $50 million, hired nearly 50 new staff members, and acquired the building next to the Institute’s 1000 Massachusetts Avenue NW headquarters, doubling Cato’s facilities."
+   "Cato’s Liberating the Future campaign raised $50 million, hired nearly 50 new staff members, and acquired the building next to the Institute’s 1000 Massachusetts Avenue NW headquarters, doubling Cato’s facilities."
   ],
   "media": "",
   "pdf": "",
@@ -919,9 +919,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2012 Milton Friedman Prize to Mao Yushi, founder and chair of the Unirule Institute, based in Beijing, China."
   ],
-  "media": "",
+  "media": "media/friedman12prizedinnerjc130.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   800
+  ],
   "links": []
  },
  {
@@ -1116,9 +1119,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2016 Milton Friedman Prize to Flemming Rose, author of *The Tyranny of Silence*, Cato’s 250th book. Rose joined Cato as a senior fellow in 2016."
   ],
-  "media": "",
+  "media": "media/2016-flemming-rose.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   1200
+  ],
   "links": []
  },
  {
@@ -1187,9 +1193,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Cato awarded the 2018 Milton Friedman Prize to the Ladies in White, a human rights organization led by the wives and female relatives of imprisoned dissidents in Cuba."
   ],
-  "media": "",
+  "media": "media/2018-las-damas-de-blanco.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   1200
+  ],
   "links": []
  },
  {
@@ -1407,7 +1416,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r88",
-  "title": "Cato publishes *Superabundance: The Story of Population Growth, Innovation, and Human Flourishing on an Infinitely Bountiful Planet* by Marian L. Tupy and Gale L. Pooley.",
+  "title": "Cato publishes *Superabundance: The Story of Population Growth, Innovation, and Human Flourishing on an Infinitely Bountiful Planet*, by Marian L. Tupy and Gale L. Pooley.",
   "textDate": "August 2022",
   "start": "2022-08-01",
   "end": "",
@@ -1444,7 +1453,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r10",
-  "title": "James M. Lapeyre, Jr. becomes Board Chair upon Robert A. Levy’s retirement after 14 years of leadership.",
+  "title": "James M. Lapeyre Jr. becomes Board Chair upon Robert A. Levy’s retirement after 14 years of leadership.",
   "textDate": "October 4, 2022",
   "start": "2022-10-04",
   "end": "",
@@ -1452,11 +1461,11 @@ window.TIMELINE_DATA = [
   "entryType": "Milestone",
   "thread": "",
   "text": [],
-  "media": "media/boblevy-peter-20160318-2-3.jpg",
+  "media": "media/jay-lapeyre.jpg",
   "pdf": "",
   "size": [
-   1200,
-   800
+   939,
+   1200
   ],
   "links": []
  },
@@ -1709,9 +1718,12 @@ window.TIMELINE_DATA = [
   "text": [
    "Reflecting Cato’s long-standing commitment to generating innovative policy ideas for more orderly legal immigration, the chair is held by Director of Immigration Studies David Bier."
   ],
-  "media": "",
+  "media": "media/david-bier.jpg",
   "pdf": "",
-  "size": [],
+  "size": [
+   1200,
+   1200
+  ],
   "links": []
  },
  {
@@ -1850,7 +1862,7 @@ window.TIMELINE_DATA = [
  },
  {
   "id": "r68",
-  "title": "Cato celebrates its 50th anniversary and hosts its Benefactor Summit.",
+  "title": "Cato will celebrate its 50th anniversary with a Benefactor Summit.",
   "textDate": "September 24, 2027",
   "start": "2027-09-24",
   "end": "2027-09-26",
@@ -1858,7 +1870,7 @@ window.TIMELINE_DATA = [
   "entryType": "Dropdown item",
   "thread": "Anniversaries",
   "text": [
-   "Cato celebrated its 50th anniversary, hosting its closest supporters at the Institute for a three-day Benefactor Summit."
+   "Cato will host its closest supporters at the Institute for a three-day Benefactor Summit marking 50 years."
   ],
   "media": "",
   "pdf": "",
